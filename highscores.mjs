@@ -13,19 +13,28 @@ export function scoreHandler(directory, seedFile, allowedOrigins = origins) {
 
     async function update(entry) {
         let rows;
+        let changed = false;
         try {
             rows = JSON.parse(await readFile(file, "utf8"));
         } catch (error) {
             if (error.code !== "ENOENT") throw error;
-            const seed = await readFile(seedFile);
             rows = [];
+        }
+        // Older releases stored Atari seed rows without IDs. Player submissions always have UUIDs.
+        if (!rows.length || rows.some(row => !row.id)) {
+            changed = rows.length > 0;
+            rows = rows.filter(row => row.id);
+            const seed = await readFile(seedFile);
             for (let pos = 4; pos + 16 <= seed.length; pos += 16) {
-                rows.push({ name:seed.toString("latin1", pos + 1, pos + 1 + Math.min(11, seed[pos])),
+                rows.push({ id:"seed-" + pos, name:seed.toString("latin1", pos + 1, pos + 1 + Math.min(11, seed[pos])),
                     score:seed.readUInt32BE(pos + 12) });
             }
         }
         if (entry && !rows.some(row => row.id === entry.id)) {
             rows.push(entry);
+            changed = true;
+        }
+        if (changed) {
             rows.sort((a, b) => b.score - a.score);
             rows = rows.slice(0, maxRows);
             await mkdir(directory, { recursive:true });

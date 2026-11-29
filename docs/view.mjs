@@ -377,7 +377,7 @@ function refreshScores() {
             const response = await fetch(scoreEndpoint, options);
             if (!response.ok) throw Error("HTTP " + response.status);
             const rows = await response.json();
-            if (!Array.isArray(rows) || rows.length !== 9 || !rows.every(row => Array.isArray(row) &&
+            if (!Array.isArray(rows) || rows.length < 1 || rows.length > 9 || !rows.every(row => Array.isArray(row) &&
                 typeof row[0] === "string" && /^[a-zA-Z0-9 ._-]{0,11}$/.test(row[0]) && Number.isSafeInteger(row[1]))) throw Error("Invalid scores");
             highScores = rows;
         }

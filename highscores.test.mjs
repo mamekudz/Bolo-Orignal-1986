@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -29,7 +29,11 @@ test("the shared nine scores survive retries, concurrent writes and a restart", 
     }
     try {
         await start();
-        assert.equal((await (await fetch(url)).json()).length, 9);
+        assert.deepEqual(await (await fetch(url)).json(), [["Meinolf", 5000]]);
+        await writeFile(join(directory, "highscores.json"), JSON.stringify([
+            { name:"old seed", score:60670 }, { id:randomUUID(), name:"Player", score:6500 }
+        ]));
+        assert.deepEqual(await (await fetch(url)).json(), [["Player", 6500], ["Meinolf", 5000]]);
         const entries = Array.from({length:10}, (_, i) => ({id:randomUUID(), name:"Test"+i, score:100000+i}));
         assert.equal((await submit(entries[0], "https://example.org")).status, 403);
         assert.equal((await submit({...entries[0], score:-1})).status, 400);
