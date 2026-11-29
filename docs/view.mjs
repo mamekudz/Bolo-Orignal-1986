@@ -328,6 +328,29 @@ function presentBits() {
 
 function titleText(text, baseline, file = "AVANTG24.SHL", left = null) {
     const glyphs = Array.from(text, ch => ch.charCodeAt(0));
+    const font = resources.get(file);
+    // The Atari fonts have a small character set. Render unsupported scripts into the same one-bit buffer.
+    const available = glyphs.every(id => id < font.getUint16(4) && font.getUint32(8 + 4 * id));
+    const widthLimit = 640 - (left ?? 0);
+    if (!available || glyphs.reduce((sum, id) => sum + ReadShape(font, id).width, 0) > widthLimit) {
+        const surface = document.createElement("canvas");
+        surface.width = widthLimit;
+        surface.height = file === "AVANTG18.SHL" ? 22 : 30;
+        const brush = surface.getContext("2d");
+        brush.font = (surface.height - 4) + "px sans-serif";
+        brush.fillStyle = "white";
+        brush.textAlign = left === null ? "center" : "left";
+        brush.fillText(text, left === null ? widthLimit / 2 : 0, surface.height - 4, widthLimit);
+        const pixels = brush.getImageData(0, 0, widthLimit, surface.height).data;
+        for (let y = 0; y < surface.height; y++) {
+            for (let x = 0; x < widthLimit; x++) {
+                if (pixels[(y * widthLimit + x) * 4 + 3] >= 96) {
+                    bits[(baseline - surface.height + 4 + y) * 640 + (left ?? 0) + x] = 1;
+                }
+            }
+        }
+        return;
+    }
     const widths = glyphs.map(id => ReadShape(resources.get(file), id).width);
     let x = left ?? Math.floor((640 - widths.reduce((a,b) => a+b, 0)) / 2);
     glyphs.forEach((id, i) => {
@@ -369,14 +392,13 @@ function renderTitleFade(now) {
 
 function drawTitle(start = null, now = start) {
     const from = start === null ? null : bits.slice();
-    const de = document.documentElement.lang.startsWith("de");
     bits.fill(0);
     // The six cards follow the credit sequence in ABOLO.PRG. Card timing is approximate.
     switch (titlePage) {
         case 0:
             ["APPLICATION","SYSTEMS","HEIDELBERG"].forEach((s,i) => titleText(s,185+30*i));
             break;
-        case 1: titleText(de ? "präsentiert" : "presents",187); break;
+        case 1: titleText(GameText("presents"),187); break;
         case -1: // Start screen and the still shown after the overture.
         case 2:  // Original title card in ABOLO.PRG.
             _Draw("BOLO.SHL",113,245,156,"ink");
@@ -385,9 +407,8 @@ function drawTitle(start = null, now = start) {
         case 3:
         case 4:
         case 5: {
-            const labels = de ? ["Idee, Programmierung, Graphiken & Klänge","Produzent","Musik"] :
-                ["Idea, Programming, Graphics, & Sound","Producer","Music"];
-            titleText(labels[titlePage-3],180,"AVANTG18.SHL",20);
+            const labels = ["Idea, Programming, Graphics, & Sound","Producer","Music"];
+            titleText(GameText(labels[titlePage-3]),180,"AVANTG18.SHL",20);
             titleText(["Meinolf Schneider","MEGAMAX MODULA-2 Compiler","Richard Strauss"][titlePage-3],220);
             break;
         }
@@ -401,43 +422,44 @@ function drawTitle(start = null, now = start) {
     }
 }
 
+function nextMenuLanguage() {
+    const selector = document.querySelector("#language");
+    return selector.options[(selector.selectedIndex + 1) % selector.options.length];
+}
+
 function drawMenu() {
-    const de = document.documentElement.lang.startsWith("de");
     const line = (message, y, x = null) => titleText(message, y, "AVANTG18.SHL", x);
     bits.fill(0);
     if (intro === "notice") {
-        line(de ? "Es sind 50 Levels bis der" : "There are fifty levels", 185);
-        line(de ? "MEGA-GHOST geschlagen werden kann..." : "to go until you beat the MEGA-GHOST...", 212);
+        line(GameText("There are fifty levels"), 185);
+        line(GameText("to go until you beat the MEGA-GHOST..."), 212);
     } else if (menuPage === "main") {
         _Draw("BOLO.SHL", 113, 245, 10, "ink");
         _Draw("BOLO.SHL", 112, 398, 10, "ink");
-        line(de ? "geschrieben von Meinolf Schneider" : "written by Meinolf Schneider", 127);
-        const items = de ? ["Spiel abbrechen", muted ? "Ton an" : "Ton aus", "Spielpause",
-            "Liste mit höchsten Punktzahlen ansehen", "Punktetabelle ansehen", "Auf Englisch umschalten",
-            "Informationen über Megamax Modula-2", "Informationen über Bolo"] :
-            ["interrupt game", muted ? "sound on" : "sound off", "game recess", "look at high score list",
-            "look at score table", "switch to German", "Info about Megamax Modula-2", "Info about Bolo"];
-        items.forEach((item, i) => line("F" + (i + 1) + " : " + item, 155 + i * 20, 24));
-        line(hasGame ? (de ? "Spiel fortsetzen" : "Resume game") :
-            (de ? "Drücke die Maustaste um das Spiel zu starten !" : "Press the left mouse button to start game !"), 346);
+        line(GameText("written by Meinolf Schneider"), 127);
+        const items = ["interrupt game", muted ? "sound on" : "sound off", "game recess", "look at high score list",
+            "look at score table", "Language", "Info about Megamax Modula-2", "Info about Bolo"];
+        items.forEach((item, i) => line("F" + (i + 1) + " : " + GameText(item) + (i === 5 ? " → " + nextMenuLanguage().text : ""), 155 + i * 20, 24));
+        line(hasGame ? (GameText("Resume game")) :
+            (GameText("Press the left mouse button to start game !")), 346);
         line("APPLICATION SYSTEMS HEIDELBERG", 375);
     } else if (menuPage === "quitBrick") {
-        line(de ? "Du hast den Quit-Stein getroffen." : "You have hit the QUIT brick.", 180);
-        line(de ? "Drücke die Maustaste um fortzufahren !" : "Press the mouse button to continue !", 220);
+        line(GameText("You have hit the QUIT brick."), 180);
+        line(GameText("Press the mouse button to continue !"), 220);
     } else if (menuPage === "victory") {
-        line(de ? "!!  G R A T U L A T I O N  !!" : "!!  C O N G R A T U L A T I O N  !!", 150);
-        line(de ? "Du hast den MEGA-GHOST besiegt !" : "You have beaten the MEGA-GHOST !", 180);
-        line(de ? "S P I E L" : "G A M E", 240);
-        line(de ? "E N D E" : "O V E R", 270);
+        line(GameText("!!  C O N G R A T U L A T I O N  !!"), 150);
+        line(GameText("You have beaten the MEGA-GHOST !"), 180);
+        line(GameText("G A M E"), 240);
+        line(GameText("O V E R"), 270);
     } else if (menuPage === "scores") {
-        line(de ? "LISTE DER HÖCHSTEN PUNKTZAHLEN" : "HIGH SCORE LISTING", 52);
+        line(GameText("HIGH SCORE LISTING"), 52);
         highScores.forEach(([name, score], i) => {
             line(String(i + 1), 89 + 26*i, 100);
             line(name || "-", 89 + 26*i, 160);
             line(String(score), 89 + 26*i, 430);
         });
     } else if (menuPage === "points") {
-        line(de ? "PUNKTETABELLE" : "SCORE TABLE", 52);
+        line(GameText("SCORE TABLE"), 52);
         const types = STONE_BY_NUMBER.filter(spec => spec.points > 0);
         types.forEach((spec, i) => {
             const x = 35 + Math.floor(i / 8) * 130, y = 78 + (i % 8) * 34;
@@ -446,13 +468,13 @@ function drawMenu() {
         });
     } else if (menuPage === "compiler") {
         line("MEGAMAX Modula-2", 145);
-        line(de ? "Dieses Spiel wurde mit dem MEGAMAX" : "This game was produced with the", 195);
-        line(de ? "Modula-2 Compiler erstellt." : "Megamax Modula-2 Compiler.", 223);
+        line(GameText("This game was produced with the"), 195);
+        line(GameText("Megamax Modula-2 Compiler."), 223);
     } else {
         line("BOLO", 135);
         line("Meinolf Schneider", 180);
         line("Application Systems Heidelberg", 220);
-        line(de ? "Musik: Richard Strauss" : "Music: Richard Strauss", 260);
+        line(GameText("Music: Richard Strauss"), 260);
     }
     presentBits();
 }
@@ -489,7 +511,7 @@ function menuAction(n) {
     if (n === 5) enterMenu("points");
     if (n === 6) {
         const language = document.querySelector("#language");
-        language.value = language.value === "de-DE" ? "en-US" : "de-DE";
+        language.value = nextMenuLanguage().value;
         language.dispatchEvent(new Event("change"));
     }
     if (n === 7) enterMenu("compiler");
@@ -527,8 +549,7 @@ function refreshScores() {
 function finishGame() {
     hasGame = false;
     if (ball.score > 0 && (highScores.length < 9 || ball.score > highScores.at(-1)[1])) {
-        const name = window.prompt(document.documentElement.lang.startsWith("de") ?
-            "Gib deinen Namen ein:" : "Enter your name:") || "";
+        const name = window.prompt(GameText("Enter your name:")) || "";
         const player = name.replace(/[^a-zA-Z0-9 ._-]/g, "").trim().slice(0, 11);
         if (player) {
             const id = crypto.randomUUID();
