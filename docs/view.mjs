@@ -303,6 +303,10 @@ function _DrawFigures() {
     const shape = sequence[phaseFrame];
     if (shape !== undefined && shape !== 45) _Draw("BOLO.SHL", shape, Math.floor(paddle.x) - 10, Math.floor(paddle.y) + 16, "mask");
     if (!ending) _Draw("BOLO.SHL", ball.shape, Math.floor(ball.x) - 10, Math.floor(ball.y) + 16, "mask");
+    for (const piece of ball.hazards) {
+        _Draw(piece.shape === 50 ? "STONES1.SHL" : "STONES2.SHL", piece.shape,
+            Math.floor(piece.x) - 10, Math.floor(piece.y) + 16, "mask");
+    }
     if (shape !== undefined && shape !== 45) _Draw("BOLO.SHL", shape, Math.floor(paddle.x), Math.floor(paddle.y));
     if (!ending) _Draw("BOLO.SHL", ball.shape, Math.floor(ball.x), Math.floor(ball.y));
     for (const piece of ball.hazards) {
