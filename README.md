@@ -25,6 +25,8 @@
 
 A standalone browser restoration of the Atari ST game. The entire static site is in `docs/` and can also be hosted under a URL subpath.
 
+Bolo was created by Meinolf Amekudzi, credited in the original game as Meinolf Schneider.
+
 The SM124 monitor refreshes at 71.2 Hz. The main loop in the surviving Atari release normally takes two refreshes per game frame, giving an upper limit of about 35.6 frames per second. The restoration uses that rate for gameplay on every level. Actual frame rates on original hardware have not been measured here.
 
 ### Play locally
@@ -43,12 +45,6 @@ Copy the contents of `docs/` to a static web server. For GitHub Pages, select th
 
     node --test classic.test.mjs
 
-### The original printed certificate
-
-Meinolf Schneider recalls that the 1986 Atari edition sent its own distinct certificate directly to the printer. The `URK.TIF` file in `Urkunde.ZIP` belongs to the 1993 edition.
-
-The program side of `Bolo_ASH.stx` contains `AUTO/ABOLO.PRG`, six shape files, and `STONES.BOL`. The program contains a message congratulating the player on defeating the MEGA-GHOST. The printing routine and certificate data have yet to be identified. Further investigation should use the executable from the disk image, because the copy with the same name in the archived development directory differs at the binary level.
-
 <a id="de"></a>
 
 ## Deutsch
@@ -56,6 +52,8 @@ The program side of `Bolo_ASH.stx` contains `AUTO/ABOLO.PRG`, six shape files, a
 **[Bolo jetzt spielen](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt vollständig in `docs/` und lässt sich auch unter einem URL-Unterpfad betreiben.
+
+Bolo stammt von Meinolf Amekudzi, der im Originalspiel unter seinem damaligen Namen Meinolf Schneider genannt wird.
 
 Der SM124 frischt das Bild mit 71,2 Hz auf. Die Hauptschleife der erhaltenen Atari-Verkaufsfassung braucht regulär zwei Bildperioden pro Spielbild. Daraus ergibt sich eine Obergrenze von rund 35,6 Spielbildern pro Sekunde. Die Rekonstruktion verwendet diesen Takt für alle Level. Eine Messung am Originalgerät steht aus.
 
@@ -75,12 +73,6 @@ Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Page
 
     node --test classic.test.mjs
 
-### Historische Druckurkunde
-
-Laut Meinolf Schneider hatte die Atari-Fassung von 1986 eine eigene, grafisch anders gestaltete Urkunde, die das Spiel direkt auf dem Drucker ausgab. Die Datei `URK.TIF` aus `Urkunde.ZIP` gehört zur Fassung von 1993.
-
-Im Dateisystem der Programmseite von `Bolo_ASH.stx` liegen `AUTO/ABOLO.PRG`, sechs Shape-Dateien und `STONES.BOL`. Das Programm enthält den Glückwunsch zum Sieg über den MEGA-GHOST. Die Druckroutine und die für die Urkunde verwendeten Daten sind noch nicht identifiziert. Für die weitere Untersuchung ist das Programm aus dem Abbild maßgeblich: Es unterscheidet sich binär von der gleichnamigen Kopie im archivierten Entwicklungsordner.
-
 <a id="es"></a>
 
 ## Español
@@ -88,6 +80,8 @@ Im Dateisystem der Programmseite von `Bolo_ASH.stx` liegen `AUTO/ABOLO.PRG`, sec
 **[Jugar a Bolo ahora](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 Restauración para el navegador de la versión de Atari ST. El sitio estático completo se encuentra en `docs/` y también se puede alojar en una subruta.
+
+Meinolf Amekudzi creó Bolo y figura en los créditos originales con su nombre de entonces, Meinolf Schneider.
 
 El monitor SM124 refresca la pantalla a 71,2 Hz. En la versión comercial de Atari que se conserva, el bucle principal suele necesitar dos refrescos por imagen de juego. Esto da un máximo de unos 35,6 fotogramas por segundo. La reconstrucción usa ese ritmo en todos los niveles. Queda pendiente medir la frecuencia real en el equipo original.
 
@@ -107,12 +101,6 @@ Copia el contenido de `docs/` en un servidor web estático. En GitHub Pages, sel
 
     node --test classic.test.mjs
 
-### El diploma impreso original
-
-Según Meinolf Schneider, la edición de Atari de 1986 enviaba directamente a la impresora un diploma con diseño propio. El archivo `URK.TIF` de `Urkunde.ZIP` pertenece a la edición de 1993.
-
-La cara del disquete que contiene el programa en `Bolo_ASH.stx` incluye `AUTO/ABOLO.PRG`, seis archivos de gráficos y `STONES.BOL`. El programa contiene un mensaje de felicitación por derrotar al MEGA-GHOST. Aún no se han identificado la rutina de impresión ni los datos del diploma. Para continuar la investigación hay que usar el ejecutable de la imagen de disco, ya que su contenido binario difiere del de la copia homónima del directorio de desarrollo archivado.
-
 <a id="fr"></a>
 
 ## Français
@@ -120,6 +108,8 @@ La cara del disquete que contiene el programa en `Bolo_ASH.stx` incluye `AUTO/AB
 **[Jouer à Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 Restauration de la version Atari ST, jouable dans un navigateur. Le site statique se trouve entièrement dans `docs/` et peut aussi être hébergé dans un sous-répertoire.
+
+Meinolf Amekudzi a créé Bolo. Il apparaît au générique du jeu original sous son nom de l’époque, Meinolf Schneider.
 
 Le SM124 rafraîchit l’écran à 71,2 Hz. Dans la version commerciale Atari conservée, la boucle principale utilise normalement deux rafraîchissements par image de jeu, soit un maximum d’environ 35,6 images par seconde. La restauration adopte cette cadence pour tous les niveaux. La cadence réelle sur la machine d’origine reste à mesurer.
 
@@ -139,12 +129,6 @@ Copier le contenu de `docs/` sur un serveur web statique. Pour GitHub Pages, cho
 
     node --test classic.test.mjs
 
-### Le diplôme imprimé d’origine
-
-D’après Meinolf Schneider, la version Atari de 1986 envoyait directement à l’imprimante un diplôme qui avait son propre graphisme. Le fichier `URK.TIF` de l’archive `Urkunde.ZIP` appartient à la version de 1993.
-
-Dans l’image `Bolo_ASH.stx`, la face de la disquette réservée au programme contient `AUTO/ABOLO.PRG`, six fichiers graphiques et `STONES.BOL`. Le programme contient un message de félicitations pour la victoire sur le MEGA-GHOST. La routine d’impression et les données du diplôme restent à identifier. La suite des recherches doit porter sur l’exécutable de l’image disque, car son contenu binaire diffère de celui du fichier homonyme conservé dans le répertoire de développement.
-
 <a id="ja"></a>
 
 ## 日本語
@@ -152,6 +136,8 @@ Dans l’image `Bolo_ASH.stx`, la face de la disquette réservée au programme c
 **[今すぐ Bolo をプレイ](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 Atari ST 版をブラウザーで遊べるように復元したものです。静的サイト一式は `docs/` にあり、サブディレクトリでも公開できます。
+
+Bolo の作者は Meinolf Amekudzi です。オリジナル版には当時の名前 Meinolf Schneider でクレジットされています。
 
 SM124 の画面のリフレッシュレートは 71.2 Hz です。現存する Atari 製品版のメインループでは、通常、ゲーム画面を1枚更新するのに2回のリフレッシュを要します。コードから求めた上限は毎秒約35.6枚です。復刻版は全ステージでこの周期を採用しています。実機でのフレームレートは未計測です。
 
@@ -171,12 +157,6 @@ http://127.0.0.1:8786/ を開き、パッケージ画像をクリックすると
 
     node --test classic.test.mjs
 
-### 当時の表彰状
-
-Meinolf Schneider によると、1986 年の Atari 版には独自のデザインの表彰状があり、ゲームから直接プリンターに出力されました。`Urkunde.ZIP` に収録された `URK.TIF` は 1993 年版のものです。
-
-ディスクイメージ `Bolo_ASH.stx` のプログラム面には `AUTO/ABOLO.PRG`、6 個のシェイプファイル、`STONES.BOL` が収録されています。プログラムには MEGA-GHOST を倒したプレイヤーを祝うメッセージがあります。印刷ルーチンと表彰状のデータはまだ特定できていません。保存されている開発ディレクトリの同名ファイルとはバイナリが異なるため、今後の調査にはディスクイメージ内の実行ファイルを使います。
-
 <a id="ko"></a>
 
 ## 한국어
@@ -184,6 +164,8 @@ Meinolf Schneider によると、1986 年の Atari 版には独自のデザイ�
 **[지금 Bolo 플레이하기](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 Atari ST판을 브라우저에서 즐길 수 있도록 복원한 버전입니다. 정적 웹사이트 전체가 `docs/`에 들어 있어 하위 경로에서도 호스팅할 수 있습니다.
+
+Bolo의 제작자는 Meinolf Amekudzi입니다. 원작에는 당시 이름인 Meinolf Schneider로 표기되어 있습니다.
 
 SM124 모니터의 화면 주사율은 71.2Hz입니다. 현존하는 아타리 판매판의 게임 루프는 보통 화면을 두 번 갱신할 때마다 새 게임 화면을 한 장 표시합니다. 코드에서 계산한 상한은 초당 약 35.6프레임입니다. 복원판은 모든 레벨에 이 주기를 적용합니다. 원래 기기에서의 실제 프레임 수는 아직 측정하지 않았습니다.
 
@@ -203,12 +185,6 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 
     node --test classic.test.mjs
 
-### 당시의 인쇄용 상장
-
-Meinolf Schneider에 따르면 1986년 Atari판에는 독자적인 디자인의 상장이 있었으며 게임에서 프린터로 직접 출력했습니다. `Urkunde.ZIP`에 들어 있는 `URK.TIF` 파일은 1993년판의 것입니다.
-
-디스크 이미지 `Bolo_ASH.stx`에서 프로그램이 담긴 면에는 `AUTO/ABOLO.PRG`, 그래픽 파일 6개, `STONES.BOL`이 있습니다. 프로그램에는 MEGA-GHOST를 물리친 플레이어를 축하하는 메시지가 들어 있습니다. 인쇄 루틴과 상장 데이터는 아직 확인되지 않았습니다. 보관된 개발 디렉터리의 동명 파일과 바이너리가 다르므로 후속 조사에는 디스크 이미지에 있는 실행 파일을 사용해야 합니다.
-
 <a id="ru"></a>
 
 ## Русский
@@ -216,6 +192,8 @@ Meinolf Schneider에 따르면 1986년 Atari판에는 독자적인 디자인의 
 **[Играть в Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 Самостоятельная браузерная версия игры для Atari ST. Весь статический сайт находится в каталоге `docs/`. Его можно разместить и в подкаталоге сайта.
+
+Автор Bolo — Meinolf Amekudzi. В титрах оригинальной игры он указан под своим тогдашним именем Meinolf Schneider.
 
 Экран SM124 обновляется с частотой 71,2 Гц. В сохранившейся коммерческой версии для Atari на один игровой кадр обычно приходится два обновления экрана. Расчётный предел составляет около 35,6 кадра в секунду. В реконструкции этот темп используется на всех уровнях. Фактическая частота кадров на оригинальном компьютере пока не измерена.
 
@@ -235,12 +213,6 @@ Meinolf Schneider에 따르면 1986년 Atari판에는 독자적인 디자인의 
 
     node --test classic.test.mjs
 
-### Печатная грамота оригинальной игры
-
-По словам Майнольфа Шнайдера, в версии для Atari 1986 года была грамота с собственным оформлением, которую игра выводила прямо на принтер. Файл `URK.TIF` из архива `Urkunde.ZIP` относится к версии 1993 года.
-
-В образе `Bolo_ASH.stx` на стороне дискеты с программой находятся `AUTO/ABOLO.PRG`, шесть файлов графики и `STONES.BOL`. В программе есть поздравление с победой над MEGA-GHOST. Процедуру печати и данные грамоты ещё предстоит найти. Для дальнейшего исследования нужен исполняемый файл из образа дискеты: его двоичное содержимое отличается от одноимённой копии в архивном каталоге разработки.
-
 <a id="zh"></a>
 
 ## 简体中文
@@ -248,6 +220,8 @@ Meinolf Schneider에 따르면 1986년 Atari판에는 독자적인 디자인의 
 **[立即畅玩 Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 这是 Atari ST 版的独立浏览器修复版。整个静态网站都在 `docs/` 目录中，也可以部署在网站的子路径下。
+
+Bolo 的作者是 Meinolf Amekudzi。原版游戏的制作人员名单使用了他当时的名字 Meinolf Schneider。
 
 SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通常每两个刷新周期显示一帧新的游戏画面，因此从代码推算的上限约为每秒 35.6 帧。重制版在所有关卡都采用这一节奏。原机实际运行时的帧率尚未测量。
 
@@ -266,9 +240,3 @@ SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通�
 ### 运行测试
 
     node --test classic.test.mjs
-
-### 原版的纸质证书
-
-据 Meinolf Schneider 回忆，1986 年的 Atari 版有一张独立设计的证书，游戏会将其直接输出到打印机。`Urkunde.ZIP` 中的 `URK.TIF` 属于 1993 年版。
-
-在磁盘镜像 `Bolo_ASH.stx` 中，存放程序的盘面包含 `AUTO/ABOLO.PRG`、六个图形文件和 `STONES.BOL`。程序中有一段祝贺玩家击败 MEGA-GHOST 的文字。打印例程和证书数据仍有待确认。后续调查应使用磁盘镜像中的可执行文件，因为它与开发目录存档中的同名文件在二进制内容上有所不同。
