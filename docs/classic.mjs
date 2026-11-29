@@ -91,6 +91,8 @@ export class Ball {
         this.x = _level.ballX;
         this.y = _level.ballY;
         this.vx = this.vy = 0;
+        this.arrowImpulseX = 0;
+        this.arrowImpulseY = 0;
         this.score = 0;
         this.boardChanged = false;
         this.bonus = 1;
@@ -142,7 +144,9 @@ export class Ball {
             }
         }
         let sx = (_paddle.x - px) / 3, sy = (_paddle.y - py) / 3;
-        this.vy = _LimitBall(this.vy + _paddle.gravity);
+        this.vx = _LimitBall(this.vx + this.arrowImpulseX);
+        this.vy = _LimitBall(this.vy + _paddle.gravity + this.arrowImpulseY);
+        this.arrowImpulseX = this.arrowImpulseY = 0;
         for (let phase = 0; phase < 3; phase++) {
             const dx = this.vx / 3, dy = this.vy / 3;
             let contact = _Contact(this.x - px, this.y - py, dx - sx, dy - sy, -39, 39, -15, 13);
@@ -175,6 +179,12 @@ export class Ball {
                 _sound?.(0, stone.spec.ordinal);
                 if (contact.vertical) this.vy *= -1;
                 else this.vx *= -1;
+                // BallReflectAtFigure queues BallAddAcceleration for the next game step.
+                if (stone.spec.arrowDirection) {
+                    const [x, y] = stone.spec.arrowDirection;
+                    this.arrowImpulseX += x * (10000000 / 65536);
+                    this.arrowImpulseY += y * (10000000 / 65536);
+                }
                 if (stone.spec.onBallHit) {
                     this.HitStone(stone, stone.spec.onBallHit, _stones);
                     if (this.levelStep) return true;

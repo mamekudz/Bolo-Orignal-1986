@@ -10,6 +10,8 @@
 
 Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt vollständig in `docs/` und lässt sich auch unter einem URL-Unterpfad betreiben.
 
+Meinolf Schneider erinnert sich an Bolo als eines der frühen Atari-ST-Spiele, die mit 60 Hz liefen. Die Browserfassung berechnet Spielgeschehen und Animationen in festen Schritten von 1/60 Sekunde. Wie viele Bilder tatsächlich sichtbar werden, hängt von Browser und Bildschirm ab.
+
 ## Lokal spielen
 
 Im Repository mit Node.js starten:

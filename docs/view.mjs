@@ -16,7 +16,8 @@ const background = new Uint8Array(bits.length);
 let paddle, ball, stones, activeLevel, levelIndex, lives;
 let dx = 0, dy = 0;
 let freeMouse = false, touchMode = false;
-let lastTick = 0;
+const STEP_MS = 1000 / 60;
+let lastTick = null;
 const END_FRAMES = [40,41,40,41,42,41,42,43,42,43,44,43,44,45,45,45,45];
 // BOLO.M: StickReadyAni, NormStickBlinking and StickDestroyAni.
 const READY_FRAMES = [45,44,43,42,41,40];
@@ -497,7 +498,7 @@ function advanceTitle() {
 
 function _ResetInput() {
     dx = dy = 0;
-    lastTick = 0;
+    lastTick = null;
 }
 
 function _ControlHint() {
@@ -562,14 +563,19 @@ function _Tick(_now) {
         return;
     }
     if (phase === "playing" && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
-        lastTick = 0;
+        lastTick = null;
         requestAnimationFrame(_Tick);
         return;
     }
-    const interval = phase === "fade" ? 20 : 40;
-    if (!lastTick || _now - lastTick > 150) lastTick = _now - interval;
-    while (_now - lastTick >= interval && intro === "game") {
-        lastTick += interval;
+    // Keep the Atari step independent of the display clock. Limit catch-up after long stalls.
+    if (lastTick === null) lastTick = _now;
+    lastTick = Math.max(lastTick, _now - 250);
+    const steps = Math.floor((_now - lastTick + 1e-7) / STEP_MS);
+    const mouseX = steps ? dx / steps : 0;
+    const mouseY = steps ? dy / steps : 0;
+    if (steps) dx = dy = 0;
+    for (let step = 0; step < steps && intro === "game"; step++) {
+        lastTick += STEP_MS;
         for (const star of stars) star.frame++;
         stars = stars.filter(star => star.frame < STAR_FRAMES.length);
         if (phase === "fade") {
@@ -581,11 +587,14 @@ function _Tick(_now) {
             if (++phaseFrame === READY_FRAMES.length) {
                 phase = "playing";
                 phaseFrame = 0;
-                lastTick = _now;
+                if (!touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
+                    lastTick = null;
+                    break;
+                }
             }
         } else if (phase === "playing") {
             phaseFrame = (phaseFrame + 1) % NORMAL_FRAMES.length;
-            const survived = ball.Step(paddle, dx, dy, stones, _Play);
+            const survived = ball.Step(paddle, mouseX, mouseY, stones, _Play);
             dx = dy = 0;
             if (ball.boardChanged) _Background();
             if (!survived || ball.levelStep) startEnding(survived);
@@ -603,9 +612,8 @@ function _Tick(_now) {
             }
             break;
         }
-        _DrawFigures();
-        if (phase === "ready" && phaseFrame === 0) break;
     }
+    if (steps && intro === "game") _DrawFigures();
     requestAnimationFrame(_Tick);
 }
 
@@ -682,6 +690,7 @@ try {
         if (document.pointerLockElement !== context.canvas) _ResetInput();
     });
     window.addEventListener("blur", _ResetInput);
+    document.addEventListener("visibilitychange", _ResetInput);
     requestAnimationFrame(_Tick);
     selector.disabled = false;
     selector.onchange = () => _Show(Number(selector.value));
