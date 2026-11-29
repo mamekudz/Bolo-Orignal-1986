@@ -97,6 +97,7 @@ function _Digits(_value, _count, _x) {
 }
 
 function _Show(_index, _score = 0, _lives = 10) {
+    document.querySelector("#cover").hidden = true;
     intro = "game";
     titleFade = null;
     overture.pause();
@@ -263,6 +264,7 @@ function drawTitle(start = null, now = start) {
 
 function advanceTitle() {
     if (intro === "ready") {
+        document.querySelector("#cover").hidden = true;
         intro = "playing";
         introStarted = performance.now();
         titlePage = 0;

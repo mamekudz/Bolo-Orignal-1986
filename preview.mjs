@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { extname } from "node:path";
 
 const site = new URL("./docs/", import.meta.url);
-const types = { ".html": "text/html; charset=utf-8", ".mjs": "text/javascript", ".json": "application/json", ".wav": "audio/wav" };
+const types = { ".html": "text/html; charset=utf-8", ".mjs": "text/javascript", ".json": "application/json", ".wav": "audio/wav", ".webp": "image/webp" };
 const routes = new Map();
 async function collect(directory, prefix) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {

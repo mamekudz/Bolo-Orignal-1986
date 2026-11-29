@@ -13,6 +13,8 @@
         h1 { margin: 0; font-size: 1.1rem; }
         button, select { font: inherit; color: inherit; background: #28292a; border: 1px solid #666; border-radius: 3px; padding: .35rem .6rem; }
         button:disabled { opacity: .4; }
+        .screen { position: relative; }
+        #cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: black; pointer-events: none; }
         canvas { touch-action: none; display: block; background: black; image-rendering: pixelated; }
     </style>
 </head>
@@ -23,7 +25,7 @@
                 <label><span>Level</span> <select id="level" disabled></select></label>
                 <button id="next" aria-label="Next level (F4)" disabled>›</button></nav>
         </header>
-        <canvas width="640" height="400" aria-label="Bolo Classic"></canvas>
+        <div class="screen"><canvas width="640" height="400" aria-label="Bolo Classic"></canvas><img id="cover" src="./bolo-cover.webp" alt="Bolo · Atari ST"></div>
         <small id="control"></small> <output id="error" role="alert"></output>
     </main>
     <script type="module" src="./view.mjs"></script>
