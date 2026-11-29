@@ -18,3 +18,7 @@ Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Page
 
     node --test classic.test.mjs
 
+## Historische Druckurkunde
+
+Laut Meinolf Schneider hatte die Atari-Fassung von 1986 eine eigene, grafisch anders gestaltete Druckurkunde. Die Datei `URK.TIF` aus `Urkunde.ZIP` gehört zur Fassung von 1993. Für die Restaurierung der Atari-Urkunde wird noch eine Vorlage oder ein Ausdruck der 1986er Fassung gesucht.
+
