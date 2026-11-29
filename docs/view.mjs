@@ -18,7 +18,15 @@ let dx = 0, dy = 0;
 let freeMouse = false, touchMode = false;
 let lastTick = 0;
 const END_FRAMES = [40,41,40,41,42,41,42,43,42,43,44,43,44,45,45,45,45];
-let endFrame = -1;
+// BOLO.M: StickReadyAni, NormStickBlinking and StickDestroyAni.
+const READY_FRAMES = [45,44,43,42,41,40];
+const NORMAL_FRAMES = [30,31,32,33,34,33,32,31];
+const STAR_FRAMES = [0,1,2,3,4,5,6,5,4,3,2,1];
+let phase = "playing", phaseFrame = 0;
+let stars = [];
+let levelFade = null;
+let levelTens = null;
+let requestedLevel = null;
 let audio;
 const overture = new Audio("./Also-sprach-Zarathustra.wav");
 overture.preload = "auto";
@@ -117,18 +125,26 @@ function _Show(_index, _score = 0, _lives = 10) {
     activeLevel = ReadLevel(resources.get("STONES.BOL"), _index);
     stones = activeLevel.cells.map(cell => new Stone(cell.ordinal, cell.x, cell.y));
     lives = _lives;
-    endFrame = -1;
-    paddle = new Paddle(activeLevel);
-    ball = new Ball(activeLevel);
-    ball.score = _score;
-    audio.Play(3, "BoloLevelBegin");
-    _Background();
-    _ResetInput();
-    _DrawFigures();
+    beginAttempt(_score);
     selector.value = String(_index);
     previous.disabled = _index === 0;
     next.disabled = _index === 99;
     _ControlHint();
+}
+
+function beginAttempt(_score) {
+    levelTens = requestedLevel = null;
+    const from = bits.slice();
+    paddle = new Paddle(activeLevel);
+    ball = new Ball(activeLevel);
+    ball.score = _score;
+    _Background();
+    _ResetInput();
+    stars = [];
+    phase = "fade";
+    phaseFrame = 0;
+    levelFade = { from, direction: Math.floor(Math.random() * 4), mode: Math.floor(Math.random() * 3) };
+    _DrawFigures();
 }
 
 function _DrawHudLabel(_key, _shape, _x, _y, _width, _mode) {
@@ -181,13 +197,55 @@ function _Background() {
     ball.boardChanged = false;
 }
 
+// FADINGS.I: MoveFading with SoftLineTab / SoftRowTab (horizontal offsets in bytes).
+const horizontalSteps = [0,2,8,17,28,40,53,64,73,79,80].map(bytes => bytes * 8);
+function drawLevelFade() {
+    const { from, direction, mode } = levelFade;
+    const horizontal = direction >= 2;
+    const size = horizontal ? 640 : 400;
+    const distance = (horizontal ? horizontalSteps : foldHeights)[phaseFrame];
+    const positive = direction === 1 || direction === 2;
+    const offset = positive ? distance : -distance;
+    const incoming = offset + (positive ? -size : size);
+    function copy(source, shift) {
+        if (!horizontal) {
+            const start = Math.max(0, -shift) * 640;
+            bits.set(source.subarray(start, Math.min(400, 400 - shift) * 640), Math.max(0, shift) * 640);
+        } else {
+            for (let row = 0; row < bits.length; row += 640) {
+                bits.set(source.subarray(row + Math.max(0, -shift), row + Math.min(640, 640 - shift)), row + Math.max(0, shift));
+            }
+        }
+    }
+    if (mode === 2) bits.set(background);
+    copy(from, mode === 1 ? 0 : offset);
+    if (mode !== 2) copy(background, incoming);
+    presentBits();
+}
+
+function startReady() {
+    levelFade = null;
+    phase = "ready";
+    phaseFrame = 0;
+    for (let i = 0; i < 5; i++) {
+        stars.push({x: paddle.x + Math.floor(Math.random()*31) - 15,
+            y: paddle.y + Math.floor(Math.random()*11) - 5, frame: 0});
+    }
+    stars.push({x: ball.x, y: ball.y, frame: 0});
+    audio.Play(3, "BoloLevelBegin");
+}
+
 function _DrawFigures() {
+    if (phase === "fade") { drawLevelFade(); return; }
+    const ending = phase === "lost" || phase === "complete";
     bits.set(background);
-    const shape = endFrame < 0 ? 30 : END_FRAMES[endFrame];
+    const sequence = ending ? END_FRAMES : phase === "ready" ? READY_FRAMES : NORMAL_FRAMES;
+    const shape = sequence[phaseFrame];
     if (shape !== undefined && shape !== 45) _Draw("BOLO.SHL", shape, Math.floor(paddle.x) - 10, Math.floor(paddle.y) + 16, "mask");
-    if (endFrame < 0) _Draw("BOLO.SHL", 50, Math.floor(ball.x) - 10, Math.floor(ball.y) + 16, "mask");
+    if (!ending) _Draw("BOLO.SHL", 50, Math.floor(ball.x) - 10, Math.floor(ball.y) + 16, "mask");
     if (shape !== undefined && shape !== 45) _Draw("BOLO.SHL", shape, Math.floor(paddle.x), Math.floor(paddle.y));
-    if (endFrame < 0) _Draw("BOLO.SHL", 50, Math.floor(ball.x), Math.floor(ball.y));
+    if (!ending) _Draw("BOLO.SHL", 50, Math.floor(ball.x), Math.floor(ball.y));
+    for (const star of stars) _Draw("STARS.SHL", STAR_FRAMES[star.frame], Math.floor(star.x), Math.floor(star.y));
     bits.set(background.subarray(368 * 640), 368 * 640);
     presentBits();
 }
@@ -330,6 +388,7 @@ function drawMenu() {
 }
 
 function enterMenu(page = "main") {
+    levelTens = null;
     overture.pause();
     intro = "menu";
     titleFade = null;
@@ -463,6 +522,31 @@ function _Move(_event) {
     dy += _event.movementY * 400 / rect.height;
 }
 
+function readLevelDigit(event) {
+    if (intro !== "game" || phase !== "playing" || !/^[0-9]$/.test(event.key)) return false;
+    if (event.ctrlKey || event.altKey || event.metaKey ||
+        event.target.closest?.("input, select, textarea, [contenteditable=true]")) return false;
+    event.preventDefault();
+    if (event.repeat) return true;
+    const digit = Number(event.key);
+    if (levelTens === null) {
+        levelTens = 10 * digit;
+    } else {
+        requestedLevel = levelTens + digit;
+        levelTens = null;
+        startEnding(true);
+        _DrawFigures();
+    }
+    return true;
+}
+
+function startEnding(survived) {
+    phase = survived ? "complete" : "lost";
+    phaseFrame = 0;
+    stars.push({x: ball.x, y: ball.y, frame: 0});
+    audio.Play(1, survived ? "BoloLevelEnd" : "StickDestroy");
+}
+
 function _Tick(_now) {
     if (intro !== "game") {
         if (intro === "notice" && _now - noticeStarted >= 2800) _Show(0);
@@ -477,58 +561,51 @@ function _Tick(_now) {
         requestAnimationFrame(_Tick);
         return;
     }
-    if (!touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
+    if (phase === "playing" && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
+        lastTick = 0;
         requestAnimationFrame(_Tick);
         return;
     }
-    const interval = 1000 / 25;
+    const interval = phase === "fade" ? 20 : 40;
     if (!lastTick || _now - lastTick > 150) lastTick = _now - interval;
-    const oldX = Math.floor(paddle.x), oldY = Math.floor(paddle.y);
-    const ballX = Math.floor(ball.x), ballY = Math.floor(ball.y);
-    let dirty = false;
-    while (_now - lastTick >= interval) {
-        if (endFrame >= 0) {
-            lastTick += interval;
-            dx = dy = 0;
-            if (endFrame < END_FRAMES.length) {
-                endFrame++;
-                dirty = true;
-                if (endFrame === END_FRAMES.length) {
-                    const nextLevel = levelIndex + ball.levelStep;
-                    if (nextLevel === 51) { hasGame = false; enterMenu("victory"); }
-                    else if (nextLevel > 99) finishGame();
-                    else _Show(Math.max(0, nextLevel), ball.score, lives);
-                    break;
-                }
-            }
-            continue;
-        }
-        if (!ball.Step(paddle, dx, dy, stones, _Play)) {
-            audio.Play(1, "StickDestroy");
-            if (--lives === 0) {
-                finishGame();
-                break;
-            }
-            const score = ball.score;
-            paddle = new Paddle(activeLevel);
-            ball = new Ball(activeLevel);
-            ball.score = score;
-            ball.boardChanged = true;
-        }
-        if (ball.boardChanged) {
-            _Background();
-            dirty = true;
-        }
-        if (ball.levelStep) {
-            endFrame = 0;
-            audio.Play(1, "BoloLevelEnd");
-            dirty = true;
-        }
-        dx = dy = 0;
+    while (_now - lastTick >= interval && intro === "game") {
         lastTick += interval;
+        for (const star of stars) star.frame++;
+        stars = stars.filter(star => star.frame < STAR_FRAMES.length);
+        if (phase === "fade") {
+            dx = dy = 0;
+            const steps = levelFade.direction >= 2 ? horizontalSteps : foldHeights;
+            if (++phaseFrame === steps.length) startReady();
+        } else if (phase === "ready") {
+            dx = dy = 0;
+            if (++phaseFrame === READY_FRAMES.length) {
+                phase = "playing";
+                phaseFrame = 0;
+                lastTick = _now;
+            }
+        } else if (phase === "playing") {
+            phaseFrame = (phaseFrame + 1) % NORMAL_FRAMES.length;
+            const survived = ball.Step(paddle, dx, dy, stones, _Play);
+            dx = dy = 0;
+            if (ball.boardChanged) _Background();
+            if (!survived || ball.levelStep) startEnding(survived);
+        } else if (++phaseFrame === END_FRAMES.length) {
+            if (phase === "lost") {
+                if (--lives === 0) finishGame();
+                else beginAttempt(ball.score);
+            } else if (requestedLevel !== null) {
+                _Show(requestedLevel, ball.score, lives);
+            } else {
+                const nextLevel = levelIndex + ball.levelStep;
+                if (nextLevel === 51) { hasGame = false; enterMenu("victory"); }
+                else if (nextLevel > 99) finishGame();
+                else _Show(Math.max(0, nextLevel), ball.score, lives);
+            }
+            break;
+        }
+        _DrawFigures();
+        if (phase === "ready" && phaseFrame === 0) break;
     }
-    if (intro === "game" && (dirty || oldX !== Math.floor(paddle.x) || oldY !== Math.floor(paddle.y) ||
-        ballX !== Math.floor(ball.x) || ballY !== Math.floor(ball.y))) _DrawFigures();
     requestAnimationFrame(_Tick);
 }
 
@@ -547,7 +624,7 @@ try {
     }
     document.addEventListener("pointerdown", _EnableAudio);
     document.addEventListener("keydown", _EnableAudio);
-    await Promise.all(["BOLO.HSC", "STONES.BOL", "STONES1.SHL", "BOLO.SHL", "SCOREDIG.SHL", "AVANTG18.SHL", "AVANTG24.SHL"].map(async (_file) => {
+    await Promise.all(["STARS.SHL", "BOLO.HSC", "STONES.BOL", "STONES1.SHL", "BOLO.SHL", "SCOREDIG.SHL", "AVANTG18.SHL", "AVANTG24.SHL"].map(async (_file) => {
         const response = await fetch("./" + _file);
         if (!response.ok) throw new Error(_file + " · HTTP " + response.status);
         resources.set(_file, new DataView(await response.arrayBuffer()));
@@ -611,6 +688,7 @@ try {
     previous.onclick = () => _Show(Number(selector.value) - 1);
     next.onclick = () => _Show(Number(selector.value) + 1);
     document.addEventListener("keydown", (_event) => {
+        if (readLevelDigit(_event)) return;
         if (intro !== "game" && !_event.repeat && ["Enter"," "].includes(_event.key)
             && !["SELECT","BUTTON"].includes(_event.target.tagName)) {
             _event.preventDefault();
