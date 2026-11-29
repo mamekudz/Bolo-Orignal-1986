@@ -1,4 +1,4 @@
-import { BindTouchPad } from "./touch-pad.mjs";
+import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
 import { Ball, Paddle, ReadLevel, ReadShape } from "./classic.mjs?v=578e14901c3a";
 import { GameAudio } from "./audio.mjs";
@@ -491,6 +491,9 @@ function _ResetInput() {
 }
 
 function _ControlHint() {
+    const menu = document.querySelector("#touch-menu");
+    menu.hidden = intro !== "game";
+    menu.setAttribute("aria-label", GameText("Click to open the menu."));
     if (intro === "menu" || intro === "notice") {
         document.querySelector("#control").textContent = intro === "menu" && menuPage === "scores" && scoreStatus ? GameText(scoreStatus) : "";
         return;
@@ -637,25 +640,36 @@ try {
     intro = "ready";
     drawTitle();
     _ControlHint();
+    function activateCanvas(x, y, positional) {
+        if (intro === "game") return;
+        if (intro === "menu" && menuPage === "main" && positional) {
+            const rect = context.canvas.getBoundingClientRect();
+            const row = Math.floor(((y - rect.top) * 400 / rect.height - 139) / 20);
+            if (row >= 0 && row < 8) { menuAction(row + 1); return; }
+        }
+        advanceTitle();
+    }
+    function touchClick(x, y) {
+        if (intro === "ready") void _EnableAudio();
+        activateCanvas(x, y, true);
+        if (intro === "game") { touchMode = true; _ControlHint(); }
+    }
+    document.querySelector("#touch-menu").onclick = () => enterMenu();
     BindTouchPad(context.canvas, {
         enabled: () => intro === "game",
-        start() { touchMode=true; _ControlHint(); },
-        move(x,y) {
-            const r=context.canvas.getBoundingClientRect();
-            dx+=x*640/r.width; dy+=y*400/r.height;
-        }
+        start() { touchMode = true; _ControlHint(); },
+        move(x, y) {
+            const rect = context.canvas.getBoundingClientRect();
+            dx += x * context.canvas.width / rect.width;
+            dy += y * context.canvas.height / rect.height;
+        },
+        tap: touchClick,
+        action(down, x, y) { if (down) touchClick(x, y); }
     });
     context.canvas.addEventListener("click", async (_event) => {
-        if (intro !== "game") {
-            if (intro === "menu" && menuPage === "main" && _event.detail) {
-                const rect = context.canvas.getBoundingClientRect();
-                const row = Math.floor(((_event.clientY - rect.top) * 400 / rect.height - 139) / 20);
-                if (row >= 0 && row < 8) { menuAction(row + 1); return; }
-            }
-            advanceTitle();
-            if (intro !== "game") return;
-            if (_event.pointerType === "touch") { touchMode = true; _ControlHint(); return; }
-        }
+        activateCanvas(_event.clientX, _event.clientY, _event.detail);
+        if (intro !== "game") return;
+        if (_event.pointerType === "touch") { touchMode = true; _ControlHint(); return; }
         if (_event.button !== 0 || freeMouse || document.pointerLockElement === context.canvas) return;
         touchMode=false;
         try {

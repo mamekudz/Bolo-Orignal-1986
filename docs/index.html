@@ -16,16 +16,25 @@
         .screen { position: relative; }
         #cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: black; pointer-events: none; }
         canvas { touch-action: none; display: block; background: black; image-rendering: pixelated; }
+        #touch-menu { display:none; }
+        @media (any-pointer: coarse) {
+            main { width:min(100%, 664px); min-width:0; }
+            canvas { width:100%; height:auto; }
+            #touch-menu:not([hidden]) { display:inline-block; }
+            @media (orientation: landscape) {
+                main { width:min(100%, 664px, calc((100svh - 100px) * 1.6 + 24px)); }
+            }
+        }
     </style>
 </head>
 <body>
     <main>
         <header><h1>Bolo Classic · 1986</h1>
-            <nav><select id="language" aria-label="Language"></select></nav>
+            <nav><button id="touch-menu" type="button" hidden>☰</button><select id="language" aria-label="Language"></select></nav>
         </header>
         <div class="screen"><canvas width="640" height="400" aria-label="Bolo Classic"></canvas><img id="cover" src="./bolo-cover.webp" alt="Bolo · Atari ST"></div>
         <small id="control"></small> <output id="error" role="alert"></output>
     </main>
-    <script type="module" src="./view.mjs?v=972b85679a27"></script>
+    <script type="module" src="./view.mjs?v=5f0bf363b847"></script>
 </body>
 </html>
