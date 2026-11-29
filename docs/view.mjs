@@ -1,6 +1,6 @@
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
-import { Ball, Paddle, ReadLevel, ReadShape } from "./classic.mjs?v=578e14901c3a";
+import { Ball, Paddle, ReadLevel, ReadShape } from "./classic.mjs?v=60591e637605";
 import { GameAudio } from "./audio.mjs";
 import { Stone, STONE_BY_NUMBER, STONE_TYPES } from "./stones.mjs?v=aac474588893";
 
@@ -197,6 +197,7 @@ function beginAttempt(_score) {
     const from = bits.slice();
     paddle = new Paddle(activeLevel);
     ball = new Ball(activeLevel);
+    ball.selectMagnet(stones);
     ball.score = _score;
     _Background();
     _ResetInput();
@@ -228,7 +229,6 @@ function _DrawHudLabel(_key, _shape, _x, _y, _width, _mode) {
 }
 
 function _Background() {
-    const level = activeLevel;
     bits.fill(0);
     for (let y = 0; y < 12; y++) {
         for (let x = 0; x < 20; x++) _Draw("BOLO.SHL", 0, x * 32, y * 32, "ink");
@@ -239,10 +239,10 @@ function _Background() {
         if (!stone.active) continue;
         _Draw("STONES1.SHL", 0, stone.x - 2, stone.y + 3, "mask");
         _Draw("STONES1.SHL", 0, stone.x, stone.y, "mask");
-        _Draw("STONES1.SHL", stone.spec.shape, stone.x, stone.y, "ink");
+        _Draw("STONES1.SHL", stone === ball.magnet ? 48 : stone.spec.shape, stone.x, stone.y, "ink");
     }
     bits.fill(0, 368 * 640);
-    for (const [x, spec] of [[0, STONE_BY_NUMBER[level.gravity]], [40, STONE_BY_NUMBER[level.ice]], [80, STONE_TYPES["B" + ball.bonus + "S"]]]) {
+    for (const [x, spec] of [[0, STONE_BY_NUMBER[paddle.gravityType]], [40, STONE_BY_NUMBER[paddle.iceType]], [80, STONE_TYPES["B" + ball.bonus + "S"]]]) {
         _Draw("STONES1.SHL", spec.shape, x, 370, "ink");
     }
     for (let i = 0; i < Math.min(3, lives); i++) _Draw("BOLO.SHL", 50, 180 + 15 * i, 378);
@@ -302,9 +302,12 @@ function _DrawFigures() {
     const sequence = ending ? END_FRAMES : phase === "ready" ? READY_FRAMES : NORMAL_FRAMES;
     const shape = sequence[phaseFrame];
     if (shape !== undefined && shape !== 45) _Draw("BOLO.SHL", shape, Math.floor(paddle.x) - 10, Math.floor(paddle.y) + 16, "mask");
-    if (!ending) _Draw("BOLO.SHL", 50, Math.floor(ball.x) - 10, Math.floor(ball.y) + 16, "mask");
+    if (!ending) _Draw("BOLO.SHL", ball.shape, Math.floor(ball.x) - 10, Math.floor(ball.y) + 16, "mask");
     if (shape !== undefined && shape !== 45) _Draw("BOLO.SHL", shape, Math.floor(paddle.x), Math.floor(paddle.y));
-    if (!ending) _Draw("BOLO.SHL", 50, Math.floor(ball.x), Math.floor(ball.y));
+    if (!ending) _Draw("BOLO.SHL", ball.shape, Math.floor(ball.x), Math.floor(ball.y));
+    for (const piece of ball.hazards) {
+        _Draw(piece.shape === 50 ? "STONES1.SHL" : "STONES2.SHL", piece.shape, Math.floor(piece.x), Math.floor(piece.y));
+    }
     for (const star of stars) _Draw("STARS.SHL", STAR_FRAMES[star.frame], Math.floor(star.x), Math.floor(star.y));
     bits.set(background.subarray(368 * 640), 368 * 640);
     presentBits();
@@ -414,6 +417,9 @@ function drawMenu() {
         line(hasGame ? (de ? "Spiel fortsetzen" : "Resume game") :
             (de ? "Drücke die Maustaste um das Spiel zu starten !" : "Press the left mouse button to start game !"), 346);
         line("APPLICATION SYSTEMS HEIDELBERG", 375);
+    } else if (menuPage === "quitBrick") {
+        line(de ? "Du hast den Quit-Stein getroffen." : "You have hit the QUIT brick.", 180);
+        line(de ? "Drücke die Maustaste um fortzufahren !" : "Press the mouse button to continue !", 220);
     } else if (menuPage === "victory") {
         line(de ? "!!  G R A T U L A T I O N  !!" : "!!  C O N G R A T U L A T I O N  !!", 150);
         line(de ? "Du hast den MEGA-GHOST besiegt !" : "You have beaten the MEGA-GHOST !", 180);
@@ -543,7 +549,7 @@ function advanceTitle() {
         });
     } else if (intro === "playing") enterMenu();
     else if (intro === "menu") {
-        if (menuPage === "victory") finishGame();
+        if (menuPage === "victory" || menuPage === "quitBrick") finishGame();
         else if (menuPage !== "main") enterMenu();
         else if (hasGame) menuAction(3);
         else {
@@ -657,6 +663,10 @@ function _Tick(_now) {
             phaseFrame = (phaseFrame + 1) % NORMAL_FRAMES.length;
             const survived = ball.Step(paddle, mouseX, mouseY, stones, _Play);
             dx = dy = 0;
+            if (ball.quit) { hasGame = false; enterMenu("quitBrick"); break; }
+            if (ball.extraLives) _Play(3, "ExtraBall");
+            lives = Math.min(99, lives + ball.extraLives);
+            ball.extraLives = 0;
             if (ball.boardChanged) _Background();
             if (!survived || ball.levelStep) startEnding(survived);
         } else if (++phaseFrame === END_FRAMES.length) {
@@ -692,7 +702,7 @@ try {
     }
     document.addEventListener("pointerdown", _EnableAudio);
     document.addEventListener("keydown", _EnableAudio);
-    await Promise.all(["STARS.SHL", "BOLO.HSC", "STONES.BOL", "STONES1.SHL", "BOLO.SHL", "SCOREDIG.SHL", "AVANTG18.SHL", "AVANTG24.SHL"].map(async (_file) => {
+    await Promise.all(["STARS.SHL", "BOLO.HSC", "STONES.BOL", "STONES1.SHL", "STONES2.SHL", "BOLO.SHL", "SCOREDIG.SHL", "AVANTG18.SHL", "AVANTG24.SHL"].map(async (_file) => {
         const response = await fetch("./" + _file);
         if (!response.ok) throw new Error(_file + " · HTTP " + response.status);
         resources.set(_file, new DataView(await response.arrayBuffer()));
