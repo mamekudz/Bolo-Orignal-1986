@@ -20,11 +20,32 @@ let previousRefresh = null, refreshPeriod = 0, refreshDivisor = 0;
 let refreshRemainder = 0;
 const refreshSamples = [];
 
+const cadenceButton = document.querySelector("#cadence");
+let smooth30 = false;
+try { smooth30 = localStorage.getItem("bolo1986.smooth30") === "true"; } catch {}
+cadenceButton.setAttribute("aria-pressed", String(smooth30));
+cadenceButton.addEventListener("click", () => {
+    smooth30 = !smooth30;
+    cadenceButton.setAttribute("aria-pressed", String(smooth30));
+    try { localStorage.setItem("bolo1986.smooth30", String(smooth30)); } catch {}
+    refreshDivisor = cadenceDivisor(refreshPeriod);
+});
+
+function cadenceDivisor(period) {
+    if (!period) return 0;
+    const divisor = Math.round(STEP_MS / period);
+    if (Math.abs(divisor * period / STEP_MS - 1) <= 0.02) return divisor;
+    if (!smooth30) return 0;
+    const slowDivisor = Math.round(1000 / (30 * period));
+    return Math.abs(slowDivisor * period * 30 / 1000 - 1) <= 0.02 ? slowDivisor : 0;
+}
+
 function measureRefresh(now) {
     const interval = previousRefresh === null ? 0 : now - previousRefresh;
     previousRefresh = now;
     if (interval <= 0 || interval > 100) {
         refreshSamples.length = 0;
+        refreshPeriod = 0;
         refreshDivisor = 0;
         return;
     }
@@ -35,10 +56,8 @@ function measureRefresh(now) {
     // Ignore occasional missed callbacks. Require a stable cluster before locking.
     const typical = sorted.filter(value => Math.abs(value - median) < median * 0.07);
     const period = typical.reduce((sum, value) => sum + value, 0) / typical.length;
-    const divisor = Math.round(STEP_MS / period);
-    const nearOriginal = Math.abs(divisor * period / STEP_MS - 1) <= 0.02;
-    refreshDivisor = typical.length >= 54 && nearOriginal ? divisor : 0;
-    refreshPeriod = period;
+    refreshPeriod = typical.length >= 54 ? period : 0;
+    refreshDivisor = cadenceDivisor(refreshPeriod);
 }
 
 function gameSteps(now) {
@@ -104,6 +123,7 @@ const foldHeights = [0,2,5,10,18,27,39,52,67,83,100,119,139,159,180,200,
     221,242,262,282,300,318,334,349,362,374,383,391,396,399,400];
 let titleFade = null;
 BindLanguageSelector(() => {
+    cadenceButton.textContent = GameText("Smooth 30 fps");
     _ControlHint();
     if (intro === "menu" || intro === "notice") drawMenu();
     else if (intro === "ready" || intro === "playing") drawTitle();
@@ -742,6 +762,7 @@ try {
     window.addEventListener("blur", _ResetInput);
     document.addEventListener("visibilitychange", () => {
         previousRefresh = null;
+        refreshPeriod = 0;
         refreshDivisor = 0;
         refreshSamples.length = 0;
         _ResetInput();

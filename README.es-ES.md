@@ -16,6 +16,8 @@ El monitor SM124 refresca la pantalla a 71,2 Hz. En la versión comercial de Ata
 
 **Recomendamos configurar el monitor a 70 Hz** si admite esa frecuencia. El juego mide la frecuencia de refresco del navegador y se sincroniza cuando un número entero de refrescos por fotograma lo acerca al ritmo del Atari con un margen de aproximadamente el 2 %. A 70 Hz muestra 35 fotogramas por segundo a intervalos regulares, un 1,7 % por debajo del ritmo original. A 60 Hz mantiene 35,6 pasos por segundo, de modo que algunas posiciones de la bola duran un refresco y otras dos.
 
+El botón **30 fps estables**, situado encima del campo de juego, está desactivado inicialmente. A 60 Hz, al activarlo el juego avanza un paso cada dos refrescos. El movimiento es uniforme y el juego va aproximadamente un 16 % más despacio. Pulsa de nuevo para recuperar el ritmo original. El navegador recuerda la selección. A 70 Hz ambos modos usan 35 fps.
+
 ## Jugar en local
 
 Desde el directorio del repositorio, inicia el servidor con Node.js.

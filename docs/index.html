@@ -10,6 +10,9 @@
         main { width: max-content; margin-inline: auto; padding: 12px; }
         header, nav { display: flex; align-items: center; gap: .6rem; }
         header { justify-content: space-between; margin-bottom: .75rem; }
+        header, nav { flex-wrap: wrap; }
+        button[aria-pressed=true] { background: #eee; color: #161718; }
+        button[aria-pressed=true]::before { content: '✓ '; }
         h1 { margin: 0; font-size: 1.1rem; }
         button, select { font: inherit; color: inherit; background: #28292a; border: 1px solid #666; border-radius: 3px; padding: .35rem .6rem; }
         button:disabled { opacity: .4; }
@@ -30,11 +33,11 @@
 <body>
     <main>
         <header><h1>Bolo Classic · 1986</h1>
-            <nav><button id="touch-menu" type="button" hidden>☰</button><select id="language" aria-label="Language"></select></nav>
+            <nav><button type="button" id="cadence" aria-pressed="false">Smooth 30 fps</button><button id="touch-menu" type="button" hidden>☰</button><select id="language" aria-label="Language"></select></nav>
         </header>
         <div class="screen"><canvas width="640" height="400" aria-label="Bolo Classic"></canvas><img id="cover" src="./bolo-cover.webp" alt="Bolo · Atari ST"></div>
         <small id="control"></small> <output id="error" role="alert"></output>
     </main>
-    <script type="module" src="./view.mjs?v=84a29bde1651"></script>
+    <script type="module" src="./view.mjs?v=baa1c227e58b"></script>
 </body>
 </html>

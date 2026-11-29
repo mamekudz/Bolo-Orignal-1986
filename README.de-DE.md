@@ -16,6 +16,8 @@ Der SM124 frischt das Bild mit 71,2 Hz auf. Die Hauptschleife der erhaltenen Ata
 
 **Für eine originalgetreue Wiedergabe empfehlen wir 70 Hz**, sofern dein Monitor diese Einstellung anbietet. Das Spiel misst den Bildtakt des Browsers. Ergibt eine ganze Zahl von Bildwechseln pro Spielbild eine Abweichung von höchstens rund 2 % vom Atari-Takt, synchronisiert sich das Spiel damit. Bei 70 Hz erscheint so genau bei jedem zweiten Bildwechsel ein neues Spielbild. Das ergibt gleichmäßige 35 Spielbilder pro Sekunde, rund 1,7 % langsamer als der Solltakt des Originals. Bei 60 Hz bleiben es 35,6 Spielschritte pro Sekunde. Dadurch ist die Kugel an manchen Positionen einen Bildwechsel lang zu sehen, an anderen zwei.
 
+Der Button **Gleichmäßige 30 fps** über dem Spielfeld ist zunächst ausgeschaltet. Bei 60 Hz schaltet er auf einen Spielschritt alle zwei Bildwechsel um. Die Kugel bewegt sich gleichmäßiger, das Spiel läuft rund 16 % langsamer. Ein erneuter Klick schaltet auf Originaltempo zurück. Der Browser merkt sich die Auswahl. Bei 70 Hz verwenden beide Einstellungen 35 Spielbilder pro Sekunde.
+
 ## Lokal spielen
 
 Im Repository mit Node.js starten:

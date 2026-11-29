@@ -16,6 +16,8 @@ Le SM124 rafraîchit l’écran à 71,2 Hz. Dans la version commerciale Atari co
 
 **Nous recommandons de régler le moniteur sur 70 Hz** si ce mode est disponible. Le jeu mesure la cadence du navigateur et se synchronise quand un nombre entier de rafraîchissements par image permet de rester à environ 2 % de la cadence Atari. À 70 Hz, on obtient 35 images par seconde à intervalles réguliers, soit environ 1,7 % de moins que la cadence d’origine. À 60 Hz, le jeu conserve 35,6 pas par seconde. Certaines positions de la balle restent donc visibles pendant un rafraîchissement, d’autres pendant deux.
 
+Le bouton **30 i/s stables**, au-dessus du terrain, est désactivé par défaut. À 60 Hz, il fait avancer le jeu d’un pas tous les deux rafraîchissements. Le mouvement est régulier et le jeu ralentit d’environ 16 %. Un second clic rétablit le rythme d’origine. Le navigateur mémorise ce choix. À 70 Hz, les deux modes affichent 35 images par seconde.
+
 ## Jouer en local
 
 Depuis le répertoire du dépôt, lancer le serveur avec Node.js.
