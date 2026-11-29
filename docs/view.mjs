@@ -159,10 +159,12 @@ function _Background() {
     }
     for (let i = 0; i < Math.min(3, lives); i++) _Draw("BOLO.SHL", 50, 180 + 15 * i, 378);
     _DrawHudLabel("Level", 114, 251, 370, 103, "ink");
-    _DrawHudLabel("Score", 100, 463, 372, 84, "replace");
+    const scoreDigits = Math.max(6, String(ball.score).length);
+    const scoreX = 640 - 4 - 16 * scoreDigits;
+    _DrawHudLabel("Score", 100, scoreX - 88, 372, 84, "replace");
     _Digits(lives, 2, 130);
     _Digits(levelIndex, 2, 358);
-    _Digits(ball.score, 6, 551);
+    _Digits(ball.score, scoreDigits, scoreX);
     background.set(bits);
     ball.boardChanged = false;
 }
