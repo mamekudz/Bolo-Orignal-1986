@@ -29,7 +29,11 @@ let hasGame = false;
 let muted = false;
 let noticeStarted = 0;
 let highScores = [];
-const scoresKey = "bolo.classic1986.highScores";
+const scoreEndpoint = location.hostname === "mamekudz.github.io"
+    ? "https://microgulp.dev/bolo-1986/highscores" : "/bolo-1986/highscores";
+const pendingScores = new Map();
+let scoreSync = Promise.resolve();
+let scoreStatus = "";
 let introStarted = 0;
 // Reconstructed display times in seconds. Keep the final logo up during the coda.
 const titleCueSeconds = [0, 3, 5, 10, 16, 22];
@@ -330,6 +334,7 @@ function enterMenu(page = "main") {
     intro = "menu";
     titleFade = null;
     menuPage = page;
+    if (page === "scores") refreshScores();
     if (document.pointerLockElement === context.canvas) document.exitPointerLock();
     freeMouse = false;
     touchMode = false;
@@ -362,15 +367,44 @@ function menuAction(n) {
     if (n === 8) enterMenu("about");
 }
 
+function refreshScores() {
+    scoreSync = scoreSync.then(async () => {
+        async function request(entry) {
+            const options = { cache:"no-store", credentials:"omit", referrerPolicy:"no-referrer",
+                signal:AbortSignal.timeout(8000) };
+            if (entry) Object.assign(options, { method:"POST", headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(entry) });
+            const response = await fetch(scoreEndpoint, options);
+            if (!response.ok) throw Error("HTTP " + response.status);
+            const rows = await response.json();
+            if (!Array.isArray(rows) || rows.length !== 9 || !rows.every(row => Array.isArray(row) &&
+                typeof row[0] === "string" && /^[a-zA-Z0-9 ._-]{0,11}$/.test(row[0]) && Number.isSafeInteger(row[1]))) throw Error("Invalid scores");
+            highScores = rows;
+        }
+        if (pendingScores.size) {
+            for (const [id, entry] of pendingScores) {
+                await request(entry);
+                pendingScores.delete(id);
+            }
+        } else await request();
+        scoreStatus = "";
+    }).catch(() => {
+        scoreStatus = pendingScores.size ? "Score not saved. Press F4 to retry." : "Leaderboard server unavailable.";
+    }).then(() => {
+        if (intro === "menu" && menuPage === "scores") { drawMenu(); _ControlHint(); }
+    });
+}
+
 function finishGame() {
     hasGame = false;
     if (ball.score > 0 && (highScores.length < 9 || ball.score > highScores.at(-1)[1])) {
         const name = window.prompt(document.documentElement.lang.startsWith("de") ?
             "Gib deinen Namen ein:" : "Enter your name:") || "";
-        highScores.push([name.replace(/[^a-zA-Z0-9 ._-]/g, "").slice(0, 11), ball.score]);
-        highScores.sort((a,b) => b[1] - a[1]);
-        highScores.length = Math.min(9, highScores.length);
-        try { localStorage.setItem(scoresKey, JSON.stringify(highScores)); } catch {}
+        const player = name.replace(/[^a-zA-Z0-9 ._-]/g, "").trim().slice(0, 11);
+        if (player) {
+            const id = crypto.randomUUID();
+            pendingScores.set(id, { id, name:player, score:ball.score });
+        }
     }
     enterMenu("scores");
 }
@@ -409,7 +443,7 @@ function _ResetInput() {
 
 function _ControlHint() {
     if (intro === "menu" || intro === "notice") {
-        document.querySelector("#control").textContent = "";
+        document.querySelector("#control").textContent = intro === "menu" && menuPage === "scores" && scoreStatus ? GameText(scoreStatus) : "";
         return;
     }
     if (intro !== "game") {
@@ -524,11 +558,7 @@ try {
             String.fromCharCode(table.getUint8(offset + i + 1))).join("");
         highScores.push([name, table.getUint32(offset + 12)]);
     }
-    try {
-        const saved = JSON.parse(localStorage.getItem(scoresKey));
-        if (Array.isArray(saved) && saved.length === highScores.length &&
-            saved.every(row => Array.isArray(row) && typeof row[0] === "string" && /^[a-zA-Z0-9 ._-]{0,11}$/.test(row[0]) && Number.isSafeInteger(row[1]) && row[1] >= 0)) highScores = saved;
-    } catch {}
+    refreshScores();
     overture.addEventListener("ended", () => { if (intro === "playing") enterMenu(); });
     for (let i = 0; i < 100; i++) selector.add(new Option(String(i).padStart(2, "0"), String(i)));
     intro = "ready";

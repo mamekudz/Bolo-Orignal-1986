@@ -1,4 +1,6 @@
 {
+    "Score not saved. Press F4 to retry.": "スコアを保存できませんでした。F4で再試行してください。",
+    "Leaderboard server unavailable.": "ランキングサーバーに接続できません。",
     "Click to open the menu.": "クリックするとメニューに移ります。",
     "Click to start the game.": "クリックしてゲームを開始します。",
     "Drag to steer.": "指を滑らせて操作します。",
