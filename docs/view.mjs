@@ -1,8 +1,8 @@
 import { BindTouchPad } from "./touch-pad.mjs";
 import { BindLanguageSelector, GameText } from "./language.mjs";
-import { Ball, Paddle, ReadLevel, ReadShape } from "./classic.mjs";
+import { Ball, Paddle, ReadLevel, ReadShape } from "./classic.mjs?v=578e14901c3a";
 import { GameAudio } from "./audio.mjs";
-import { Stone, STONE_BY_NUMBER, STONE_TYPES } from "./stones.mjs";
+import { Stone, STONE_BY_NUMBER, STONE_TYPES } from "./stones.mjs?v=aac474588893";
 
 const context = document.querySelector("canvas").getContext("2d");
 const selector = document.querySelector("#level");

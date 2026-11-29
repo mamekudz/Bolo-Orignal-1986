@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Stone, STONE_TYPES } from "./docs/stones.mjs";
-import { Ball, Paddle } from "./docs/classic.mjs";
+import { readFileSync } from "node:fs";
+import { Ball, Paddle, ReadLevel } from "./docs/classic.mjs";
 
 test("The classic paddle reflects at a stone even with a large mouse movement", () => {
     const level = { ice:16, gravity:10, ballX:400, ballY:300 };
@@ -41,5 +42,26 @@ test("Arrow stones kick once on the next step, including permanent arrows", () =
             assert.equal(ball.vx, 0, id);
             assert.equal(ball.vy, 0, id);
         }
+    }
+});
+
+test("Arrow hits in the original level 33 layout accelerate the moving ball", () => {
+    const data = readFileSync(new URL("./docs/STONES.BOL", import.meta.url));
+    const level = ReadLevel(new DataView(data.buffer, data.byteOffset, data.length), 33);
+    for (const [column, row, xDirection, yDirection] of [[6,2,0,1], [6,5,1,-1], [9,5,-1,-1]]) {
+        const stones = level.cells.map(c => new Stone(c.ordinal, c.x, c.y));
+        const arrow = stones[level.cells.findIndex(c => c.x === column && c.y === row)];
+        const ball = new Ball(level), paddle = new Paddle(level);
+        ball.x = arrow.x + 18;
+        ball.y = arrow.y + (yDirection > 0 ? -8 : 29);
+        ball.vy = yDirection * 3;
+        ball.Step(paddle, 0, 0, stones);
+        assert.equal(arrow.active, false);
+        const before = { x:ball.x, y:ball.y };
+        ball.Step(paddle, 0, 0, stones);
+        assert.equal(ball.vx, xDirection * 750000 / 65536);
+        assert.equal(ball.vy, yDirection * 750000 / 65536);
+        assert.ok(Math.abs(ball.y - before.y) > 11);
+        assert.equal(Math.sign(ball.x - before.x), xDirection);
     }
 });
