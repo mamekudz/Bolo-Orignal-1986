@@ -5,9 +5,6 @@ import { GameAudio } from "./audio.mjs";
 import { Stone, STONE_BY_NUMBER, STONE_TYPES } from "./stones.mjs?v=aac474588893";
 
 const context = document.querySelector("canvas").getContext("2d");
-const selector = document.querySelector("#level");
-const previous = document.querySelector("#previous");
-const next = document.querySelector("#next");
 const frame = context.createImageData(640, 400);
 const bits = new Uint8Array(640 * 400);
 const resources = new Map();
@@ -58,11 +55,6 @@ const foldHeights = [0,2,5,10,18,27,39,52,67,83,100,119,139,159,180,200,
 let titleFade = null;
 BindLanguageSelector(() => {
     _ControlHint();
-    document.querySelector("label span").textContent = GameText("Level");
-    for (const [button, key] of [[previous, "Previous level (F3)"], [next, "Next level (F4)"]]) {
-        button.title = GameText(key).replace(/ \(F[34]\)$/, "");
-        button.setAttribute("aria-label", button.title);
-    }
     if (intro === "menu" || intro === "notice") drawMenu();
     else if (intro === "ready" || intro === "playing") drawTitle();
     if (intro === "game" && activeLevel) {
@@ -127,9 +119,6 @@ function _Show(_index, _score = 0, _lives = 10) {
     stones = activeLevel.cells.map(cell => new Stone(cell.ordinal, cell.x, cell.y));
     lives = _lives;
     beginAttempt(_score);
-    selector.value = String(_index);
-    previous.disabled = _index === 0;
-    next.disabled = _index === 99;
     _ControlHint();
 }
 
@@ -645,7 +634,6 @@ try {
     }
     refreshScores();
     overture.addEventListener("ended", () => { if (intro === "playing") enterMenu(); });
-    for (let i = 0; i < 100; i++) selector.add(new Option(String(i).padStart(2, "0"), String(i)));
     intro = "ready";
     drawTitle();
     _ControlHint();
@@ -692,10 +680,6 @@ try {
     window.addEventListener("blur", _ResetInput);
     document.addEventListener("visibilitychange", _ResetInput);
     requestAnimationFrame(_Tick);
-    selector.disabled = false;
-    selector.onchange = () => _Show(Number(selector.value));
-    previous.onclick = () => _Show(Number(selector.value) - 1);
-    next.onclick = () => _Show(Number(selector.value) + 1);
     document.addEventListener("keydown", (_event) => {
         if (readLevelDigit(_event)) return;
         if (intro !== "game" && !_event.repeat && ["Enter"," "].includes(_event.key)
