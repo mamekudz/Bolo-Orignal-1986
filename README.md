@@ -20,5 +20,7 @@ Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Page
 
 ## Historische Druckurkunde
 
-Laut Meinolf Schneider hatte die Atari-Fassung von 1986 eine eigene, grafisch anders gestaltete Druckurkunde. Die Datei `URK.TIF` aus `Urkunde.ZIP` gehört zur Fassung von 1993. Für die Restaurierung der Atari-Urkunde wird noch eine Vorlage oder ein Ausdruck der 1986er Fassung gesucht.
+Laut Meinolf Schneider hatte die Atari-Fassung von 1986 eine eigene, grafisch anders gestaltete Urkunde, die das Spiel direkt auf dem Drucker ausgab. Die Datei `URK.TIF` aus `Urkunde.ZIP` gehört zur Fassung von 1993.
+
+Im Dateisystem der Programmseite von `Bolo_ASH.stx` liegen `AUTO/ABOLO.PRG`, sechs Shape-Dateien und `STONES.BOL`. Das Programm enthält den Glückwunsch zum Sieg über den MEGA-GHOST. Die Druckroutine und die für die Urkunde verwendeten Daten sind noch nicht identifiziert. Für die weitere Untersuchung ist das Programm aus dem Abbild maßgeblich: Es unterscheidet sich binär von der gleichnamigen Kopie im archivierten Entwicklungsordner.
 
