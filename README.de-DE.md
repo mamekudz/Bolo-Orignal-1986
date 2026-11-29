@@ -14,7 +14,7 @@ Im Repository mit Node.js starten:
 
     node preview.mjs
 
-Anschließend http://127.0.0.1:8786/ öffnen. Der erste Klick ins Titelbild startet Vorspann und Musik, ein weiterer Klick startet das Spiel.
+Öffne http://127.0.0.1:8786/ und klicke auf das Cover. Der Vorspann läuft mit Musik. Ein weiterer Klick führt direkt ins Menü. Klicke dort unten auf die Startaufforderung. F4 öffnet die Highscore-Liste, F5 die Punktetabelle.
 
 ## Webhosting
 

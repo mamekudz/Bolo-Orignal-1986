@@ -35,7 +35,7 @@ export class GameAudio {
     }
 
     Play(_slot, _name) {
-        if (this.context?.state !== "running") return;
+        if (this.muted || this.context?.state !== "running") return;
         const table = this.bank.tables[_name];
         if (!table) return;
         if (!this.buffers.has(_name)) {

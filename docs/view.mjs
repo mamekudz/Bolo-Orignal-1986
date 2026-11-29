@@ -24,6 +24,12 @@ const overture = new Audio("./Also-sprach-Zarathustra.wav");
 overture.preload = "auto";
 let intro = "loading";
 let titlePage = -1;
+let menuPage = "main";
+let hasGame = false;
+let muted = false;
+let noticeStarted = 0;
+let highScores = [];
+const scoresKey = "bolo.classic1986.highScores";
 let introStarted = 0;
 // Reconstructed display times in seconds. Keep the final logo up during the coda.
 const titleCueSeconds = [0, 3, 5, 10, 16, 22];
@@ -41,11 +47,12 @@ BindLanguageSelector(() => {
     _ControlHint();
     document.querySelector("label span").textContent = GameText("Level");
     for (const [button, key] of [[previous, "Previous level (F3)"], [next, "Next level (F4)"]]) {
-        button.title = GameText(key);
+        button.title = GameText(key).replace(/ \(F[34]\)$/, "");
         button.setAttribute("aria-label", button.title);
     }
-    if (intro !== "loading" && intro !== "game") drawTitle();
-    if (activeLevel) {
+    if (intro === "menu" || intro === "notice") drawMenu();
+    else if (intro === "ready" || intro === "playing") drawTitle();
+    if (intro === "game" && activeLevel) {
         _Background();
         _DrawFigures();
     }
@@ -99,6 +106,7 @@ function _Digits(_value, _count, _x) {
 function _Show(_index, _score = 0, _lives = 10) {
     document.querySelector("#cover").hidden = true;
     intro = "game";
+    hasGame = true;
     titleFade = null;
     overture.pause();
     levelIndex = _index;
@@ -264,6 +272,109 @@ function drawTitle(start = null, now = start) {
     }
 }
 
+function drawMenu() {
+    const de = document.documentElement.lang.startsWith("de");
+    const line = (message, y, x = null) => titleText(message, y, "AVANTG18.SHL", x);
+    bits.fill(0);
+    if (intro === "notice") {
+        line(de ? "Es sind 50 Levels bis der" : "There are fifty levels", 185);
+        line(de ? "MEGA-GHOST geschlagen werden kann..." : "to go until you beat the MEGA-GHOST...", 212);
+    } else if (menuPage === "main") {
+        _Draw("BOLO.SHL", 113, 245, 10, "ink");
+        _Draw("BOLO.SHL", 112, 398, 10, "ink");
+        line(de ? "geschrieben von Meinolf Schneider" : "written by Meinolf Schneider", 127);
+        const items = de ? ["Spiel abbrechen", muted ? "Ton an" : "Ton aus", "Spielpause",
+            "Liste mit höchsten Punktzahlen ansehen", "Punktetabelle ansehen", "Auf Englisch umschalten",
+            "Informationen über Megamax Modula-2", "Informationen über Bolo"] :
+            ["interrupt game", muted ? "sound on" : "sound off", "game recess", "look at high score list",
+            "look at score table", "switch to German", "Info about Megamax Modula-2", "Info about Bolo"];
+        items.forEach((item, i) => line("F" + (i + 1) + " : " + item, 155 + i * 20, 24));
+        line(hasGame ? (de ? "Spiel fortsetzen" : "Resume game") :
+            (de ? "Drücke die Maustaste um das Spiel zu starten !" : "Press the left mouse button to start game !"), 346);
+        line("APPLICATION SYSTEMS HEIDELBERG", 375);
+    } else if (menuPage === "victory") {
+        line(de ? "!!  G R A T U L A T I O N  !!" : "!!  C O N G R A T U L A T I O N  !!", 150);
+        line(de ? "Du hast den MEGA-GHOST besiegt !" : "You have beaten the MEGA-GHOST !", 180);
+        line(de ? "S P I E L" : "G A M E", 240);
+        line(de ? "E N D E" : "O V E R", 270);
+    } else if (menuPage === "scores") {
+        line(de ? "LISTE DER HÖCHSTEN PUNKTZAHLEN" : "HIGH SCORE LISTING", 52);
+        highScores.forEach(([name, score], i) => {
+            line(String(i + 1), 89 + 26*i, 100);
+            line(name || "-", 89 + 26*i, 160);
+            line(String(score), 89 + 26*i, 430);
+        });
+    } else if (menuPage === "points") {
+        line(de ? "PUNKTETABELLE" : "SCORE TABLE", 52);
+        const types = STONE_BY_NUMBER.filter(spec => spec.points > 0);
+        types.forEach((spec, i) => {
+            const x = 35 + Math.floor(i / 8) * 130, y = 78 + (i % 8) * 34;
+            _Draw("STONES1.SHL", spec.shape, x, y, "ink");
+            line(String(spec.points), y + 19, x + 44);
+        });
+    } else if (menuPage === "compiler") {
+        line("MEGAMAX Modula-2", 145);
+        line(de ? "Dieses Spiel wurde mit dem MEGAMAX" : "This game was produced with the", 195);
+        line(de ? "Modula-2 Compiler erstellt." : "Megamax Modula-2 Compiler.", 223);
+    } else {
+        line("BOLO", 135);
+        line("Meinolf Schneider", 180);
+        line("Application Systems Heidelberg", 220);
+        line(de ? "Musik: Richard Strauss" : "Music: Richard Strauss", 260);
+    }
+    presentBits();
+}
+
+function enterMenu(page = "main") {
+    overture.pause();
+    intro = "menu";
+    titleFade = null;
+    menuPage = page;
+    if (document.pointerLockElement === context.canvas) document.exitPointerLock();
+    freeMouse = false;
+    touchMode = false;
+    context.canvas.style.cursor = "";
+    _ResetInput();
+    drawMenu();
+    _ControlHint();
+}
+
+function menuAction(n) {
+    if (n === 1) { hasGame = false; enterMenu(); }
+    if (n === 2) {
+        muted = !muted;
+        audio.muted = overture.muted = muted;
+        if (muted) for (const voice of audio.voices.values()) voice.stop();
+        if (intro === "menu") drawMenu();
+    }
+    if (n === 3) {
+        if (intro === "game") enterMenu();
+        else if (hasGame) { intro = "game"; _ResetInput(); _DrawFigures(); _ControlHint(); }
+    }
+    if (n === 4) enterMenu("scores");
+    if (n === 5) enterMenu("points");
+    if (n === 6) {
+        const language = document.querySelector("#language");
+        language.value = language.value === "de-DE" ? "en-US" : "de-DE";
+        language.dispatchEvent(new Event("change"));
+    }
+    if (n === 7) enterMenu("compiler");
+    if (n === 8) enterMenu("about");
+}
+
+function finishGame() {
+    hasGame = false;
+    if (ball.score > 0 && (highScores.length < 9 || ball.score > highScores.at(-1)[1])) {
+        const name = window.prompt(document.documentElement.lang.startsWith("de") ?
+            "Gib deinen Namen ein:" : "Enter your name:") || "";
+        highScores.push([name.replace(/[^a-zA-Z0-9 ._-]/g, "").slice(0, 11), ball.score]);
+        highScores.sort((a,b) => b[1] - a[1]);
+        highScores.length = Math.min(9, highScores.length);
+        try { localStorage.setItem(scoresKey, JSON.stringify(highScores)); } catch {}
+    }
+    enterMenu("scores");
+}
+
 function advanceTitle() {
     if (intro === "ready") {
         document.querySelector("#cover").hidden = true;
@@ -277,7 +388,18 @@ function advanceTitle() {
             document.querySelector("#error").textContent = error.message;
             _ControlHint();
         });
-    } else if (intro === "playing") _Show(0);
+    } else if (intro === "playing") enterMenu();
+    else if (intro === "menu") {
+        if (menuPage === "victory") finishGame();
+        else if (menuPage !== "main") enterMenu();
+        else if (hasGame) menuAction(3);
+        else {
+            intro = "notice";
+            noticeStarted = performance.now();
+            drawMenu();
+            _ControlHint();
+        }
+    } else if (intro === "notice") _Show(0);
 }
 
 function _ResetInput() {
@@ -286,9 +408,13 @@ function _ResetInput() {
 }
 
 function _ControlHint() {
+    if (intro === "menu" || intro === "notice") {
+        document.querySelector("#control").textContent = "";
+        return;
+    }
     if (intro !== "game") {
         document.querySelector("#control").textContent = GameText(intro === "playing"
-            ? "Click to start the game." : "Click the title picture to hear the music.");
+            ? "Click to open the menu." : "Click the title picture to hear the music.");
         return;
     }
     const captured = touchMode || freeMouse || document.pointerLockElement === context.canvas;
@@ -305,6 +431,7 @@ function _Move(_event) {
 
 function _Tick(_now) {
     if (intro !== "game") {
+        if (intro === "notice" && _now - noticeStarted >= 2800) _Show(0);
         if (intro === "playing") {
             const seconds = Math.max(0, (_now - introStarted) / 1000);
             const page = seconds >= 30 ? -1 : titleCueSeconds.findLastIndex(start => start <= seconds);
@@ -332,8 +459,11 @@ function _Tick(_now) {
             if (endFrame < END_FRAMES.length) {
                 endFrame++;
                 dirty = true;
-                if (endFrame === END_FRAMES.length && levelIndex < 99) {
-                    _Show(Math.max(0, levelIndex + ball.levelStep), ball.score, lives);
+                if (endFrame === END_FRAMES.length) {
+                    const nextLevel = levelIndex + ball.levelStep;
+                    if (nextLevel === 51) { hasGame = false; enterMenu("victory"); }
+                    else if (nextLevel > 99) finishGame();
+                    else _Show(Math.max(0, nextLevel), ball.score, lives);
                     break;
                 }
             }
@@ -342,7 +472,7 @@ function _Tick(_now) {
         if (!ball.Step(paddle, dx, dy, stones, _Play)) {
             audio.Play(1, "StickDestroy");
             if (--lives === 0) {
-                _Show(levelIndex);
+                finishGame();
                 break;
             }
             const score = ball.score;
@@ -363,8 +493,8 @@ function _Tick(_now) {
         dx = dy = 0;
         lastTick += interval;
     }
-    if (dirty || oldX !== Math.floor(paddle.x) || oldY !== Math.floor(paddle.y) ||
-        ballX !== Math.floor(ball.x) || ballY !== Math.floor(ball.y)) _DrawFigures();
+    if (intro === "game" && (dirty || oldX !== Math.floor(paddle.x) || oldY !== Math.floor(paddle.y) ||
+        ballX !== Math.floor(ball.x) || ballY !== Math.floor(ball.y))) _DrawFigures();
     requestAnimationFrame(_Tick);
 }
 
@@ -383,17 +513,29 @@ try {
     }
     document.addEventListener("pointerdown", _EnableAudio);
     document.addEventListener("keydown", _EnableAudio);
-    await Promise.all(["STONES.BOL", "STONES1.SHL", "BOLO.SHL", "SCOREDIG.SHL", "AVANTG18.SHL", "AVANTG24.SHL"].map(async (_file) => {
+    await Promise.all(["BOLO.HSC", "STONES.BOL", "STONES1.SHL", "BOLO.SHL", "SCOREDIG.SHL", "AVANTG18.SHL", "AVANTG24.SHL"].map(async (_file) => {
         const response = await fetch("./" + _file);
         if (!response.ok) throw new Error(_file + " · HTTP " + response.status);
         resources.set(_file, new DataView(await response.arrayBuffer()));
     }));
+    const table = resources.get("BOLO.HSC");
+    for (let offset = 4; offset + 16 <= table.byteLength; offset += 16) {
+        const name = Array.from({length:Math.min(11, table.getUint8(offset))}, (_, i) =>
+            String.fromCharCode(table.getUint8(offset + i + 1))).join("");
+        highScores.push([name, table.getUint32(offset + 12)]);
+    }
+    try {
+        const saved = JSON.parse(localStorage.getItem(scoresKey));
+        if (Array.isArray(saved) && saved.length === highScores.length &&
+            saved.every(row => Array.isArray(row) && typeof row[0] === "string" && /^[a-zA-Z0-9 ._-]{0,11}$/.test(row[0]) && Number.isSafeInteger(row[1]) && row[1] >= 0)) highScores = saved;
+    } catch {}
+    overture.addEventListener("ended", () => { if (intro === "playing") enterMenu(); });
     for (let i = 0; i < 100; i++) selector.add(new Option(String(i).padStart(2, "0"), String(i)));
     intro = "ready";
     drawTitle();
     _ControlHint();
     BindTouchPad(context.canvas, {
-        enabled: () => Boolean(activeLevel),
+        enabled: () => intro === "game",
         start() { touchMode=true; _ControlHint(); },
         move(x,y) {
             const r=context.canvas.getBoundingClientRect();
@@ -402,6 +544,11 @@ try {
     });
     context.canvas.addEventListener("click", async (_event) => {
         if (intro !== "game") {
+            if (intro === "menu" && menuPage === "main" && _event.detail) {
+                const rect = context.canvas.getBoundingClientRect();
+                const row = Math.floor(((_event.clientY - rect.top) * 400 / rect.height - 139) / 20);
+                if (row >= 0 && row < 8) { menuAction(row + 1); return; }
+            }
             advanceTitle();
             if (intro !== "game") return;
             if (_event.pointerType === "touch") { touchMode = true; _ControlHint(); return; }
@@ -441,6 +588,7 @@ try {
             return;
         }
         if (_event.key === "Escape") {
+            if (intro === "game" || intro === "menu") { enterMenu(); return; }
             touchMode=false;
             freeMouse = false;
             if (document.pointerLockElement === context.canvas) document.exitPointerLock();
@@ -448,9 +596,9 @@ try {
             _ControlHint();
             return;
         }
-        if (_event.key !== "F3" && _event.key !== "F4") return;
+        if (!/^F[1-8]$/.test(_event.key) || !["menu","game"].includes(intro)) return;
         _event.preventDefault();
-        (_event.key === "F3" ? previous : next).click();
+        if (!_event.repeat) menuAction(Number(_event.key.slice(1)));
     });
 } catch (_error) {
     document.querySelector("#error").textContent = _error.message;

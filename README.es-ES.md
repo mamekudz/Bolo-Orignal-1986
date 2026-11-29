@@ -14,7 +14,7 @@ Desde el directorio del repositorio, inicia el servidor con Node.js.
 
     node preview.mjs
 
-Abre http://127.0.0.1:8786/. Haz clic en la pantalla de título para iniciar la introducción con música. Haz clic de nuevo para empezar la partida.
+Abre http://127.0.0.1:8786/ y haz clic en la portada para iniciar la introducción con música. Otro clic te lleva al menú. Para jugar, pulsa el mensaje de inicio en la parte inferior. F4 abre la clasificación y F5 muestra el valor de los bloques.
 
 ## Alojamiento web
 

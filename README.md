@@ -14,7 +14,7 @@ From the repository directory, start the server with Node.js.
 
     node preview.mjs
 
-Open http://127.0.0.1:8786/. Click the title screen once to start the intro and its music. Click again to start the game.
+Open http://127.0.0.1:8786/ and click the cover to start the intro with music. Click again to skip to the menu, then click the start prompt near the bottom. F4 opens the high scores and F5 shows the point values.
 
 ## Web hosting
 

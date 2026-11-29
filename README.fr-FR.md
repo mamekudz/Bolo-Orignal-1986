@@ -14,7 +14,7 @@ Depuis le répertoire du dépôt, lancer le serveur avec Node.js.
 
     node preview.mjs
 
-Ouvrir http://127.0.0.1:8786/. Cliquer une première fois sur l’écran titre pour lancer le générique et sa musique. Cliquer de nouveau pour commencer la partie.
+Ouvrez http://127.0.0.1:8786/ et cliquez sur la couverture pour lancer le générique en musique. Un autre clic mène au menu. Cliquez sur le message en bas pour jouer. F4 affiche les meilleurs scores et F5 le barème des points.
 
 ## Hébergement web
 
