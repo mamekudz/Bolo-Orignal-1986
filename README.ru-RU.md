@@ -1,8 +1,10 @@
 # Bolo Classic 1986
 
-![BOLO](bolo-logo.png)
+**[Играть в Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 [English](README.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [Русский](README.ru-RU.md) · [简体中文](README.zh-CN.md)
+
+[![BOLO](bolo-logo.png)](https://mamekudz.github.io/Bolo-Orignal-1986/)
 
 ![Bolo · Atari ST](docs/bolo-cover.webp)
 
