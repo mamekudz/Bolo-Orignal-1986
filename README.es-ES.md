@@ -10,7 +10,7 @@
 
 Restauración para el navegador de la versión de Atari ST. El sitio estático completo se encuentra en `docs/` y también se puede alojar en una subruta.
 
-Meinolf Schneider recuerda Bolo como uno de los primeros juegos de Atari ST que funcionaban a 60 Hz. La versión para navegador actualiza el juego y las animaciones en pasos fijos de 1/60 de segundo. La frecuencia de imagen visible depende del navegador y de la pantalla.
+El monitor SM124 refresca la pantalla a 71,2 Hz. En la versión comercial de Atari que se conserva, el bucle principal suele necesitar dos refrescos por imagen de juego. Esto da un máximo de unos 35,6 fotogramas por segundo. La reconstrucción usa ese ritmo en todos los niveles. Queda pendiente medir la frecuencia real en el equipo original.
 
 ## Jugar en local
 

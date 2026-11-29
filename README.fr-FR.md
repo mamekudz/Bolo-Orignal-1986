@@ -10,7 +10,7 @@
 
 Restauration de la version Atari ST, jouable dans un navigateur. Le site statique se trouve entièrement dans `docs/` et peut aussi être hébergé dans un sous-répertoire.
 
-Meinolf Schneider se souvient de Bolo comme de l’un des premiers jeux Atari ST à fonctionner à 60 Hz. La version pour navigateur calcule le jeu et les animations par pas fixes de 1/60 de seconde. La cadence d’affichage dépend du navigateur et de l’écran.
+Le SM124 rafraîchit l’écran à 71,2 Hz. Dans la version commerciale Atari conservée, la boucle principale utilise normalement deux rafraîchissements par image de jeu, soit un maximum d’environ 35,6 images par seconde. La restauration adopte cette cadence pour tous les niveaux. La cadence réelle sur la machine d’origine reste à mesurer.
 
 ## Jouer en local
 

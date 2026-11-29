@@ -25,7 +25,7 @@
 
 A standalone browser restoration of the Atari ST game. The entire static site is in `docs/` and can also be hosted under a URL subpath.
 
-Meinolf Schneider recalls Bolo as an early Atari ST game that ran at 60 Hz. The browser restoration runs gameplay and animations in fixed steps of 1/60 second. The visible frame rate depends on the browser and display.
+The SM124 monitor refreshes at 71.2 Hz. The main loop in the surviving Atari release normally takes two refreshes per game frame, giving an upper limit of about 35.6 frames per second. The restoration uses that rate for gameplay on every level. Actual frame rates on original hardware have not been measured here.
 
 ### Play locally
 
@@ -57,7 +57,7 @@ The program side of `Bolo_ASH.stx` contains `AUTO/ABOLO.PRG`, six shape files, a
 
 Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt vollständig in `docs/` und lässt sich auch unter einem URL-Unterpfad betreiben.
 
-Meinolf Schneider erinnert sich an Bolo als eines der frühen Atari-ST-Spiele, die mit 60 Hz liefen. Die Browserfassung berechnet Spielgeschehen und Animationen in festen Schritten von 1/60 Sekunde. Wie viele Bilder tatsächlich sichtbar werden, hängt von Browser und Bildschirm ab.
+Der SM124 frischt das Bild mit 71,2 Hz auf. Die Hauptschleife der erhaltenen Atari-Verkaufsfassung braucht regulär zwei Bildperioden pro Spielbild. Daraus ergibt sich eine Obergrenze von rund 35,6 Spielbildern pro Sekunde. Die Rekonstruktion verwendet diesen Takt für alle Level. Eine Messung am Originalgerät steht aus.
 
 ### Lokal spielen
 
@@ -89,7 +89,7 @@ Im Dateisystem der Programmseite von `Bolo_ASH.stx` liegen `AUTO/ABOLO.PRG`, sec
 
 Restauración para el navegador de la versión de Atari ST. El sitio estático completo se encuentra en `docs/` y también se puede alojar en una subruta.
 
-Meinolf Schneider recuerda Bolo como uno de los primeros juegos de Atari ST que funcionaban a 60 Hz. La versión para navegador actualiza el juego y las animaciones en pasos fijos de 1/60 de segundo. La frecuencia de imagen visible depende del navegador y de la pantalla.
+El monitor SM124 refresca la pantalla a 71,2 Hz. En la versión comercial de Atari que se conserva, el bucle principal suele necesitar dos refrescos por imagen de juego. Esto da un máximo de unos 35,6 fotogramas por segundo. La reconstrucción usa ese ritmo en todos los niveles. Queda pendiente medir la frecuencia real en el equipo original.
 
 ### Jugar en local
 
@@ -121,7 +121,7 @@ La cara del disquete que contiene el programa en `Bolo_ASH.stx` incluye `AUTO/AB
 
 Restauration de la version Atari ST, jouable dans un navigateur. Le site statique se trouve entièrement dans `docs/` et peut aussi être hébergé dans un sous-répertoire.
 
-Meinolf Schneider se souvient de Bolo comme de l’un des premiers jeux Atari ST à fonctionner à 60 Hz. La version pour navigateur calcule le jeu et les animations par pas fixes de 1/60 de seconde. La cadence d’affichage dépend du navigateur et de l’écran.
+Le SM124 rafraîchit l’écran à 71,2 Hz. Dans la version commerciale Atari conservée, la boucle principale utilise normalement deux rafraîchissements par image de jeu, soit un maximum d’environ 35,6 images par seconde. La restauration adopte cette cadence pour tous les niveaux. La cadence réelle sur la machine d’origine reste à mesurer.
 
 ### Jouer en local
 
@@ -153,7 +153,7 @@ Dans l’image `Bolo_ASH.stx`, la face de la disquette réservée au programme c
 
 Atari ST 版をブラウザーで遊べるように復元したものです。静的サイト一式は `docs/` にあり、サブディレクトリでも公開できます。
 
-開発者のマイノルフ・シュナイダーは、Bolo を 60 Hz で動作した初期の Atari ST ゲームの一つとして記憶しています。ブラウザー版ではゲームとアニメーションを 1/60 秒刻みで更新します。実際に表示されるフレーム数はブラウザーとディスプレイによって変わります。
+SM124 の画面のリフレッシュレートは 71.2 Hz です。現存する Atari 製品版のメインループでは、通常、ゲーム画面を1枚更新するのに2回のリフレッシュを要します。コードから求めた上限は毎秒約35.6枚です。復刻版は全ステージでこの周期を採用しています。実機でのフレームレートは未計測です。
 
 ### ローカルで遊ぶ
 
@@ -185,7 +185,7 @@ Meinolf Schneider によると、1986 年の Atari 版には独自のデザイ�
 
 Atari ST판을 브라우저에서 즐길 수 있도록 복원한 버전입니다. 정적 웹사이트 전체가 `docs/`에 들어 있어 하위 경로에서도 호스팅할 수 있습니다.
 
-개발자 마이놀프 슈나이더는 Bolo를 60Hz로 작동한 초기 Atari ST 게임 중 하나로 기억합니다. 브라우저판은 게임과 애니메이션을 1/60초 단위로 갱신합니다. 실제로 표시되는 프레임 수는 브라우저와 디스플레이에 따라 달라집니다.
+SM124 모니터의 화면 주사율은 71.2Hz입니다. 현존하는 아타리 판매판의 게임 루프는 보통 화면을 두 번 갱신할 때마다 새 게임 화면을 한 장 표시합니다. 코드에서 계산한 상한은 초당 약 35.6프레임입니다. 복원판은 모든 레벨에 이 주기를 적용합니다. 원래 기기에서의 실제 프레임 수는 아직 측정하지 않았습니다.
 
 ### 로컬에서 플레이하기
 
@@ -217,7 +217,7 @@ Meinolf Schneider에 따르면 1986년 Atari판에는 독자적인 디자인의 
 
 Самостоятельная браузерная версия игры для Atari ST. Весь статический сайт находится в каталоге `docs/`. Его можно разместить и в подкаталоге сайта.
 
-Майнольф Шнайдер вспоминает Bolo как одну из ранних игр для Atari ST, работавших на частоте 60 Гц. Браузерная версия обновляет игру и анимацию с фиксированным шагом 1/60 секунды. Видимая частота кадров зависит от браузера и экрана.
+Экран SM124 обновляется с частотой 71,2 Гц. В сохранившейся коммерческой версии для Atari на один игровой кадр обычно приходится два обновления экрана. Расчётный предел составляет около 35,6 кадра в секунду. В реконструкции этот темп используется на всех уровнях. Фактическая частота кадров на оригинальном компьютере пока не измерена.
 
 ### Локальный запуск
 
@@ -249,7 +249,7 @@ Meinolf Schneider에 따르면 1986년 Atari판에는 독자적인 디자인의 
 
 这是 Atari ST 版的独立浏览器修复版。整个静态网站都在 `docs/` 目录中，也可以部署在网站的子路径下。
 
-据开发者迈诺尔夫·施奈德回忆，Bolo 是较早以 60 Hz 运行的 Atari ST 游戏之一。浏览器版以 1/60 秒为固定步长更新游戏和动画。实际显示帧率取决于浏览器和显示器。
+SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通常每两个刷新周期显示一帧新的游戏画面，因此从代码推算的上限约为每秒 35.6 帧。重制版在所有关卡都采用这一节奏。原机实际运行时的帧率尚未测量。
 
 ### 在本地游玩
 

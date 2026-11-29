@@ -13,7 +13,8 @@ const background = new Uint8Array(bits.length);
 let paddle, ball, stones, activeLevel, levelIndex, lives;
 let dx = 0, dy = 0;
 let freeMouse = false, touchMode = false;
-const STEP_MS = 1000 / 60;
+// ASH gameplay normally presents one frame every two SM124 vertical blanks.
+const STEP_MS = 2 * 1000 / 71.2;
 let lastTick = null;
 const END_FRAMES = [40,41,40,41,42,41,42,43,42,43,44,43,44,45,45,45,45];
 // BOLO.M: StickReadyAni, NormStickBlinking and StickDestroyAni.

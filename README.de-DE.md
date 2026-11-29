@@ -10,7 +10,7 @@
 
 Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt vollständig in `docs/` und lässt sich auch unter einem URL-Unterpfad betreiben.
 
-Meinolf Schneider erinnert sich an Bolo als eines der frühen Atari-ST-Spiele, die mit 60 Hz liefen. Die Browserfassung berechnet Spielgeschehen und Animationen in festen Schritten von 1/60 Sekunde. Wie viele Bilder tatsächlich sichtbar werden, hängt von Browser und Bildschirm ab.
+Der SM124 frischt das Bild mit 71,2 Hz auf. Die Hauptschleife der erhaltenen Atari-Verkaufsfassung braucht regulär zwei Bildperioden pro Spielbild. Daraus ergibt sich eine Obergrenze von rund 35,6 Spielbildern pro Sekunde. Die Rekonstruktion verwendet diesen Takt für alle Level. Eine Messung am Originalgerät steht aus.
 
 ## Lokal spielen
 
