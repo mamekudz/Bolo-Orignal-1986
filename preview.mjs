@@ -5,7 +5,7 @@ import { extname } from "node:path";
 import { scoreHandler, scorePath } from "./highscores.mjs";
 import { fileURLToPath } from "node:url";
 const site = new URL("./docs/", import.meta.url);
-const types = { ".html": "text/html; charset=utf-8", ".mjs": "text/javascript", ".json": "application/json", ".wav": "audio/wav", ".webp": "image/webp" };
+const types = { ".pdf": "application/pdf", ".png": "image/png", ".html": "text/html; charset=utf-8", ".mjs": "text/javascript", ".json": "application/json", ".wav": "audio/wav", ".webp": "image/webp" };
 const routes = new Map();
 async function collect(directory, prefix) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -17,8 +17,9 @@ async function collect(directory, prefix) {
 }
 await collect(site, "/");
 routes.set("/", routes.get("/index.html"));
+const port = Number(process.env.BOLO_PREVIEW_PORT || 8786);
 const scores = scoreHandler(fileURLToPath(new URL("./.bolo-state/", import.meta.url)), new URL("BOLO.HSC", site),
-    ["http://127.0.0.1:8786", "http://localhost:8786"]);
+    ["http://127.0.0.1:" + port, "http://localhost:" + port]);
 createServer(async (request, response) => {
     if (request.url === scorePath) return scores(request, response);
     const file = routes.get(request.url.split("?")[0]);
@@ -30,4 +31,4 @@ createServer(async (request, response) => {
     } catch {
         response.writeHead(500).end();
     }
-}).listen(8786, "127.0.0.1", () => console.log("http://127.0.0.1:8786/"));
+}).listen(port, "127.0.0.1", () => console.log("http://127.0.0.1:" + port + "/"));
