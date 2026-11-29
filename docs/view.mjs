@@ -47,25 +47,7 @@ const grayThreshold = [
 const foldHeights = [0,2,5,10,18,27,39,52,67,83,100,119,139,159,180,200,
     221,242,262,282,300,318,334,349,362,374,383,391,396,399,400];
 let titleFade = null;
-const victoryLink = document.querySelector("#victory-actions a");
-const victoryPrint = document.querySelector("#victory-actions button");
-const victoryPaper = document.querySelector("#victory-paper");
-victoryPrint.onclick = async () => {
-    try { await victoryPaper.decode(); window.print(); }
-    catch { window.location.assign(victoryLink.href); }
-};
 BindLanguageSelector(() => {
-    const locale = document.documentElement.lang.split("-")[0];
-    const edition = locale === "de" ? "de" : "en";
-    const labels = {
-        de:["Siegtafel (PDF)", "Drucken"], en:["Victory sheet (PDF)", "Print"],
-        es:["Diploma de victoria (PDF)", "Imprimir"], fr:["Diplôme de victoire (PDF)", "Imprimer"],
-        ja:["勝利証明書 (PDF)", "印刷"], ko:["승리 증서 (PDF)", "인쇄"],
-        ru:["Диплом победителя (PDF)", "Печать"], zh:["胜利证书 (PDF)", "打印"]
-    };
-    [victoryLink.textContent, victoryPrint.textContent] = labels[locale] || labels.en;
-    victoryLink.href = "./victory-" + edition + ".pdf";
-    victoryPaper.src = "./victory-" + edition + ".png";
     _ControlHint();
     document.querySelector("label span").textContent = GameText("Level");
     for (const [button, key] of [[previous, "Previous level (F3)"], [next, "Next level (F4)"]]) {
