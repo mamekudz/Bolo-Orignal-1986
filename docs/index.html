@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bolo Classic · 1986</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { min-height: 100svh; margin: 0; display: grid; align-items: safe center; background: #161718; color: #eee; font: 1rem system-ui, sans-serif; }
+        main { width: max-content; margin-inline: auto; padding: 12px; }
+        header, nav { display: flex; align-items: center; gap: .6rem; }
+        header { justify-content: space-between; margin-bottom: .75rem; }
+        h1 { margin: 0; font-size: 1.1rem; }
+        button, select { font: inherit; color: inherit; background: #28292a; border: 1px solid #666; border-radius: 3px; padding: .35rem .6rem; }
+        button:disabled { opacity: .4; }
+        canvas { touch-action: none; display: block; background: black; image-rendering: pixelated; }
+    </style>
+</head>
+<body>
+    <main>
+        <header><h1>Bolo Classic · 1986</h1>
+            <nav><select id="language" aria-label="Language"></select><button id="previous" aria-label="Previous level (F3)" disabled>‹</button>
+                <label><span>Level</span> <select id="level" disabled></select></label>
+                <button id="next" aria-label="Next level (F4)" disabled>›</button></nav>
+        </header>
+        <canvas width="640" height="400" aria-label="Bolo Classic"></canvas>
+        <small id="control"></small> <output id="error" role="alert"></output>
+    </main>
+    <script type="module" src="./view.mjs"></script>
+</body>
+</html>
