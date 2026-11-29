@@ -1,0 +1,29 @@
+# Bolo Classic 1986
+
+![BOLO](bolo-logo.png)
+
+[English](README.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [Русский](README.ru-RU.md) · [简体中文](README.zh-CN.md)
+
+Restauración para el navegador de la versión de Atari ST. El sitio estático completo se encuentra en `docs/` y también se puede alojar en una subruta.
+
+## Jugar en local
+
+Desde el directorio del repositorio, inicia el servidor con Node.js.
+
+    node preview.mjs
+
+Abre http://127.0.0.1:8786/. Haz clic en la pantalla de título para iniciar la introducción con música. Haz clic de nuevo para empezar la partida.
+
+## Alojamiento web
+
+Copia el contenido de `docs/` en un servidor web estático. En GitHub Pages, selecciona la carpeta `/docs` de la rama `main` como origen de publicación. Para una prueba privada, restringe el acceso desde el servicio de alojamiento.
+
+## Ejecutar la prueba
+
+    node --test classic.test.mjs
+
+## El diploma impreso original
+
+Según Meinolf Schneider, la edición de Atari de 1986 enviaba directamente a la impresora un diploma con diseño propio. El archivo `URK.TIF` de `Urkunde.ZIP` pertenece a la edición de 1993.
+
+La cara del disquete que contiene el programa en `Bolo_ASH.stx` incluye `AUTO/ABOLO.PRG`, seis archivos de gráficos y `STONES.BOL`. El programa contiene un mensaje de felicitación por derrotar al MEGA-GHOST. Aún no se han identificado la rutina de impresión ni los datos del diploma. Para continuar la investigación hay que usar el ejecutable de la imagen de disco, ya que su contenido binario difiere del de la copia homónima del directorio de desarrollo archivado.

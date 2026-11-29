@@ -1,26 +1,29 @@
 # Bolo Classic 1986
 
-Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt vollständig in `docs/` und lässt sich auch unter einem URL-Unterpfad betreiben.
+![BOLO](bolo-logo.png)
 
-## Lokal spielen
+[English](README.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [Русский](README.ru-RU.md) · [简体中文](README.zh-CN.md)
 
-Im Repository mit Node.js starten:
+A standalone browser restoration of the Atari ST game. The entire static site is in `docs/` and can also be hosted under a URL subpath.
+
+## Play locally
+
+From the repository directory, start the server with Node.js.
 
     node preview.mjs
 
-Anschließend http://127.0.0.1:8786/ öffnen. Der erste Klick ins Titelbild startet Vorspann und Musik, ein weiterer Klick startet das Spiel.
+Open http://127.0.0.1:8786/. Click the title screen once to start the intro and its music. Click again to start the game.
 
-## Webhosting
+## Web hosting
 
-Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Pages kann der Ordner `/docs` auf dem Branch `main` als Quelle gewählt werden. Für einen geschlossenen Test den Zugriff beim Hosting beschränken.
+Copy the contents of `docs/` to a static web server. For GitHub Pages, select the `/docs` folder on the `main` branch as the publishing source. For a closed playtest, restrict access through your hosting provider.
 
-## Test
+## Run the test
 
     node --test classic.test.mjs
 
-## Historische Druckurkunde
+## The original printed certificate
 
-Laut Meinolf Schneider hatte die Atari-Fassung von 1986 eine eigene, grafisch anders gestaltete Urkunde, die das Spiel direkt auf dem Drucker ausgab. Die Datei `URK.TIF` aus `Urkunde.ZIP` gehört zur Fassung von 1993.
+Meinolf Schneider recalls that the 1986 Atari edition sent its own distinct certificate directly to the printer. The `URK.TIF` file in `Urkunde.ZIP` belongs to the 1993 edition.
 
-Im Dateisystem der Programmseite von `Bolo_ASH.stx` liegen `AUTO/ABOLO.PRG`, sechs Shape-Dateien und `STONES.BOL`. Das Programm enthält den Glückwunsch zum Sieg über den MEGA-GHOST. Die Druckroutine und die für die Urkunde verwendeten Daten sind noch nicht identifiziert. Für die weitere Untersuchung ist das Programm aus dem Abbild maßgeblich: Es unterscheidet sich binär von der gleichnamigen Kopie im archivierten Entwicklungsordner.
-
+The program side of `Bolo_ASH.stx` contains `AUTO/ABOLO.PRG`, six shape files, and `STONES.BOL`. The program contains a message congratulating the player on defeating the MEGA-GHOST. The printing routine and certificate data have yet to be identified. Further investigation should use the executable from the disk image, because the copy with the same name in the archived development directory differs at the binary level.

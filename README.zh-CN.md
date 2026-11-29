@@ -1,0 +1,29 @@
+# Bolo Classic 1986
+
+![BOLO](bolo-logo.png)
+
+[English](README.md) · [Deutsch](README.de-DE.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [Русский](README.ru-RU.md) · [简体中文](README.zh-CN.md)
+
+这是 Atari ST 版的独立浏览器修复版。整个静态网站都在 `docs/` 目录中，也可以部署在网站的子路径下。
+
+## 在本地游玩
+
+在仓库目录中使用 Node.js 启动服务器。
+
+    node preview.mjs
+
+打开 http://127.0.0.1:8786/ 。点击标题画面即可播放片头和音乐，再点击一次即可开始游戏。
+
+## 网站托管
+
+将 `docs/` 目录中的内容复制到静态 Web 服务器上。使用 GitHub Pages 时，可选择 `main` 分支的 `/docs` 文件夹作为发布源。如需进行封闭测试，请在托管服务中限制访问。
+
+## 运行测试
+
+    node --test classic.test.mjs
+
+## 原版的纸质证书
+
+据 Meinolf Schneider 回忆，1986 年的 Atari 版有一张独立设计的证书，游戏会将其直接输出到打印机。`Urkunde.ZIP` 中的 `URK.TIF` 属于 1993 年版。
+
+在磁盘镜像 `Bolo_ASH.stx` 中，存放程序的盘面包含 `AUTO/ABOLO.PRG`、六个图形文件和 `STONES.BOL`。程序中有一段祝贺玩家击败 MEGA-GHOST 的文字。打印例程和证书数据仍有待确认。后续调查应使用磁盘镜像中的可执行文件，因为它与开发目录存档中的同名文件在二进制内容上有所不同。
