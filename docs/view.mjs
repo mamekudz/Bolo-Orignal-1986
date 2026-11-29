@@ -72,6 +72,7 @@ const STAR_FRAMES = [0,1,2,3,4,5,6,5,4,3,2,1];
 let phase = "playing", phaseFrame = 0;
 let stars = [];
 let levelFade = null;
+const LAST_PLAYABLE_LEVEL = 50;
 let levelTens = null;
 let requestedLevel = null;
 let audio;
@@ -574,8 +575,10 @@ function readLevelDigit(event) {
     if (levelTens === null) {
         levelTens = 10 * digit;
     } else {
-        requestedLevel = levelTens + digit;
+        const target = levelTens + digit;
         levelTens = null;
+        if (target > LAST_PLAYABLE_LEVEL) return true;
+        requestedLevel = target;
         startEnding(true);
         _DrawFigures();
     }
@@ -644,8 +647,7 @@ function _Tick(_now) {
                 _Show(requestedLevel, ball.score, lives);
             } else {
                 const nextLevel = levelIndex + ball.levelStep;
-                if (nextLevel === 51) { hasGame = false; enterMenu("victory"); }
-                else if (nextLevel > 99) finishGame();
+                if (nextLevel > LAST_PLAYABLE_LEVEL) { hasGame = false; enterMenu("victory"); }
                 else _Show(Math.max(0, nextLevel), ball.score, lives);
             }
             break;
