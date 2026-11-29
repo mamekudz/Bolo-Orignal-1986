@@ -27,7 +27,9 @@ A standalone browser restoration of the Atari ST game. The entire static site is
 
 Bolo was created by Meinolf Amekudzi, credited in the original game as Meinolf Schneider.
 
-The SM124 monitor refreshes at 71.2 Hz. The main loop in the surviving Atari release normally takes two refreshes per game frame, giving an upper limit of about 35.6 frames per second. The restoration uses that rate for gameplay on every level. Actual frame rates on original hardware have not been measured here.
+The SM124 monitor refreshes at 71.2 Hz. The main loop in the surviving Atari release normally takes two refreshes per game frame, giving an upper limit of about 35.6 frames per second. Actual frame rates on original hardware have not been measured here.
+
+**Recommended display setting: 70 Hz**, if your monitor supports it. The browser measures its refresh cadence. When a whole number of refreshes per game frame gives a rate within about 2% of the Atari timing, the game follows that cadence. At 70 Hz this gives a steady 35 frames per second, about 1.7% slower than the original target. At 60 Hz the game keeps its 35.6-step timing, so some ball positions stay on screen for one refresh and others for two.
 
 ### Play locally
 
@@ -55,7 +57,9 @@ Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt 
 
 Bolo stammt von Meinolf Amekudzi, der im Originalspiel unter seinem damaligen Namen Meinolf Schneider genannt wird.
 
-Der SM124 frischt das Bild mit 71,2 Hz auf. Die Hauptschleife der erhaltenen Atari-Verkaufsfassung braucht regulär zwei Bildperioden pro Spielbild. Daraus ergibt sich eine Obergrenze von rund 35,6 Spielbildern pro Sekunde. Die Rekonstruktion verwendet diesen Takt für alle Level. Eine Messung am Originalgerät steht aus.
+Der SM124 frischt das Bild mit 71,2 Hz auf. Die Hauptschleife der erhaltenen Atari-Verkaufsfassung braucht regulär zwei Bildperioden pro Spielbild. Daraus ergibt sich eine Obergrenze von rund 35,6 Spielbildern pro Sekunde. Eine Messung am Originalgerät steht aus.
+
+**Für eine originalgetreue Wiedergabe empfehlen wir 70 Hz**, sofern dein Monitor diese Einstellung anbietet. Das Spiel misst den Bildtakt des Browsers. Ergibt eine ganze Zahl von Bildwechseln pro Spielbild eine Abweichung von höchstens rund 2 % vom Atari-Takt, synchronisiert sich das Spiel damit. Bei 70 Hz erscheint so genau bei jedem zweiten Bildwechsel ein neues Spielbild. Das ergibt gleichmäßige 35 Spielbilder pro Sekunde, rund 1,7 % langsamer als der Solltakt des Originals. Bei 60 Hz bleiben es 35,6 Spielschritte pro Sekunde. Dadurch ist die Kugel an manchen Positionen einen Bildwechsel lang zu sehen, an anderen zwei.
 
 ### Lokal spielen
 
@@ -83,7 +87,9 @@ Restauración para el navegador de la versión de Atari ST. El sitio estático c
 
 Meinolf Amekudzi creó Bolo y figura en los créditos originales con su nombre de entonces, Meinolf Schneider.
 
-El monitor SM124 refresca la pantalla a 71,2 Hz. En la versión comercial de Atari que se conserva, el bucle principal suele necesitar dos refrescos por imagen de juego. Esto da un máximo de unos 35,6 fotogramas por segundo. La reconstrucción usa ese ritmo en todos los niveles. Queda pendiente medir la frecuencia real en el equipo original.
+El monitor SM124 refresca la pantalla a 71,2 Hz. En la versión comercial de Atari que se conserva, el bucle principal suele necesitar dos refrescos por imagen de juego. Esto da un máximo de unos 35,6 fotogramas por segundo. Queda pendiente medir la frecuencia real en el equipo original.
+
+**Recomendamos configurar el monitor a 70 Hz** si admite esa frecuencia. El juego mide la frecuencia de refresco del navegador y se sincroniza cuando un número entero de refrescos por fotograma lo acerca al ritmo del Atari con un margen de aproximadamente el 2 %. A 70 Hz muestra 35 fotogramas por segundo a intervalos regulares, un 1,7 % por debajo del ritmo original. A 60 Hz mantiene 35,6 pasos por segundo, de modo que algunas posiciones de la bola duran un refresco y otras dos.
 
 ### Jugar en local
 
@@ -111,7 +117,9 @@ Restauration de la version Atari ST, jouable dans un navigateur. Le site statiqu
 
 Meinolf Amekudzi a créé Bolo. Il apparaît au générique du jeu original sous son nom de l’époque, Meinolf Schneider.
 
-Le SM124 rafraîchit l’écran à 71,2 Hz. Dans la version commerciale Atari conservée, la boucle principale utilise normalement deux rafraîchissements par image de jeu, soit un maximum d’environ 35,6 images par seconde. La restauration adopte cette cadence pour tous les niveaux. La cadence réelle sur la machine d’origine reste à mesurer.
+Le SM124 rafraîchit l’écran à 71,2 Hz. Dans la version commerciale Atari conservée, la boucle principale utilise normalement deux rafraîchissements par image de jeu, soit un maximum d’environ 35,6 images par seconde. La cadence réelle sur la machine d’origine reste à mesurer.
+
+**Nous recommandons de régler le moniteur sur 70 Hz** si ce mode est disponible. Le jeu mesure la cadence du navigateur et se synchronise quand un nombre entier de rafraîchissements par image permet de rester à environ 2 % de la cadence Atari. À 70 Hz, on obtient 35 images par seconde à intervalles réguliers, soit environ 1,7 % de moins que la cadence d’origine. À 60 Hz, le jeu conserve 35,6 pas par seconde. Certaines positions de la balle restent donc visibles pendant un rafraîchissement, d’autres pendant deux.
 
 ### Jouer en local
 
@@ -139,7 +147,9 @@ Atari ST 版をブラウザーで遊べるように復元したものです。�
 
 Bolo の作者は Meinolf Amekudzi です。オリジナル版には当時の名前 Meinolf Schneider でクレジットされています。
 
-SM124 の画面のリフレッシュレートは 71.2 Hz です。現存する Atari 製品版のメインループでは、通常、ゲーム画面を1枚更新するのに2回のリフレッシュを要します。コードから求めた上限は毎秒約35.6枚です。復刻版は全ステージでこの周期を採用しています。実機でのフレームレートは未計測です。
+SM124 の画面のリフレッシュレートは 71.2 Hz です。現存する Atari 製品版のメインループでは、通常、ゲーム画面を1枚更新するのに2回のリフレッシュを要します。コードから求めた上限は毎秒約35.6枚です。実機でのフレームレートは未計測です。
+
+**モニターが対応している場合は 70 Hz を推奨します。** ゲームはブラウザーの描画周期を測定し、画面の更新を整数回数えることで Atari 版の周期との差が約 2% 以内に収まる場合、その周期に同期します。70 Hz では画面が 2 回更新されるごとにゲームが 1 コマ進み、毎秒 35 コマの等間隔表示になります。これは原作の想定速度より約 1.7% 遅い値です。60 Hz では毎秒 35.6 ステップを維持するため、ボールの同じ位置が画面に残る長さは更新 1 回分または 2 回分になります。
 
 ### ローカルで遊ぶ
 
@@ -167,7 +177,9 @@ Atari ST판을 브라우저에서 즐길 수 있도록 복원한 버전입니다
 
 Bolo의 제작자는 Meinolf Amekudzi입니다. 원작에는 당시 이름인 Meinolf Schneider로 표기되어 있습니다.
 
-SM124 모니터의 화면 주사율은 71.2Hz입니다. 현존하는 아타리 판매판의 게임 루프는 보통 화면을 두 번 갱신할 때마다 새 게임 화면을 한 장 표시합니다. 코드에서 계산한 상한은 초당 약 35.6프레임입니다. 복원판은 모든 레벨에 이 주기를 적용합니다. 원래 기기에서의 실제 프레임 수는 아직 측정하지 않았습니다.
+SM124 모니터의 화면 주사율은 71.2Hz입니다. 현존하는 아타리 판매판의 게임 루프는 보통 화면을 두 번 갱신할 때마다 새 게임 화면을 한 장 표시합니다. 코드에서 계산한 상한은 초당 약 35.6프레임입니다. 원래 기기에서의 실제 프레임 수는 아직 측정하지 않았습니다.
+
+**모니터에서 지원한다면 70 Hz 설정을 권장합니다.** 게임은 브라우저의 화면 갱신 주기를 측정합니다. 게임 한 프레임에 정수 번의 화면 갱신을 배정했을 때 원작 주기와의 차이가 약 2% 이내이면 그 주기에 동기화합니다. 70 Hz에서는 두 번 갱신할 때마다 한 프레임씩 일정하게 진행되어 초당 35프레임이 됩니다. 원작의 목표 속도보다 약 1.7% 느립니다. 60 Hz에서는 초당 35.6단계를 유지하므로 공이 같은 위치에 화면 갱신 한 번 또는 두 번 동안 표시됩니다.
 
 ### 로컬에서 플레이하기
 
@@ -195,7 +207,9 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 
 Автор Bolo — Meinolf Amekudzi. В титрах оригинальной игры он указан под своим тогдашним именем Meinolf Schneider.
 
-Экран SM124 обновляется с частотой 71,2 Гц. В сохранившейся коммерческой версии для Atari на один игровой кадр обычно приходится два обновления экрана. Расчётный предел составляет около 35,6 кадра в секунду. В реконструкции этот темп используется на всех уровнях. Фактическая частота кадров на оригинальном компьютере пока не измерена.
+Экран SM124 обновляется с частотой 71,2 Гц. В сохранившейся коммерческой версии для Atari на один игровой кадр обычно приходится два обновления экрана. Расчётный предел составляет около 35,6 кадра в секунду. Фактическая частота кадров на оригинальном компьютере пока не измерена.
+
+**Рекомендуем установить частоту монитора 70 Гц**, если он её поддерживает. Игра измеряет частоту обновления в браузере и синхронизируется с ней, если целое число обновлений на игровой кадр даёт отклонение от периода Atari в пределах примерно 2 %. При 70 Гц получается ровно 35 кадров в секунду с равными интервалами, примерно на 1,7 % медленнее расчётного темпа оригинала. При 60 Гц сохраняются 35,6 игровых шага в секунду, поэтому в одних положениях мяч виден одно обновление экрана, а в других — два.
 
 ### Локальный запуск
 
@@ -223,7 +237,9 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 
 Bolo 的作者是 Meinolf Amekudzi。原版游戏的制作人员名单使用了他当时的名字 Meinolf Schneider。
 
-SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通常每两个刷新周期显示一帧新的游戏画面，因此从代码推算的上限约为每秒 35.6 帧。重制版在所有关卡都采用这一节奏。原机实际运行时的帧率尚未测量。
+SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通常每两个刷新周期显示一帧新的游戏画面，因此从代码推算的上限约为每秒 35.6 帧。原机实际运行时的帧率尚未测量。
+
+**如果显示器支持，建议将刷新率设为 70 Hz。** 游戏会测量浏览器的实际刷新周期。如果每帧游戏画面占用整数个刷新周期，且与 Atari 原版周期的偏差在约 2% 以内，游戏就会同步到这一节奏。在 70 Hz 下，每两次刷新显示一帧，均匀地达到每秒 35 帧，比原版的目标速度慢约 1.7%。在 60 Hz 下，游戏保持每秒 35.6 步，因此球的某些位置只显示一个刷新周期，另一些则显示两个周期。
 
 ### 在本地游玩
 

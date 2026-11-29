@@ -16,6 +16,54 @@ let freeMouse = false, touchMode = false;
 // ASH gameplay normally presents one frame every two SM124 vertical blanks.
 const STEP_MS = 2 * 1000 / 71.2;
 let lastTick = null;
+let previousRefresh = null, refreshPeriod = 0, refreshDivisor = 0;
+let refreshRemainder = 0;
+const refreshSamples = [];
+
+function measureRefresh(now) {
+    const interval = previousRefresh === null ? 0 : now - previousRefresh;
+    previousRefresh = now;
+    if (interval <= 0 || interval > 100) {
+        refreshSamples.length = 0;
+        refreshDivisor = 0;
+        return;
+    }
+    refreshSamples.push(interval);
+    if (refreshSamples.length < 60) return;
+    const sorted = refreshSamples.splice(0).sort((a, b) => a - b);
+    const median = (sorted[29] + sorted[30]) / 2;
+    // Ignore occasional missed callbacks. Require a stable cluster before locking.
+    const typical = sorted.filter(value => Math.abs(value - median) < median * 0.07);
+    const period = typical.reduce((sum, value) => sum + value, 0) / typical.length;
+    const divisor = Math.round(STEP_MS / period);
+    const nearOriginal = Math.abs(divisor * period / STEP_MS - 1) <= 0.02;
+    refreshDivisor = typical.length >= 54 && nearOriginal ? divisor : 0;
+    refreshPeriod = period;
+}
+
+function gameSteps(now) {
+    if (lastTick === null) {
+        lastTick = now;
+        refreshRemainder = 0;
+        return 0;
+    }
+    const elapsed = Math.min(250, Math.max(0, now - lastTick));
+    lastTick = now;
+    if (refreshDivisor) {
+        const periods = Math.round(elapsed / refreshPeriod);
+        if (Math.abs(elapsed / refreshPeriod - periods) < 0.25) {
+            // Keep phase in fractions of a game step across monitor changes.
+            refreshRemainder += periods / refreshDivisor;
+        } else {
+            refreshRemainder += elapsed / STEP_MS;
+        }
+    } else {
+        refreshRemainder += elapsed / STEP_MS;
+    }
+    const steps = Math.floor(refreshRemainder + 1e-9);
+    refreshRemainder -= steps;
+    return steps;
+}
 const END_FRAMES = [40,41,40,41,42,41,42,43,42,43,44,43,44,45,45,45,45];
 // BOLO.M: StickReadyAni, NormStickBlinking and StickDestroyAni.
 const READY_FRAMES = [45,44,43,42,41,40];
@@ -542,6 +590,7 @@ function startEnding(survived) {
 }
 
 function _Tick(_now) {
+    if (!document.hidden) measureRefresh(_now);
     if (intro !== "game") {
         if (intro === "notice" && _now - noticeStarted >= 2800) _Show(0);
         if (intro === "playing") {
@@ -560,15 +609,11 @@ function _Tick(_now) {
         requestAnimationFrame(_Tick);
         return;
     }
-    // Keep the Atari step independent of the display clock. Limit catch-up after long stalls.
-    if (lastTick === null) lastTick = _now;
-    lastTick = Math.max(lastTick, _now - 250);
-    const steps = Math.floor((_now - lastTick + 1e-7) / STEP_MS);
+    const steps = gameSteps(_now);
     const mouseX = steps ? dx / steps : 0;
     const mouseY = steps ? dy / steps : 0;
     if (steps) dx = dy = 0;
     for (let step = 0; step < steps && intro === "game"; step++) {
-        lastTick += STEP_MS;
         for (const star of stars) star.frame++;
         stars = stars.filter(star => star.frame < STAR_FRAMES.length);
         if (phase === "fade") {
@@ -693,7 +738,12 @@ try {
         if (document.pointerLockElement !== context.canvas) _ResetInput();
     });
     window.addEventListener("blur", _ResetInput);
-    document.addEventListener("visibilitychange", _ResetInput);
+    document.addEventListener("visibilitychange", () => {
+        previousRefresh = null;
+        refreshDivisor = 0;
+        refreshSamples.length = 0;
+        _ResetInput();
+    });
     requestAnimationFrame(_Tick);
     document.addEventListener("keydown", (_event) => {
         if (readLevelDigit(_event)) return;
