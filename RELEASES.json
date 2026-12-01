@@ -1,6 +1,15 @@
 [
     {
         "main": 1,
+        "minor": 7,
+        "revision": 0,
+        "date": "2026-12-01",
+        "info": [
+            "All eight languages display the original Atari score label from BOLO.SHL.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
         "minor": 6,
         "revision": 0,
         "date": "2026-12-01",

@@ -249,12 +249,7 @@ function _Background() {
     _DrawHudLabel("Level", 114, 251, 370, 103, "ink");
     const scoreDigits = Math.max(6, String(ball.score).length);
     const scoreX = 640 - 4 - 16 * scoreDigits;
-    // The ASH release uses the same "Score:" bitmap in German and English.
-    if (/^(de|en)(-|$)/i.test(document.documentElement.lang)) {
-        _Draw("BOLO.SHL", 100, scoreX - 77, 372, "replace");
-    } else {
-        _DrawHudLabel("Score", 100, scoreX - 88, 372, 84, "replace");
-    }
+    _Draw("BOLO.SHL", 100, scoreX - 77, 372, "replace");
     _Digits(lives, 2, 130);
     _Digits(levelIndex, 2, 358);
     _Digits(ball.score, scoreDigits, scoreX);
