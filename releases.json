@@ -1,0 +1,70 @@
+[
+    {
+        "main": 1,
+        "minor": 6,
+        "revision": 0,
+        "date": "2026-12-01",
+        "info": [
+            "Vertical level transitions move the dithered floor by an even number of pixel rows.<context=\"release note\"/>",
+            "The German score display again uses the original Atari “Score:” graphic from BOLO.SHL at its original position.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 5,
+        "revision": 0,
+        "commits": "45dc750..f8ad44f",
+        "info": [
+            "Explosion blocks and rotors release moving objects with their original graphics and shadows. Hit behavior for all 46 block types was checked against the Atari retail version.<context=\"release note\"/>",
+            "The F1–F8 menu, opening sequence, and intertitles support all eight game languages.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 4,
+        "revision": 0,
+        "date": "2026-11-29",
+        "info": [
+            "Game timing follows the Atari version’s two-vertical-blank cycle. On 60 Hz displays, players can select a steady 30 game updates per second.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 3,
+        "revision": 0,
+        "date": "2026-11-29",
+        "commits": "7f6cda3..c4298c1",
+        "info": [
+            "Added the Atari menu, score table, high score list, and victory screen. The shared leaderboard runs on a server and starts with Meinolf at 5,000 points.<context=\"release note\"/>",
+            "The main README includes eight languages and direct links to play the game.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 2,
+        "revision": 0,
+        "date": "2026-11-29",
+        "commits": "ba91a61..68454f5",
+        "info": [
+            "Added a local preview server. The project uses the geometric logo from the Atari opening sequence and the original cover art.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 1,
+        "revision": 0,
+        "date": "2026-11-29",
+        "commit": "8d09f6a",
+        "info": [
+            "First standalone JavaScript browser version of Bolo Classic, based on the Atari ST game.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 0,
+        "revision": 0,
+        "info": [
+            "Original Bolo game for the Atari ST (1986).<context=\"release note\"/>"
+        ]
+    }
+]
