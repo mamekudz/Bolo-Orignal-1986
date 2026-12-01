@@ -263,7 +263,8 @@ function drawLevelFade() {
     const { from, direction, mode } = levelFade;
     const horizontal = direction >= 2;
     const size = horizontal ? 640 : 400;
-    const distance = (horizontal ? horizontalSteps : foldHeights)[phaseFrame];
+    // The monochrome floor repeats every two rows. Keep its phase during vertical slides.
+    const distance = horizontal ? horizontalSteps[phaseFrame] : foldHeights[phaseFrame] & ~1;
     const positive = direction === 1 || direction === 2;
     const offset = positive ? distance : -distance;
     const incoming = offset + (positive ? -size : size);
