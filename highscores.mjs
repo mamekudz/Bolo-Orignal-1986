@@ -7,7 +7,7 @@ export const scorePath = "/bolo-1986/highscores";
 const maxRows = 9;
 const origins = ["https://mamekudz.github.io", "https://microgulp.dev"];
 
-export function scoreHandler(directory, seedFile, allowedOrigins = origins) {
+export function scoreHandler(directory, seedFile, allowedOrigins = origins, options = {}) {
     const file = join(directory, "highscores.json");
     let queue = Promise.resolve();
 
@@ -24,10 +24,14 @@ export function scoreHandler(directory, seedFile, allowedOrigins = origins) {
         if (!rows.length || rows.some(row => !row.id)) {
             changed = rows.length > 0;
             rows = rows.filter(row => row.id);
-            const seed = await readFile(seedFile);
-            for (let pos = 4; pos + 16 <= seed.length; pos += 16) {
-                rows.push({ id:"seed-" + pos, name:seed.toString("latin1", pos + 1, pos + 1 + Math.min(11, seed[pos])),
-                    score:seed.readUInt32BE(pos + 12) });
+            if (options.seed) {
+                rows.push(...options.seed.map(([name,score],i)=>({id:'seed-'+i,name,score})));
+            } else {
+                const seed = await readFile(seedFile);
+                for (let pos = 4; pos + 16 <= seed.length; pos += 16) {
+                    rows.push({ id:"seed-" + pos, name:seed.toString("latin1", pos + 1, pos + 1 + Math.min(11, seed[pos])),
+                        score:seed.readUInt32BE(pos + 12) });
+                }
             }
         }
         if (entry && !rows.some(row => row.id === entry.id)) {
@@ -36,7 +40,7 @@ export function scoreHandler(directory, seedFile, allowedOrigins = origins) {
         }
         if (changed) {
             rows.sort((a, b) => b.score - a.score);
-            rows = rows.slice(0, maxRows);
+            rows = rows.slice(0, options.limit ?? maxRows);
             await mkdir(directory, { recursive:true });
             await writeFile(file + ".tmp", JSON.stringify(rows), { mode:0o600 });
             await rename(file + ".tmp", file);
@@ -51,7 +55,7 @@ export function scoreHandler(directory, seedFile, allowedOrigins = origins) {
             ...(allowedOrigins.includes(origin) ? { "Access-Control-Allow-Origin":origin } : {}),
             "Access-Control-Allow-Methods":"GET, POST, OPTIONS", "Access-Control-Allow-Headers":"Content-Type"
         }).end(data === undefined ? undefined : JSON.stringify(data));
-        if (req.url !== scorePath) return reply(404);
+        if (req.url !== (options.path ?? scorePath)) return reply(404);
         if (origin && !allowedOrigins.includes(origin)) return reply(403);
         if (req.method === "OPTIONS") return reply(204);
         if (!["GET", "POST"].includes(req.method)) return reply(405);
@@ -68,7 +72,7 @@ export function scoreHandler(directory, seedFile, allowedOrigins = origins) {
                     chunks.push(chunk);
                 }
                 const {name, score, id} = JSON.parse(Buffer.concat(chunks).toString());
-                if (typeof name !== "string" || !/^[a-zA-Z0-9 ._-]{1,11}$/.test(name) || !name.trim() ||
+                if (typeof name !== "string" || !(options.namePattern ?? /^[a-zA-Z0-9 ._-]{1,11}$/).test(name) || !name.trim() ||
                     !Number.isSafeInteger(score) || score < 1 || score > 0xffffffff ||
                     typeof id !== "string" || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) return reply(400);
                 entry = { id, name:name.trim(), score };

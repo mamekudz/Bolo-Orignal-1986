@@ -101,6 +101,7 @@ let intro = "loading";
 let titlePage = -1;
 let menuPage = "main";
 let hasGame = false;
+let paused = false;
 let muted = false;
 let noticeStarted = 0;
 let highScores = [];
@@ -182,6 +183,7 @@ function _Show(_index, _score = 0, _lives = 10) {
     document.querySelector("#cover").hidden = true;
     intro = "game";
     hasGame = true;
+    paused = false;
     titleFade = null;
     overture.pause();
     levelIndex = _index;
@@ -481,6 +483,7 @@ function drawMenu() {
 }
 
 function enterMenu(page = "main") {
+    paused = false;
     levelTens = null;
     overture.pause();
     intro = "menu";
@@ -505,7 +508,12 @@ function menuAction(n) {
         if (intro === "menu") drawMenu();
     }
     if (n === 3) {
-        if (intro === "game") enterMenu();
+        if (intro === "game") {
+            paused = !paused;
+            levelTens = null;
+            _ResetInput();
+            _ControlHint();
+        }
         else if (hasGame) { intro = "game"; _ResetInput(); _DrawFigures(); _ControlHint(); }
     }
     if (n === 4) enterMenu("scores");
@@ -605,6 +613,10 @@ function _ControlHint() {
             ? "Click to open the menu." : "Click the title picture to hear the music.");
         return;
     }
+    if (paused) {
+        document.querySelector("#control").textContent = "F3 · " + GameText("Resume game");
+        return;
+    }
     const captured = touchMode || freeMouse || document.pointerLockElement === context.canvas;
     context.canvas.style.cursor = captured ? "none" : "";
     document.querySelector("#control").textContent = GameText(touchMode ? "Drag to steer." : captured ? "Esc · Release mouse" : "Click the field to capture the mouse.");
@@ -618,7 +630,7 @@ function _Move(_event) {
 }
 
 function readLevelDigit(event) {
-    if (intro !== "game" || phase !== "playing" || !/^[0-9]$/.test(event.key)) return false;
+    if (intro !== "game" || paused || phase !== "playing" || !/^[0-9]$/.test(event.key)) return false;
     if (event.ctrlKey || event.altKey || event.metaKey ||
         event.target.closest?.("input, select, textarea, [contenteditable=true]")) return false;
     event.preventDefault();
@@ -659,7 +671,7 @@ function _Tick(_now) {
         requestAnimationFrame(_Tick);
         return;
     }
-    if (phase === "playing" && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
+    if (paused || (phase === "playing" && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas)) {
         lastTick = null;
         requestAnimationFrame(_Tick);
         return;
