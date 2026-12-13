@@ -30,8 +30,40 @@ export class GameAudio {
     }
 
     async Enable() {
-        this.context ??= new AudioContext();
-        await this.context.resume();
+        if (!this.context || this.context.state === "closed") {
+            const context = this.context = new AudioContext();
+            let attemptedRecovery = false;
+            context.onstatechange = () => {
+                if (context.state === "running") attemptedRecovery = false;
+                if (context === this.context && context.state === "interrupted" && !attemptedRecovery) {
+                    attemptedRecovery = true;
+                    this.recover?.();
+                }
+            };
+            this.buffers.clear();
+            this.voices.clear();
+        }
+        if (this.context.state !== "running") await this.context.resume();
+    }
+
+    BindActivation(reportError) {
+        // A pending resume from pointerdown must not consume the later click/touchend.
+        const activate = () => {
+            if (this.context?.state === "running") return;
+            this.Enable().catch(error => {
+                if (error.name !== "NotAllowedError" && this.context?.state !== "running") reportError(error);
+            });
+        };
+        const recover = () => {
+            if (!document.hidden && !this.muted && ["suspended", "interrupted"].includes(this.context?.state)) activate();
+        };
+        this.recover = recover;
+        for (const type of ["pointerdown", "click", "touchend", "keydown"]) {
+            document.addEventListener(type, activate, { capture:true, passive:true });
+        }
+        document.addEventListener("visibilitychange", recover);
+        window.addEventListener("focus", recover);
+        window.addEventListener("pageshow", recover);
     }
 
     Play(_slot, _name) {

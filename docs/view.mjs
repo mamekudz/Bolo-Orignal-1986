@@ -2,7 +2,7 @@ import { BindWorkshop } from "./workshop.mjs?v=b2adbcf478b3";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
 import { AtariRandom, Ball, BallReserve, DisplayLevel, GameRoom, Paddle, PrepareHazards, ReadShape } from "./classic.mjs?v=93dc4c4e9e39";
-import { GameAudio } from "./audio.mjs";
+import { GameAudio } from "./audio.mjs?v=faf6be55330f";
 import { Stone, STONE_BY_NUMBER, STONE_TYPES } from "./stones.mjs?v=769ef4b3e171";
 
 const context = document.querySelector("canvas").getContext("2d");
@@ -786,17 +786,7 @@ try {
     const bank = await fetch("./sounds.json?v=79a11a270324");
     if (!bank.ok) throw new Error("sounds.json · HTTP " + bank.status);
     audio = new GameAudio(await bank.json());
-    async function _EnableAudio() {
-        try {
-            await audio.Enable();
-            document.removeEventListener("pointerdown", _EnableAudio);
-            document.removeEventListener("keydown", _EnableAudio);
-        } catch (_error) {
-            document.querySelector("#error").textContent = _error.message;
-        }
-    }
-    document.addEventListener("pointerdown", _EnableAudio);
-    document.addEventListener("keydown", _EnableAudio);
+    audio.BindActivation(error => { document.querySelector("#error").textContent = error.message; });
     await Promise.all(["STARS.SHL", "BOLO.HSC", "STONES.BOL", "STONES1.SHL", "STONES2.SHL", "BOLO.SHL", "SCOREDIG.SHL", "AVANTG18.SHL", "AVANTG24.SHL"].map(async (_file) => {
         const response = await fetch("./" + _file);
         if (!response.ok) throw new Error(_file + " · HTTP " + response.status);
@@ -853,7 +843,6 @@ try {
         advanceTitle();
     }
     function touchClick(x, y) {
-        if (intro === "ready") void _EnableAudio();
         activateCanvas(x, y, true);
         if (intro === "game") { touchMode = true; _ControlHint(); }
     }
