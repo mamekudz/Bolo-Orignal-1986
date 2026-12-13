@@ -1,4 +1,4 @@
-# Bolo Classic 1986
+# Bolo Classic 1986 & Bolo Workshop · v2.0.0
 
 **[Bolo 1986 · GitHub Pages](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -27,6 +27,22 @@ A standalone browser restoration of the Atari ST game. The entire static site is
 
 Bolo was created by Meinolf Amekudzi, credited in the original game as Meinolf Schneider.
 
+Version 2.0.0 combines Bolo Classic and the level editor. Start with five balls and face the 185-part MEGA-GHOST at 00. The reconstruction uses the Atari random generator and fixed-point movement phases.
+
+### Bolo Workshop
+
+Open **Workshop** above the playfield. Each of the two original disks contains 100 layouts. Pick one of 46 brick types and drag across the grid. Right-click or use the eraser to remove bricks. Adjust gravity and ice above the board.
+
+**Test** plays the selected layout once. **Play collection · 50 stages** starts a full game with the current collection. Each stage picks one layout from the next pair, starting at 00/01 and ending at 98/99. The display counts down from 50 to 01 before the final encounter. Esc returns to the editor. Workshop scores stay off the leaderboard.
+
+F1 toggles help. Use F2 and F3 to place the paddle and ball. F6 clears the grid. Mark a layout with F7, select a destination and use F8 to copy or F9 to swap. Ctrl+Z undoes an edit.
+
+F4 opens a local `STONES.BOL`. F5 downloads all 100 layouts with fresh Atari checksums. Save before closing the tab. F10 returns to the game menu.
+
+**Publish** shares the current 100 layouts only after you enter a title and confirm. F5 stays local. Choose a set under **Level sets** and click **Play**. **Back to original** restores the original game menu. Only original games qualify for the leaderboard.
+
+### Display and timing
+
 The SM124 monitor refreshes at 71.2 Hz. The main loop in the surviving Atari release normally takes two refreshes per game frame, giving an upper limit of about 35.6 frames per second. Actual frame rates on original hardware have not been measured here.
 
 **Recommended display setting: 70 Hz**, if your monitor supports it. The browser measures its refresh cadence. When a whole number of refreshes per game frame gives a rate within about 2% of the Atari timing, the game follows that cadence. At 70 Hz this gives a steady 35 frames per second, about 1.7% slower than the original target. At 60 Hz the game keeps its 35.6-step timing, so some ball positions stay on screen for one refresh and others for two.
@@ -47,7 +63,7 @@ Copy the contents of `docs/` to a static web server. For GitHub Pages, select th
 
 ### Run the test
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
 
 <a id="de"></a>
 
@@ -58,6 +74,22 @@ Copy the contents of `docs/` to a static web server. For GitHub Pages, select th
 Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt vollständig in `docs/` und lässt sich auch unter einem URL-Unterpfad betreiben.
 
 Bolo stammt von Meinolf Amekudzi, der im Originalspiel unter seinem damaligen Namen Meinolf Schneider genannt wird.
+
+Version 2.0.0 vereint Bolo Classic und die Werkstatt. Du startest mit fünf Bällen. Bei 00 wartet der MEGA-GHOST aus 185 Teilen. Die Rekonstruktion nutzt den Atari-Zufallsgenerator und berechnet die Bewegungsphasen mit Festkommaarithmetik.
+
+### Bolo-Werkstatt
+
+Öffne **Werkstatt** über dem Spielfeld. Die beiden Originaldisketten enthalten je 100 Bilder. Wähle eine der 46 Steinarten und ziehe die Maus über das Raster. Mit Rechtsklick oder dem Radierer entfernst du Steine. Schwerkraft und Eis stellst du über dem Spielfeld ein.
+
+**Testen** startet einen Versuch im gewählten Bild. **Sammlung spielen · 50 Stufen** startet eine ganze Partie mit der aktuellen Sammlung. Pro Stufe wählt das Spiel ein Bild aus dem nächsten Paar, von 00/01 bis 98/99. Die Anzeige zählt von 50 auf 01 herunter. Esc führt zurück zur Werkstatt. Punkte aus Werkstattpartien bleiben außerhalb der Bestenliste.
+
+F1 schaltet die Hilfe ein und aus. Mit F2 und F3 platzierst du Schläger und Ball. F6 leert das Raster. Markiere ein Bild mit F7, wechsle zum Zielbild und drücke F8 zum Kopieren oder F9 zum Tauschen. Strg+Z macht eine Änderung rückgängig.
+
+F4 öffnet eine lokale `STONES.BOL`. F5 lädt alle 100 Bilder als `STONES.BOL` mit neu berechneten Atari-Prüfsummen in den Downloadordner des Browsers herunter. **Werkstatt verlassen** oder F10 führt ins Spielmenü. Die Änderungen bleiben im Tab erhalten, bis du eine andere Sammlung lädst, die Seite neu lädst oder den Tab schließt.
+
+**Veröffentlichen** gibt die 100 Bilder erst nach Eingabe eines Titels und Bestätigung frei. F5 speichert ausschließlich lokal. Wähle unter **Levelsets** eine Sammlung und klicke auf **Spielen**. **Zurück zum Original** führt ins ursprüngliche Spielmenü. Mit F3 kannst du eine unterbrochene Originalpartie fortsetzen. Nur Originalpartien zählen für die Bestenliste.
+
+### Bildschirm und Spieltempo
 
 Der SM124 frischt das Bild mit 71,2 Hz auf. Die Hauptschleife der erhaltenen Atari-Verkaufsfassung braucht regulär zwei Bildperioden pro Spielbild. Daraus ergibt sich eine Obergrenze von rund 35,6 Spielbildern pro Sekunde. Eine Messung am Originalgerät steht aus.
 
@@ -79,7 +111,7 @@ Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Page
 
 ### Test
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
 
 <a id="es"></a>
 
@@ -90,6 +122,22 @@ Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Page
 Restauración para el navegador de la versión de Atari ST. El sitio estático completo se encuentra en `docs/` y también se puede alojar en una subruta.
 
 Meinolf Amekudzi creó Bolo y figura en los créditos originales con su nombre de entonces, Meinolf Schneider.
+
+La versión 2.0.0 reúne Bolo Classic y el editor de niveles. Empiezas con cinco bolas. Al llegar a 00 te espera el MEGA-GHOST de 185 piezas. El juego usa el generador aleatorio de Atari y calcula las fases del movimiento en punto fijo.
+
+### Taller de Bolo
+
+Abre **Taller** encima del campo de juego. Cada uno de los dos discos originales contiene 100 pantallas. Elige entre 46 tipos de bloques y arrastra el ratón por la cuadrícula. Usa el botón derecho o el borrador para quitar bloques. Ajusta la gravedad y el hielo en la barra superior.
+
+**Probar** inicia un intento en la pantalla elegida. **Jugar colección · 50 niveles** inicia una partida completa con la colección actual. Para cada nivel se elige una pantalla del siguiente par, desde 00/01 hasta 98/99. El contador baja de 50 a 01. Esc vuelve al taller. Las partidas del taller quedan fuera de la clasificación.
+
+F1 muestra u oculta la ayuda. F2 y F3 colocan la pala y la bola. F6 vacía la cuadrícula. Marca una pantalla con F7, elige el destino y pulsa F8 para copiar o F9 para intercambiar. Ctrl+Z deshace un cambio.
+
+F4 abre un archivo local `STONES.BOL`. F5 descarga las 100 pantallas con las sumas de comprobación de Atari recalculadas. Guarda antes de cerrar la pestaña. F10 vuelve al menú.
+
+**Publicar** comparte las 100 pantallas tras indicar un título y confirmar. F5 guarda solo en local. Elige una colección en **Colecciones** y pulsa **Jugar**. **Volver al original** restaura el menú original. Solo cuentan para la clasificación las partidas originales.
+
+### Pantalla y velocidad
 
 El monitor SM124 refresca la pantalla a 71,2 Hz. En la versión comercial de Atari que se conserva, el bucle principal suele necesitar dos refrescos por imagen de juego. Esto da un máximo de unos 35,6 fotogramas por segundo. Queda pendiente medir la frecuencia real en el equipo original.
 
@@ -111,7 +159,7 @@ Copia el contenido de `docs/` en un servidor web estático. En GitHub Pages, sel
 
 ### Ejecutar la prueba
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
 
 <a id="fr"></a>
 
@@ -122,6 +170,22 @@ Copia el contenido de `docs/` en un servidor web estático. En GitHub Pages, sel
 Restauration de la version Atari ST, jouable dans un navigateur. Le site statique se trouve entièrement dans `docs/` et peut aussi être hébergé dans un sous-répertoire.
 
 Meinolf Amekudzi a créé Bolo. Il apparaît au générique du jeu original sous son nom de l’époque, Meinolf Schneider.
+
+La version 2.0.0 réunit Bolo Classic et son éditeur de niveaux. Tu commences avec cinq balles. À 00, tu affrontes le MEGA-GHOST composé de 185 éléments. Le jeu reprend le générateur aléatoire de l’Atari et calcule les phases de mouvement en virgule fixe.
+
+### Atelier Bolo
+
+Ouvre **Atelier** au-dessus du terrain. Les deux disquettes originales contiennent chacune 100 tableaux. Choisis parmi 46 types de briques et fais glisser la souris sur la grille. Le clic droit ou la gomme efface les briques. La gravité et la glace se règlent en haut.
+
+**Tester** lance un essai du tableau choisi. **Jouer la collection · 50 niveaux** lance une partie complète avec la collection actuelle. À chaque niveau, le jeu choisit un tableau de la paire suivante, de 00/01 à 98/99. Le compteur descend de 50 à 01. Échap revient à l’atelier. Les scores de l’atelier restent hors classement.
+
+F1 affiche ou masque l’aide. F2 et F3 placent la raquette et la balle. F6 vide la grille. Marque un tableau avec F7, choisis la destination, puis appuie sur F8 pour copier ou F9 pour échanger. Ctrl+Z annule une modification.
+
+F4 ouvre un fichier local `STONES.BOL`. F5 télécharge les 100 tableaux avec les sommes de contrôle Atari recalculées. Enregistre avant de fermer l’onglet. F10 revient au menu.
+
+**Publier** partage les 100 tableaux après saisie du titre et confirmation. F5 enregistre en local. Choisis une collection dans **Collections**, puis **Jouer**. **Retour à l’original** rétablit le menu initial. Seules les parties originales comptent pour le classement.
+
+### Affichage et vitesse
 
 Le SM124 rafraîchit l’écran à 71,2 Hz. Dans la version commerciale Atari conservée, la boucle principale utilise normalement deux rafraîchissements par image de jeu, soit un maximum d’environ 35,6 images par seconde. La cadence réelle sur la machine d’origine reste à mesurer.
 
@@ -143,7 +207,7 @@ Copier le contenu de `docs/` sur un serveur web statique. Pour GitHub Pages, cho
 
 ### Lancer le test
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
 
 <a id="ja"></a>
 
@@ -154,6 +218,22 @@ Copier le contenu de `docs/` sur un serveur web statique. Pour GitHub Pages, cho
 Atari ST 版をブラウザーで遊べるように復元したものです。静的サイト一式は `docs/` にあり、サブディレクトリでも公開できます。
 
 Bolo の作者は Meinolf Amekudzi です。オリジナル版には当時の名前 Meinolf Schneider でクレジットされています。
+
+バージョン 2.0.0 では Bolo Classic にステージエディターを統合しました。ボールは最初に5個あり、表示が00になると185個のパーツからなる MEGA-GHOST が登場します。Atari 版の乱数生成器を使い、移動の各段階を固定小数点で計算します。
+
+### Bolo 工房
+
+プレイ画面上部の **工房** を開きます。オリジナルのディスク2枚には、それぞれ100面が収録されています。46種類のブロックから選び、グリッドをドラッグして配置します。右クリックまたは消しゴムで削除できます。重力と氷は上部で設定します。
+
+**テスト** では選択した面を1回試せます。**全ステージを遊ぶ · 全50ステージ** では現在のデータで通しプレイできます。00/01から98/99まで順に、各ペアから1面が選ばれます。表示は50から01まで減ります。Esc で工房に戻ります。工房の得点はランキングに登録されません。
+
+F1で説明を切り替え、F2でパドル、F3でボールを配置します。F6でグリッドを消去します。F7で面をマークし、移動先を選んでF8でコピー、F9で入れ替えます。Ctrl+Zで操作を取り消せます。
+
+F4でローカルの `STONES.BOL` を開きます。F5で Atari 形式のチェックサムを再計算し、全100面をダウンロードします。タブを閉じる前に保存してください。F10でメニューに戻ります。
+
+**公開する** でタイトルを入力して確認すると全100面が公開されます。F5はローカル保存専用です。**ステージ集** で選択し、**プレイ** で開始します。**オリジナルに戻る** で元のメニューに戻ります。ランキング対象はオリジナルのみです。
+
+### 画面とゲーム速度
 
 SM124 の画面のリフレッシュレートは 71.2 Hz です。現存する Atari 製品版のメインループでは、通常、ゲーム画面を1枚更新するのに2回のリフレッシュを要します。コードから求めた上限は毎秒約35.6枚です。実機でのフレームレートは未計測です。
 
@@ -175,7 +255,7 @@ http://127.0.0.1:8786/ を開き、パッケージ画像をクリックすると
 
 ### テストの実行
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
 
 <a id="ko"></a>
 
@@ -186,6 +266,22 @@ http://127.0.0.1:8786/ を開き、パッケージ画像をクリックすると
 Atari ST판을 브라우저에서 즐길 수 있도록 복원한 버전입니다. 정적 웹사이트 전체가 `docs/`에 들어 있어 하위 경로에서도 호스팅할 수 있습니다.
 
 Bolo의 제작자는 Meinolf Amekudzi입니다. 원작에는 당시 이름인 Meinolf Schneider로 표기되어 있습니다.
+
+버전 2.0.0에서는 Bolo Classic에 스테이지 편집기를 통합했습니다. 공 5개로 시작하며 표시가 00이 되면 185개 조각으로 구성된 MEGA-GHOST가 등장합니다. Atari 난수 생성기를 사용하고 이동 단계를 고정소수점으로 계산합니다.
+
+### Bolo 공방
+
+게임 화면 위의 **공방** 을 엽니다. 원본 디스크 두 장에는 각각 100개의 화면이 있습니다. 벽돌 46종 중 하나를 골라 격자 위로 드래그하세요. 마우스 오른쪽 버튼이나 지우개로 지울 수 있습니다. 중력과 얼음은 위쪽에서 조절합니다.
+
+**테스트** 로 선택한 화면을 한 번 플레이합니다. **모음 플레이 · 50개 스테이지** 를 누르면 현재 모음으로 전체 게임을 시작합니다. 00/01부터 98/99까지 각 쌍에서 화면 하나를 고릅니다. 표시 숫자는 50에서 01로 줄어듭니다. Esc를 누르면 공방으로 돌아갑니다. 공방 점수는 순위에 등록되지 않습니다.
+
+F1은 도움말을 전환하고 F2와 F3은 각각 패들과 공을 배치합니다. F6은 격자를 비웁니다. F7로 화면을 표시한 뒤 대상을 선택하고 F8로 복사하거나 F9로 맞바꿉니다. Ctrl+Z로 변경을 취소합니다.
+
+F4로 로컬 `STONES.BOL` 파일을 엽니다. F5는 Atari 체크섬을 다시 계산해 화면 100개를 모두 다운로드합니다. 탭을 닫기 전에 저장하세요. F10으로 게임 메뉴에 돌아갑니다.
+
+**공개하기** 에서 제목을 입력하고 확인하면 화면 100개가 공개됩니다. F5는 로컬 저장 전용입니다. **레벨 모음** 에서 선택하고 **플레이** 를 누르세요. **원작으로 돌아가기** 로 원래 메뉴에 돌아갑니다. 원작만 순위에 반영됩니다.
+
+### 화면과 게임 속도
 
 SM124 모니터의 화면 주사율은 71.2Hz입니다. 현존하는 아타리 판매판의 게임 루프는 보통 화면을 두 번 갱신할 때마다 새 게임 화면을 한 장 표시합니다. 코드에서 계산한 상한은 초당 약 35.6프레임입니다. 원래 기기에서의 실제 프레임 수는 아직 측정하지 않았습니다.
 
@@ -207,7 +303,7 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 
 ### 테스트 실행
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
 
 <a id="ru"></a>
 
@@ -218,6 +314,22 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 Самостоятельная браузерная версия игры для Atari ST. Весь статический сайт находится в каталоге `docs/`. Его можно разместить и в подкаталоге сайта.
 
 Автор Bolo — Meinolf Amekudzi. В титрах оригинальной игры он указан под своим тогдашним именем Meinolf Schneider.
+
+Версия 2.0.0 объединяет Bolo Classic и редактор уровней. В начале игры у вас пять мячей. Когда счётчик дойдёт до 00, появится MEGA-GHOST из 185 частей. Игра использует генератор случайных чисел Atari и рассчитывает фазы движения с фиксированной точкой.
+
+### Мастерская Bolo
+
+Нажмите **Мастерская** над игровым полем. На двух исходных дискетах по 100 полей. Выберите один из 46 типов блоков и проведите мышью по сетке. Для удаления используйте правую кнопку или ластик. Сверху можно настроить гравитацию и лёд.
+
+**Проверить** даёт одну попытку на выбранном поле. **Играть весь набор · 50 уровней** запускает полную игру с текущим набором. Для каждого уровня игра выбирает одно поле из очередной пары, от 00/01 до 98/99. Счётчик идёт от 50 до 01. Esc возвращает в мастерскую. Очки из мастерской не попадают в таблицу рекордов.
+
+F1 переключает справку. F2 и F3 задают положение биты и мяча. F6 очищает сетку. Отметьте поле клавишей F7, выберите другое поле и нажмите F8 для копирования или F9 для обмена. Ctrl+Z отменяет изменение.
+
+F4 открывает локальный файл `STONES.BOL`. F5 скачивает все 100 полей с пересчитанными контрольными суммами Atari. Сохраните изменения перед закрытием вкладки. F10 возвращает в меню.
+
+**Опубликовать** открывает доступ ко всем 100 полям после ввода названия и подтверждения. F5 сохраняет локально. Выберите набор в **Наборы уровней** и нажмите **Играть**. **К оригиналу** возвращает исходное меню. Рекорды учитываются только для оригинала.
+
+### Экран и скорость игры
 
 Экран SM124 обновляется с частотой 71,2 Гц. В сохранившейся коммерческой версии для Atari на один игровой кадр обычно приходится два обновления экрана. Расчётный предел составляет около 35,6 кадра в секунду. Фактическая частота кадров на оригинальном компьютере пока не измерена.
 
@@ -239,7 +351,7 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 
 ### Запуск теста
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
 
 <a id="zh"></a>
 
@@ -250,6 +362,22 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 这是 Atari ST 版的独立浏览器修复版。整个静态网站都在 `docs/` 目录中，也可以部署在网站的子路径下。
 
 Bolo 的作者是 Meinolf Amekudzi。原版游戏的制作人员名单使用了他当时的名字 Meinolf Schneider。
+
+2.0.0 版将关卡编辑器整合到 Bolo Classic 中。开局有 5 个球，计数器降至 00 时，由 185 个部件组成的 MEGA-GHOST 就会出现。游戏采用 Atari 版的随机数生成器，以定点数计算各阶段的移动。
+
+### Bolo 工坊
+
+点击游戏画面上方的 **工坊**。两张原版磁盘各有 100 种布局。从 46 种砖块中选择一种，在网格上拖动即可放置。用右键或橡皮擦删除砖块。在顶部可调整重力和冰面。
+
+**试玩** 可单独尝试一次选中的布局。**游玩合集 · 50 关挑战** 使用当前合集开始完整游戏。游戏从 00/01 到 98/99 依次从每对布局中选择一个，计数器从 50 降至 01。按 Esc 返回工坊。工坊成绩不计入排行榜。
+
+F1 切换帮助，F2 和 F3 分别放置挡板和球。F6 清空网格。用 F7 标记布局，选择目标布局后按 F8 复制或按 F9 交换。Ctrl+Z 撤销更改。
+
+F4 打开本地 `STONES.BOL` 文件。F5 会重新计算 Atari 校验和并下载全部 100 种布局。关闭标签页前请先保存。F10 返回游戏菜单。
+
+点击 **发布**，输入标题并确认后，全部 100 个布局才会公开。F5 只保存到本地。在 **关卡集** 中选择并点击 **开始游戏**。点击 **返回原版** 回到原版菜单。只有原版游戏计入排行榜。
+
+### 显示与游戏速度
 
 SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通常每两个刷新周期显示一帧新的游戏画面，因此从代码推算的上限约为每秒 35.6 帧。原机实际运行时的帧率尚未测量。
 
@@ -271,4 +399,4 @@ SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通�
 
 ### 运行测试
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs

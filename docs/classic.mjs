@@ -18,6 +18,65 @@ export function ReadLevel(_data, _index) {
     };
 }
 
+// ASH TEXT $C0D4, $0764 and $06D8. The active ball is outside the reserve.
+export class BallReserve {
+    constructor() { this.count = 5; }
+
+    launch() {
+        if (this.count === 0) return false;
+        this.count--;
+        return true;
+    }
+
+    credit(amount = 1) {
+        this.count = Math.min(99, this.count + amount);
+    }
+}
+
+// ASH TEXT $0020, $0368 and $34FA. The table has a stride of 21 words.
+// Only the first 20 columns are visited. The editor's slot 50 is unrelated.
+const ghostRows = [
+    "00001111100000000000",
+    "00001111100000000000",
+    "00001010100000000000",
+    "00011111110000000000",
+    "01111000111100000000",
+    "01111101111120400000",
+    "11111111111113000000",
+    "11111111111110050000",
+    "11111111111110400000",
+    "11111111111110324000",
+    "11111111111110200000",
+    "01111111111103520000",
+    "01111111111103200000",
+    "00011111110030400000",
+    "00011111110405300000",
+    "00001111100502000000",
+    "00001111104300000000",
+    "00000111050200000000",
+    "00000111001000000000",
+    "00000111040000000000"
+];
+const ghostShapes = [0, 73, 71, 71, 72, 70];
+const ghostBounds = { 70:[-5,-5,9,9], 71:[-5,-5,10,10], 72:[-6,-5,12,11], 73:[-6,-6,12,12] };
+
+export function CreateFinalRoom() {
+    const cells = [];
+    for (let column = 0; column < 20; column++) {
+        for (let row = 0; row < 20; row++) {
+            const type = Number(ghostRows[row][column]);
+            if (!type) continue;
+            const shape = ghostShapes[type];
+            const x = 200 + row * 5 + column * 10 + (type === 2 ? column + 2 : 0);
+            const y = 70 + row * 10 - column * 5;
+            const [ox, oy, width, height] = ghostBounds[shape];
+            cells.push({ active:true, ghost:true, shape, x, y,
+                left:x + ox, top:y + oy, right:x + ox + width - 1, bottom:y + oy + height - 1 });
+        }
+    }
+    return { cells, stickX:320, stickY:340, ballX:320, ballY:300, gravity:13, ice:16, finalRoom:true };
+}
+
 // Unshifted image and mask. Each byte column contains all scan lines.
 export function ReadShape(_data, _id) {
     const base = _data.getUint32(8 + 4 * _id);
@@ -33,8 +92,86 @@ export function ReadShape(_data, _id) {
         image: _Plane(12), mask: _Plane(44) };
 }
 // BOLO.M: MoveStickAndBall, SetIce and the rectangular StickGamefield.
+// ASH TEXT $29788. The 12-bit index addresses the first 256 bytes of RND.
+const randomTable = [
+    0xe7, 0x2b, 0xc7, 0x80, 0x61, 0x9f, 0xa5, 0x60, 0xbb, 0xc7, 0x82, 0x0a, 0x76, 0x3f, 0xab, 0xd8,
+    0x66, 0x75, 0xab, 0xfe, 0x17, 0x38, 0x46, 0xe3, 0xab, 0x28, 0x76, 0xd9, 0xfb, 0x78, 0x2a, 0x5d,
+    0xfb, 0x37, 0x29, 0xa7, 0x10, 0x03, 0x94, 0x8d, 0xf8, 0x73, 0xdc, 0x12, 0xfa, 0x62, 0x90, 0x32,
+    0xb6, 0x72, 0xfe, 0xad, 0xdf, 0x27, 0x63, 0x8a, 0x08, 0x38, 0x92, 0xbd, 0xf7, 0x6e, 0x78, 0xab,
+    0x32, 0x49, 0xbf, 0x01, 0x7f, 0xbc, 0xd6, 0x52, 0x93, 0x6b, 0xd9, 0x28, 0x10, 0x93, 0x8f, 0x21,
+    0x09, 0x3b, 0xf6, 0x20, 0x02, 0x38, 0x1a, 0xd3, 0x87, 0x30, 0x5b, 0xc1, 0x63, 0x47, 0xbd, 0x03,
+    0x97, 0x45, 0x1b, 0xca, 0xe9, 0x64, 0x89, 0x02, 0x27, 0xf7, 0x89, 0x3e, 0x03, 0x84, 0x67, 0xc0,
+    0x17, 0x26, 0xfe, 0x02, 0xbc, 0xa8, 0x36, 0x70, 0x12, 0x36, 0x39, 0xd0, 0xde, 0x87, 0x10, 0xab,
+    0xcb, 0xe7, 0xef, 0xc0, 0xc9, 0x82, 0x74, 0x01, 0x34, 0x62, 0x9c, 0xd3, 0x65, 0x02, 0x73, 0xb1,
+    0x78, 0x2b, 0xd3, 0x0a, 0xbd, 0xe4, 0x52, 0xa8, 0xbc, 0x81, 0x40, 0x10, 0xdf, 0x63, 0x87, 0xfe,
+    0x98, 0xd6, 0x73, 0x0d, 0xbf, 0x98, 0x36, 0xa5, 0x90, 0x34, 0xfd, 0x7b, 0xa7, 0x3b, 0xc8, 0xd3,
+    0x93, 0x78, 0xfb, 0x7e, 0xb9, 0xd8, 0x6e, 0xf0, 0x10, 0x8b, 0xd7, 0x3e, 0x19, 0x38, 0x0d, 0xa1,
+    0x93, 0x0b, 0xf7, 0xd7, 0x23, 0x9d, 0x0c, 0xe3, 0x73, 0xfe, 0x8d, 0xdb, 0x0e, 0x89, 0xa4, 0x19,
+    0x73, 0x8b, 0xfe, 0x53, 0x99, 0x17, 0x66, 0xfd, 0x90, 0x3b, 0xf7, 0xa8, 0x33, 0x67, 0x8d, 0xa1,
+    0xbf, 0xf8, 0xe9, 0xa0, 0xd9, 0xe8, 0x30, 0x1c, 0xbc, 0x83, 0x67, 0x6f, 0xf7, 0x16, 0xa5, 0xd8,
+    0x98, 0x3b, 0xfc, 0xad, 0xad, 0xf4, 0x35, 0xf6, 0xb9, 0x8a, 0xd5, 0xe1, 0x98, 0xbd, 0x7e, 0xaf
+];
+
+function rotateWord(x) {
+    return ((x << 1) & 65535) | ((x >>> 15) & 1);
+}
+
+// RANDOMS.I, verified against the A5-based ASH implementation at $29890.
+export class AtariRandom {
+    constructor(seed = 0xe3a8) {
+        this.words = [];
+        for (let i = 15; i >= 0; i--) {
+            this.words.push(seed & 65535);
+            seed = rotateWord(seed + i);
+        }
+    }
+
+    next() {
+        let result = 0;
+        for (const word of this.words) {
+            // BTST on a byte uses only three of the four extracted bit indices.
+            result = (result << 1) | ((randomTable[(word >>> 4) & 255] >>> (word & 7)) & 1);
+        }
+        let addend = result;
+        for (let i = 0; i < 16; i++) {
+            this.words[i] = (this.words[i] + addend + 0x23) & 65535;
+            addend = rotateWord(addend);
+        }
+        return result;
+    }
+
+    integer(min, max) {
+        return min + ((this.next() & 32767) % (max - min + 1));
+    }
+}
+
+// $BCC0 selects one of two matrices per stage. $48D4 counts down to the ghost.
+export function GameRoom(data, stage, random) {
+    if (!Number.isInteger(stage) || stage < 0 || stage > 50) throw new RangeError("Stage");
+    const variant = (random.integer(0, 1000) >> 1) & 1;
+    if (stage === 50) return CreateFinalRoom();
+    const slot = 2 * stage + variant;
+    const level = ReadLevel(data, slot);
+    level.slot = slot;
+    return level;
+}
+
+export function DisplayLevel(stage, preview) {
+    return preview ? stage : 50 - stage;
+}
+
+function fixed(value) {
+    return Math.trunc(value * 65536) / 65536;
+}
+
+// FigurePhaseMove, factors from $D42C. A full step lands on the exact endpoint.
+export function PhaseOffset(speed, phase) {
+    return Math.trunc(speed * Math.floor(phase * 65536 / 3)) / 65536;
+}
+
 export class Paddle {
-    constructor(_level) {
+    constructor(_level, random = new AtariRandom()) {
+        this.random = random;
         this.x = _level.stickX;
         this.y = _level.stickY;
         this.vx = 0;
@@ -50,8 +187,8 @@ export class Paddle {
 
     setGravity(type) {
         this.gravityType = type;
-        this.gravityX = type === 37 ? randomInteger(-3000, 3000) * 10 / 65536 : 0;
-        this.gravity = type === 37 ? randomInteger(-3000, 3000) * 10 / 65536 : [0, 0x4000, 0x6000, 0x8000][type - 10] / 65536 || 0;
+        this.gravityX = type === 37 ? this.random.integer(-3000, 3000) * 10 / 65536 : 0;
+        this.gravity = type === 37 ? this.random.integer(-3000, 3000) * 10 / 65536 : [0, 0x4000, 0x6000, 0x8000][type - 10] / 65536 || 0;
     }
 
     Step(_mouseX, _mouseY) {
@@ -65,29 +202,38 @@ export class Paddle {
         // The 67 x 17 paddle has its reference point at (33, 9).
         if (this.x < 41 || this.x > 598) {
             this.x = Math.max(41, Math.min(598, this.x));
-            this.vx *= -0.5;
+            this.vx = fixed(this.vx * -0.5);
         }
         if (this.y < 17 || this.y > 352) {
             this.y = Math.max(17, Math.min(352, this.y));
-            this.vy *= -0.5;
+            this.vy = fixed(this.vy * -0.5);
         }
     }
 }
 
-function randomInteger(min, max) {
-    return min + Math.floor(Math.random() * (max - min + 1));
-}
-
 const debrisBounds = [[0, 0, 32, 13], [0, 5, 24, 17], [18, 0, 20, 22]];
-function movingStone(x, y, shape) {
+function movingStone(x, y, shape, random) {
     const rotor = shape === 53;
     const scale = rotor ? 1 / 16 : 1 / 4;
     let vx, vy;
     do {
-        vx = randomInteger(-80, 80) * scale;
-        vy = randomInteger(-80, 80) * scale;
+        vx = random.integer(-80, 80) * scale;
+        vy = random.integer(-80, 80) * scale;
     } while (Math.floor(vx) === 0 && Math.floor(vy) === 0);
     return { x, y, vx, vy, shape, rotor, frame: 0 };
+}
+
+// MakeFigures assigns velocities at construction, before the first hit.
+export function PrepareHazards(stones, random) {
+    for (const stone of stones) {
+        if (stone.ghost) {
+            stone.velocity = [random.integer(-10, 10), random.integer(-10, 10)];
+        } else if (stone.spec.ordinal === 35) {
+            stone.pieces = [50, 51, 52].map(shape => movingStone(stone.x, stone.y, shape, random));
+        } else if (stone.spec.ordinal === 46) {
+            stone.pieces = [movingStone(stone.x + 19, stone.y + 11, 53, random)];
+        }
+    }
 }
 
 function advanceHazards(ball, paddle) {
@@ -95,6 +241,17 @@ function advanceHazards(ball, paddle) {
     ball.hazards = ball.hazards.filter(piece => {
         piece.x += piece.vx;
         piece.y += piece.vy;
+        if (piece.ghost) {
+            piece.vy += 0.5;
+            piece.shape = 70 + (piece.frame++ % 4);
+            const [ox, oy, width, height] = ghostBounds[piece.shape];
+            const x = piece.x + ox, y = piece.y + oy;
+            if (x < 8 || x + width > 632 || y < 8 || y + height > 360) return false;
+            if (x > paddle.x + 33 || x + width <= paddle.x - 33 ||
+                y > paddle.y + 7 || y + height <= paddle.y - 9) return true;
+            survived = false;
+            return false;
+        }
         const [ox, oy, w, h] = piece.rotor ? [-7, -7, 13, 13] : debrisBounds[piece.shape - 50];
         const left = 8 - ox, right = 632 - w - ox;
         const top = 8 - oy, bottom = 360 - h - oy;
@@ -141,12 +298,15 @@ function _Contact(_x, _y, _dx, _dy, _left, _right, _top, _bottom) {
 }
 
 export class Ball {
-    constructor(_level) {
+    constructor(_level, random = new AtariRandom()) {
+        this.random = random;
         this.x = _level.ballX;
         this.y = _level.ballY;
         this.vx = this.vy = 0;
         this.arrowImpulseX = 0;
         this.arrowImpulseY = 0;
+        this.reflections = 0;
+        this.reflected = false;
         this.score = 0;
         this.boardChanged = false;
         this.bonus = 1;
@@ -161,10 +321,33 @@ export class Ball {
         this.magnet = null;
     }
 
+    // ContinueBoloLevel only picks a new magnet when the field is empty.
+    resumeField(stones, previousMagnet) {
+        if (previousMagnet?.active && stones.includes(previousMagnet)) this.magnet = previousMagnet;
+        else this.selectMagnet(stones);
+    }
+
+    // ASH $181C, $334E, $0662. The detached piece has its own acceleration.
+    hitGhost(piece, stones, paddle, sound) {
+        const previous = this.score;
+        this.score += 100 * this.bonus;
+        this.extraLives += Math.floor(this.score / 5000) - Math.floor(previous / 5000);
+        this.vx = fixed(this.vx * 0.5);
+        this.vy = fixed(this.vy * 0.5);
+        piece.active = false;
+        this.boardChanged = true;
+        const [vx, vy] = piece.velocity ?? [this.random.integer(-10, 10), this.random.integer(-10, 10)];
+        this.hazards.push({ ghost:true, x:piece.x, y:piece.y, frame:0, shape:70, vx, vy });
+        paddle.setGravity(37);
+        const effect = this.random.integer(0, 4);
+        sound?.([1, 2, 3, 2, 1][effect], ["FixStone", "Fix1Stone", "Fix2Stone", "Fix3Stone", "Fix4Stone"][effect]);
+        if (!stones.some(target => target.active)) this.levelStep = 1;
+    }
+
     HitStone(_stone, _method, _stones) {
         const spec = _stone.spec;
         const previousScore = this.score;
-        this.score += _stone[_method](this.bonus);
+        this.score += _stone[_method](this.bonus, this.random);
         this.extraLives += Math.floor(this.score / 5000) - Math.floor(previousScore / 5000);
         if (spec.factor) this.bonus = spec.factor;
         this.boardChanged = true;
@@ -173,8 +356,8 @@ export class Ball {
     }
 
     selectMagnet(stones) {
-        const magnets = stones.filter(stone => stone.active && stone.spec.ordinal === 38);
-        this.magnet = magnets.length ? magnets[randomInteger(0, magnets.length - 1)] : null;
+        const magnets = stones.filter(stone => stone.active && !stone.ghost && stone.spec.ordinal === 38);
+        this.magnet = magnets.length ? magnets[this.random.integer(0, magnets.length - 1)] : null;
     }
 
     applyBallEffect(stone, stones, paddle) {
@@ -185,12 +368,13 @@ export class Ball {
         else if (id >= 16 && id <= 19) paddle.setIce(id);
         else if (id === 26) this.quit = true;
         else if (id === 27) this.extraLives++;
-        else if (id === 35) {
-            for (const shape of [50, 51, 52]) this.hazards.push(movingStone(stone.x, stone.y, shape));
-        } else if (id === 46) this.hazards.push(movingStone(stone.x + 19, stone.y + 11, 53));
+        else if (id === 35 || id === 46) {
+            if (!stone.pieces) PrepareHazards([stone], this.random);
+            this.hazards.push(...stone.pieces);
+        }
         else if (id === 39 && this.shape === 50) {
             const tunnels = stones.filter(target => target.active && target.spec.ordinal === 39);
-            const exit = tunnels[randomInteger(0, tunnels.length - 1)];
+            const exit = tunnels[this.random.integer(0, tunnels.length - 1)];
             this.x = exit.x + 19;
             this.y = exit.y + 11;
             return exit;
@@ -225,6 +409,18 @@ export class Ball {
         _paddle.vy = _MassTerm(70000, sy, totalMass) + _MassTerm(this.mass, _vertical ? 2 * by - sy : by + sy, totalMass);
     }
 
+    // ASH $6230..$62EE counts pairs of adjacent contact phases. The
+    // release uses signed impulses, unlike the later BOLO.M listing.
+    recordReflection(hit) {
+        this.reflections = hit && this.reflected ? this.reflections + 1 : 0;
+        this.reflected = hit;
+        if (this.reflections > 1) {
+            this.reflections = 0;
+            this.arrowImpulseX += this.random.integer(-1000, 1000) * 1000 / 65536;
+            this.arrowImpulseY += this.random.integer(-1000, 1000) * 1000 / 65536;
+        }
+    }
+
     Step(_paddle, _mouseX, _mouseY, _stones, _sound = null) {
         let px = _paddle.x, py = _paddle.y;
         _paddle.Step(_mouseX, _mouseY);
@@ -232,7 +428,7 @@ export class Ball {
         const travelX = _paddle.x - px, travelY = _paddle.y - py;
         let firstHit = null, obstacle = null;
         for (const target of _stones) {
-            if (!target.active) continue;
+            if (!target.active || target.ghost) continue;
             const hit = _Contact(px, py, travelX, travelY, target.x - 33, target.x + 37 + 33,
                 target.y - 7, target.y + 21 + 9);
             if (hit && (!firstHit || hit.time < firstHit.time)) {
@@ -241,8 +437,8 @@ export class Ball {
             }
         }
         if (firstHit) {
-            _paddle.x = px + travelX * firstHit.time;
-            _paddle.y = py + travelY * firstHit.time;
+            _paddle.x = fixed(px + travelX * firstHit.time);
+            _paddle.y = fixed(py + travelY * firstHit.time);
             if (firstHit.vertical) _paddle.vy *= -1;
             else _paddle.vx *= -1;
             if (obstacle.spec.destroyPaddle) return false;
@@ -252,7 +448,7 @@ export class Ball {
                 if (this.levelStep) return true;
             }
         }
-        let sx = (_paddle.x - px) / 3, sy = (_paddle.y - py) / 3;
+        let stickX = _paddle.x - px, stickY = _paddle.y - py;
         let mx = 0, my = 0;
         if (this.magnet) {
             const x = this.magnet.x - Math.floor(this.x), y = this.magnet.y - Math.floor(this.y);
@@ -263,36 +459,51 @@ export class Ball {
         this.vx = _LimitBall(this.vx + _paddle.gravityX + mx + this.arrowImpulseX);
         this.vy = _LimitBall(this.vy + _paddle.gravity + my + this.arrowImpulseY);
         this.arrowImpulseX = this.arrowImpulseY = 0;
+        let segment = 0;
         for (let phase = 0; phase < 3; phase++) {
             this.updateBallSize(_stones, _paddle);
-            const dx = this.vx / 3, dy = this.vy / 3;
+            const sx = PhaseOffset(stickX, phase + 1) - PhaseOffset(stickX, phase);
+            const sy = PhaseOffset(stickY, phase + 1) - PhaseOffset(stickY, phase);
+            const dx = PhaseOffset(this.vx, segment + 1) - PhaseOffset(this.vx, segment);
+            const dy = PhaseOffset(this.vy, segment + 1) - PhaseOffset(this.vy, segment);
+            segment++;
             let contact = _Contact(this.x - px, this.y - py, dx - sx, dy - sy, -33-this.radius, 33+this.radius, -9-this.radius, 7+this.radius);
             let stone = null;
             for (const candidate of _stones) {
                 if (!candidate.active) continue;
-                const hit = _Contact(this.x, this.y, dx, dy, candidate.x - this.radius, candidate.x + 37 + this.radius,
+                const hit = candidate.ghost ?
+                    _Contact(this.x, this.y, dx, dy, candidate.left - this.radius, candidate.right + this.radius,
+                        candidate.top - this.radius, candidate.bottom + this.radius) :
+                    _Contact(this.x, this.y, dx, dy, candidate.x - this.radius, candidate.x + 37 + this.radius,
                     candidate.y - this.radius, candidate.y + 21 + this.radius);
                 if (hit && (!contact || hit.time < contact.time)) {
                     contact = hit;
                     stone = candidate;
                 }
             }
+            if (!stone?.ghost) this.recordReflection(!!contact);
             const fraction = contact ? contact.time : 1;
-            this.x += dx * fraction;
-            this.y += dy * fraction;
+            this.x = fixed(this.x + dx * fraction);
+            this.y = fixed(this.y + dy * fraction);
+            if (contact) segment = 0;
             if (contact && !stone) {
                 px += sx * fraction;
                 py += sy * fraction;
-                _paddle.x = px;
-                _paddle.y = py;
+                _paddle.x = fixed(px);
+                _paddle.y = fixed(py);
                 this.HitPaddle(_paddle, contact.vertical);
                 _sound?.(2, "LoudBallStickColl");
-                sx = sy = 0;
+                stickX = stickY = 0;
             } else {
                 px += sx;
                 py += sy;
             }
-            if (stone) {
+            if (stone?.ghost) {
+                if (contact.vertical) this.vy *= -1;
+                else this.vx *= -1;
+                this.hitGhost(stone, _stones, _paddle, _sound);
+                if (this.levelStep) return true;
+            } else if (stone) {
                 if (stone.spec.ordinal === 38) _sound?.(1, "SimpleStone");
                 else if (stone.spec.ordinal === 39) _sound?.(1, this.shape === 50 ? "Select" : "SimpleStone");
                 else _sound?.(0, stone.spec.ordinal);
@@ -316,11 +527,13 @@ export class Ball {
                 _sound?.(1, "LoudBallCushion");
                 this.x = Math.max(2 + this.radius, Math.min(638 - this.radius, this.x));
                 this.vx *= -1;
+                segment = 0;
             }
             if (this.y < 8 + this.radius) {
                 _sound?.(1, "LoudBallCushion");
                 this.y = 8 + this.radius;
                 this.vy = Math.abs(this.vy);
+                segment = 0;
             }
             if (this.y > 402) return false;
         }

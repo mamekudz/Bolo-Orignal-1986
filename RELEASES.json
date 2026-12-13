@@ -1,5 +1,18 @@
 [
     {
+        "main": 2,
+        "minor": 0,
+        "revision": 0,
+        "date": "2026-12-12",
+        "info": [
+            "Open the Bolo Workshop to edit all 46 brick types, set starting positions and test a single layout or a full 50-stage campaign.<context=\"release note\"/>",
+            "Choose from two original collections of 100 layouts each. Load and save STONES.BOL files with the original Atari checksums.<context=\"release note\"/>",
+            "Classic starts with five balls and selects one of two layouts per stage. The countdown ends at 00 with the 185-part MEGA-GHOST.<context=\"release note\"/>",
+            "The Atari random generator and fixed-point movement phases improve ball motion, joker selection and debris behavior.<context=\"release note\"/>",
+            "The Workshop supports all eight game languages and keeps test scores out of the leaderboard.<context=\"release note\"/>"
+        ]
+    },
+    {
         "main": 1,
         "minor": 7,
         "revision": 0,

@@ -2,6 +2,8 @@ import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { extname } from "node:path";
 
+import { RoomFile } from "./docs/room-file.mjs";
+import { levelSetHandler, setsPath } from "./levelsets.mjs";
 import { scoreHandler, scorePath } from "./highscores.mjs";
 import { fileURLToPath } from "node:url";
 const site = new URL("./docs/", import.meta.url);
@@ -20,7 +22,10 @@ routes.set("/", routes.get("/index.html"));
 const port = Number(process.env.BOLO_PREVIEW_PORT || 8786);
 const scores = scoreHandler(fileURLToPath(new URL("./.bolo-state/", import.meta.url)), new URL("BOLO.HSC", site),
     ["http://127.0.0.1:" + port, "http://localhost:" + port]);
+const sets = levelSetHandler(fileURLToPath(new URL("./.bolo-state/", import.meta.url)), RoomFile,
+    ["http://127.0.0.1:" + port, "http://localhost:" + port]);
 createServer(async (request, response) => {
+    if (request.url.startsWith(setsPath)) return sets(request, response);
     if (request.url === scorePath) return scores(request, response);
     const file = routes.get(request.url.split("?")[0]);
     if (!file) return response.writeHead(404).end();

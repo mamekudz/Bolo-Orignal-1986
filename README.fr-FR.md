@@ -1,4 +1,4 @@
-# Bolo Classic 1986
+# Bolo Classic 1986 & Atelier Bolo · v2.0.0
 
 **[Jouer à Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -11,6 +11,22 @@
 Restauration de la version Atari ST, jouable dans un navigateur. Le site statique se trouve entièrement dans `docs/` et peut aussi être hébergé dans un sous-répertoire.
 
 Meinolf Amekudzi a créé Bolo. Il apparaît au générique du jeu original sous son nom de l’époque, Meinolf Schneider.
+
+La version 2.0.0 réunit Bolo Classic et son éditeur de niveaux. Tu commences avec cinq balles. À 00, tu affrontes le MEGA-GHOST composé de 185 éléments. Le jeu reprend le générateur aléatoire de l’Atari et calcule les phases de mouvement en virgule fixe.
+
+## Atelier Bolo
+
+Ouvre **Atelier** au-dessus du terrain. Les deux disquettes originales contiennent chacune 100 tableaux. Choisis parmi 46 types de briques et fais glisser la souris sur la grille. Le clic droit ou la gomme efface les briques. La gravité et la glace se règlent en haut.
+
+**Tester** lance un essai du tableau choisi. **Jouer la collection · 50 niveaux** lance une partie complète avec la collection actuelle. À chaque niveau, le jeu choisit un tableau de la paire suivante, de 00/01 à 98/99. Le compteur descend de 50 à 01. Échap revient à l’atelier. Les scores de l’atelier restent hors classement.
+
+F1 affiche ou masque l’aide. F2 et F3 placent la raquette et la balle. F6 vide la grille. Marque un tableau avec F7, choisis la destination, puis appuie sur F8 pour copier ou F9 pour échanger. Ctrl+Z annule une modification.
+
+F4 ouvre un fichier local `STONES.BOL`. F5 télécharge les 100 tableaux avec les sommes de contrôle Atari recalculées. Enregistre avant de fermer l’onglet. F10 revient au menu.
+
+**Publier** partage les 100 tableaux après saisie du titre et confirmation. F5 enregistre en local. Choisis une collection dans **Collections**, puis **Jouer**. **Retour à l’original** rétablit le menu initial. Seules les parties originales comptent pour le classement.
+
+## Affichage et vitesse
 
 Le SM124 rafraîchit l’écran à 71,2 Hz. Dans la version commerciale Atari conservée, la boucle principale utilise normalement deux rafraîchissements par image de jeu, soit un maximum d’environ 35,6 images par seconde. La cadence réelle sur la machine d’origine reste à mesurer.
 
@@ -32,4 +48,4 @@ Copier le contenu de `docs/` sur un serveur web statique. Pour GitHub Pages, cho
 
 ## Lancer le test
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs

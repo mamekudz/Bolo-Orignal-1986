@@ -1,4 +1,4 @@
-# Bolo Classic 1986
+# Bolo Classic 1986 & Bolo-Werkstatt · v2.0.0
 
 **[Bolo jetzt spielen](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -11,6 +11,22 @@
 Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt vollständig in `docs/` und lässt sich auch unter einem URL-Unterpfad betreiben.
 
 Bolo stammt von Meinolf Amekudzi, der im Originalspiel unter seinem damaligen Namen Meinolf Schneider genannt wird.
+
+Version 2.0.0 vereint Bolo Classic und die Werkstatt. Du startest mit fünf Bällen. Bei 00 wartet der MEGA-GHOST aus 185 Teilen. Die Rekonstruktion nutzt den Atari-Zufallsgenerator und berechnet die Bewegungsphasen mit Festkommaarithmetik.
+
+## Bolo-Werkstatt
+
+Öffne **Werkstatt** über dem Spielfeld. Die beiden Originaldisketten enthalten je 100 Bilder. Wähle eine der 46 Steinarten und ziehe die Maus über das Raster. Mit Rechtsklick oder dem Radierer entfernst du Steine. Schwerkraft und Eis stellst du über dem Spielfeld ein.
+
+**Testen** startet einen Versuch im gewählten Bild. **Sammlung spielen · 50 Stufen** startet eine ganze Partie mit der aktuellen Sammlung. Pro Stufe wählt das Spiel ein Bild aus dem nächsten Paar, von 00/01 bis 98/99. Die Anzeige zählt von 50 auf 01 herunter. Esc führt zurück zur Werkstatt. Punkte aus Werkstattpartien bleiben außerhalb der Bestenliste.
+
+F1 schaltet die Hilfe ein und aus. Mit F2 und F3 platzierst du Schläger und Ball. F6 leert das Raster. Markiere ein Bild mit F7, wechsle zum Zielbild und drücke F8 zum Kopieren oder F9 zum Tauschen. Strg+Z macht eine Änderung rückgängig.
+
+F4 öffnet eine lokale `STONES.BOL`. F5 lädt alle 100 Bilder als `STONES.BOL` mit neu berechneten Atari-Prüfsummen in den Downloadordner des Browsers herunter. **Werkstatt verlassen** oder F10 führt ins Spielmenü. Die Änderungen bleiben im Tab erhalten, bis du eine andere Sammlung lädst, die Seite neu lädst oder den Tab schließt.
+
+**Veröffentlichen** gibt die 100 Bilder erst nach Eingabe eines Titels und Bestätigung frei. F5 speichert ausschließlich lokal. Wähle unter **Levelsets** eine Sammlung und klicke auf **Spielen**. **Zurück zum Original** führt ins ursprüngliche Spielmenü. Mit F3 kannst du eine unterbrochene Originalpartie fortsetzen. Nur Originalpartien zählen für die Bestenliste.
+
+## Bildschirm und Spieltempo
 
 Der SM124 frischt das Bild mit 71,2 Hz auf. Die Hauptschleife der erhaltenen Atari-Verkaufsfassung braucht regulär zwei Bildperioden pro Spielbild. Daraus ergibt sich eine Obergrenze von rund 35,6 Spielbildern pro Sekunde. Eine Messung am Originalgerät steht aus.
 
@@ -32,4 +48,4 @@ Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Page
 
 ## Test
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs

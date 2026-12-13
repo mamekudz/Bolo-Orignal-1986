@@ -86,5 +86,8 @@ export function scoreHandler(directory, seedFile, allowedOrigins = origins, opti
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const handle = scoreHandler(process.env.STATE_DIRECTORY, process.argv[2]);
-    createServer(handle).listen(18768, "127.0.0.1");
+    const { levelSetHandler, setsPath } = await import("./levelsets.mjs");
+    const { RoomFile } = await import("./docs/room-file.mjs");
+    const sets = levelSetHandler(process.env.STATE_DIRECTORY, RoomFile);
+    createServer((req,res) => (req.url.startsWith(setsPath) ? sets : handle)(req,res)).listen(18768, "127.0.0.1");
 }

@@ -2,7 +2,67 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Stone, STONE_TYPES } from "./docs/stones.mjs";
 import { readFileSync } from "node:fs";
-import { Ball, Paddle, ReadLevel } from "./docs/classic.mjs";
+import { AtariRandom, Ball, BallReserve, CreateFinalRoom, DisplayLevel, GameRoom, Paddle, PhaseOffset, PrepareHazards, ReadLevel } from "./docs/classic.mjs";
+
+test("ASH random bit order and inclusive signed ranges", () => {
+    const rng = new AtariRandom();
+    assert.deepEqual(Array.from({length:10}, () => rng.next()),
+        [0x2e84,0x21f2,0x9d73,0xb9e8,0x35ac,0x9812,0x3a77,0xb707,0x03ff,0x56db]);
+    const signed = new AtariRandom();
+    assert.equal(signed.integer(-3000,3000), (0x2e84 % 6001) - 3000);
+    assert.equal(signed.integer(1,1), 1);
+    assert.equal(signed.integer(0,47), 3);
+});
+
+test("50 countdown stages cover all 100 slots on each disk, then the separate ghost", () => {
+    for (const name of ["STONES","WORKSHOP"]) {
+        const bytes = readFileSync(new URL("./docs/" + name + ".BOL",import.meta.url));
+        const data = new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+        for (let slot = 0; slot < 100; slot++) {
+            const stage = slot >> 1;
+            const random = { integer: () => slot % 2 ? 2 : 1 };
+            const room = GameRoom(data,stage,random);
+            assert.equal(room.slot,slot);
+            assert.deepEqual(room.cells,ReadLevel(data,slot).cells);
+            assert.equal(DisplayLevel(stage,false),50-stage);
+            assert.equal(DisplayLevel(slot,true),slot);
+        }
+        assert.equal(GameRoom(data,50,new AtariRandom()).cells.length,185);
+        assert.equal(DisplayLevel(50,false),0);
+        assert.throws(() => GameRoom(data,51,new AtariRandom()),RangeError);
+    }
+});
+
+test("Phase factors truncate toward zero and retain the full endpoint", () => {
+    for (const sign of [-1,1]) {
+        const speed = sign * 65537 / 65536;
+        assert.deepEqual([1,2,3].map(i => PhaseOffset(speed,i)*65536),
+            [21845*sign,43690*sign,65537*sign]);
+    }
+});
+
+test("Repeated reflections queue a signed release impulse, a gap resets the counter", () => {
+    const ball = new Ball({ballX:120,ballY:120},{integer:(min,max) => min});
+    for (const hit of [true,true,false,true,true]) ball.recordReflection(hit);
+    assert.equal(ball.arrowImpulseX,0);
+    ball.recordReflection(true);
+    assert.equal(ball.arrowImpulseX,-1000000/65536);
+    assert.equal(ball.arrowImpulseY,-1000000/65536);
+});
+
+test("Joker rejects excluded IDs and debris velocities are assigned before contact", () => {
+    const ids = [0,47,37,4];
+    const joker = new Stone(15,0,0);
+    joker.Change(1,{integer:() => ids.shift()});
+    assert.equal(joker.spec.ordinal,4);
+    const stone = new Stone(35,0,0), random = new AtariRandom();
+    PrepareHazards([stone],random);
+    const state = random.words.slice();
+    const ball = new Ball({ballX:200,ballY:300},random);
+    ball.applyBallEffect(stone,[stone],null);
+    assert.equal(ball.hazards.length,3);
+    assert.deepEqual(random.words,state);
+});
 
 // Approach the lower edge of a brick through the normal collision loop.
 function hitBrick(id) {
@@ -57,11 +117,10 @@ test("Ball hits dispatch all 46 fixed brick types and preserve the permanent bri
     }
 });
 
-test("A normal ball consumes the destination tunnel and a magnet passes on its field", t => {
-    t.mock.method(Math, "random", () => 0.99);
+test("A normal ball consumes the destination tunnel and a magnet passes on its field", () => {
     const level = { stickX:400, stickY:320, ice:16, gravity:10, ballX:162, ballY:100 };
     for (const id of [38,39]) {
-        const paddle = new Paddle(level), ball = new Ball(level);
+        const paddle = new Paddle(level), ball = new Ball(level, { integer: (min, max) => max });
         const source = new Stone(id, 3, 2), destination = new Stone(id, 7, 5);
         const stones = [source, destination];
         if (id === 38) ball.magnet = source;
@@ -138,4 +197,65 @@ test("Arrow hits in the original level 33 layout accelerate the moving ball", ()
         assert.ok(Math.abs(ball.y - before.y) > 11);
         assert.equal(Math.sign(ball.x - before.x), xDirection);
     }
+});
+
+test("The active ball leaves the reserve until a room is completed", () => {
+    const reserve = new BallReserve();
+    assert.equal(reserve.count, 5);
+    assert.ok(reserve.launch());
+    assert.equal(reserve.count, 4);
+    reserve.credit();
+    assert.equal(reserve.count, 5);
+    for (let i = 0; i < 5; i++) assert.ok(reserve.launch());
+    assert.equal(reserve.count, 0);
+    assert.equal(reserve.launch(), false);
+    reserve.credit(100);
+    assert.equal(reserve.count, 99);
+});
+
+test("A surviving magnet keeps its field when the ball is replaced", () => {
+    const ball = new Ball({ballX:320, ballY:300});
+    const magnets = [0, 1].map(() => ({active:true, spec:{ordinal:38}}));
+    ball.resumeField(magnets, magnets[1]);
+    assert.equal(ball.magnet, magnets[1]);
+    magnets[1].active = false;
+    ball.resumeField(magnets, magnets[1]);
+    assert.equal(ball.magnet, magnets[0]);
+});
+
+test("ASH room 50 uses the separate figure table and its own start positions", () => {
+    const room = CreateFinalRoom();
+    assert.equal(room.cells.length, 185);
+    assert.deepEqual([room.stickX,room.stickY,room.ballX,room.ballY,room.gravity,room.ice], [320,340,320,300,13,16]);
+    assert.ok(room.cells.some(p => p.x === 240 && p.y === 50 && p.shape === 73));
+    assert.deepEqual([...new Set(room.cells.map(p => p.shape))].sort(), [70,71,72,73]);
+    const ball = new Ball(room), paddle = new Paddle(room);
+    ball.score = 4900;
+    const piece = room.cells.find(p => p.x === 240 && p.y === 50);
+    ball.x = piece.x;
+    ball.y = piece.top - 8;
+    ball.vy = 6;
+    assert.ok(ball.Step(paddle, 0, 0, room.cells));
+    assert.equal(piece.active, false);
+    assert.equal(ball.score, 5000);
+    assert.equal(ball.extraLives, 1);
+    assert.equal(ball.vy, -(6 + 0.5) / 2);
+    assert.equal(paddle.gravityType, 37);
+    assert.equal(ball.hazards.length, 1);
+    assert.equal(ball.levelStep, 0);
+    const retry = new Ball(room);
+    assert.equal(retry.hazards.length, 0);
+    assert.equal(room.cells.filter(p => p.active).length, 184);
+    assert.equal(CreateFinalRoom().cells.filter(p => p.active).length, 185);
+});
+
+test("The final fragment completes the room and a detached fragment can destroy the paddle", () => {
+    const room = CreateFinalRoom(), paddle = new Paddle(room), ball = new Ball(room);
+    const piece = room.cells[0];
+    ball.hitGhost(piece, [piece], paddle);
+    assert.equal(ball.levelStep, 1);
+    const retry = new Ball(room);
+    retry.hazards.push({ghost:true, x:320, y:340, vx:0, vy:0, frame:0, shape:70});
+    assert.equal(retry.Step(new Paddle(room), 0, 0, []), false);
+    assert.equal(retry.hazards.length, 0);
 });

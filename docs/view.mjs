@@ -1,8 +1,9 @@
+import { BindWorkshop } from "./workshop.mjs?v=19cac0700989";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
-import { Ball, Paddle, ReadLevel, ReadShape } from "./classic.mjs?v=60591e637605";
+import { AtariRandom, Ball, BallReserve, DisplayLevel, GameRoom, Paddle, PrepareHazards, ReadShape } from "./classic.mjs?v=fc336c6b7899";
 import { GameAudio } from "./audio.mjs";
-import { Stone, STONE_BY_NUMBER, STONE_TYPES } from "./stones.mjs?v=aac474588893";
+import { Stone, STONE_BY_NUMBER, STONE_TYPES } from "./stones.mjs?v=769ef4b3e171";
 
 const context = document.querySelector("canvas").getContext("2d");
 const frame = context.createImageData(640, 400);
@@ -10,7 +11,9 @@ const bits = new Uint8Array(640 * 400);
 const resources = new Map();
 const shapes = new Map();
 const background = new Uint8Array(bits.length);
-let paddle, ball, stones, activeLevel, levelIndex, lives;
+let workshop, previewRoom = null, previewDisk = null;
+let random = new AtariRandom();
+let paddle, ball, stones, activeLevel, levelIndex, reserve;
 let dx = 0, dy = 0;
 let freeMouse = false, touchMode = false;
 // ASH gameplay normally presents one frame every two SM124 vertical blanks.
@@ -179,7 +182,7 @@ function _Digits(_value, _count, _x) {
     for (let i = 0; i < text.length; i++) _Draw("SCOREDIG.SHL", text.charCodeAt(i), _x + 16 * i, 372, "replace");
 }
 
-function _Show(_index, _score = 0, _lives = 10) {
+function _Show(_index, _score = 0, _reserve = new BallReserve()) {
     document.querySelector("#cover").hidden = true;
     intro = "game";
     hasGame = true;
@@ -187,26 +190,29 @@ function _Show(_index, _score = 0, _lives = 10) {
     titleFade = null;
     overture.pause();
     levelIndex = _index;
-    activeLevel = ReadLevel(resources.get("STONES.BOL"), _index);
-    stones = activeLevel.cells.map(cell => new Stone(cell.ordinal, cell.x, cell.y));
-    lives = _lives;
+    activeLevel = previewRoom ?? GameRoom(previewDisk ?? resources.get("STONES.BOL"), _index, random);
+    if (!activeLevel.finalRoom) random.integer(0, 1000); // ASH $2CBE, conditional integrity check
+    stones = activeLevel.finalRoom ? activeLevel.cells : activeLevel.cells.map(cell => new Stone(cell.ordinal, cell.x, cell.y));
+    PrepareHazards(stones, random);
+    reserve = _reserve;
     beginAttempt(_score);
     _ControlHint();
 }
 
-function beginAttempt(_score) {
+function beginAttempt(_score, previousMagnet = null) {
     levelTens = requestedLevel = null;
     const from = bits.slice();
-    paddle = new Paddle(activeLevel);
-    ball = new Ball(activeLevel);
-    ball.selectMagnet(stones);
+    paddle = new Paddle(activeLevel, random);
+    ball = new Ball(activeLevel, random);
+    ball.resumeField(stones, previousMagnet);
+    activeLevel.mat ??= random.integer(0, 9);
     ball.score = _score;
     _Background();
     _ResetInput();
     stars = [];
     phase = "fade";
     phaseFrame = 0;
-    levelFade = { from, direction: Math.floor(Math.random() * 4), mode: Math.floor(Math.random() * 3) };
+    levelFade = { from, mode: random.integer(0, 2), direction: random.integer(0, 3) };
     _DrawFigures();
 }
 
@@ -233,12 +239,17 @@ function _DrawHudLabel(_key, _shape, _x, _y, _width, _mode) {
 function _Background() {
     bits.fill(0);
     for (let y = 0; y < 12; y++) {
-        for (let x = 0; x < 20; x++) _Draw("BOLO.SHL", 0, x * 32, y * 32, "ink");
+        for (let x = 0; x < 20; x++) _Draw("BOLO.SHL", activeLevel.mat, x * 32, y * 32, "ink");
     }
     _Rail(-10, 16, true);
     _Rail(0, 0, false);
+    if (activeLevel.finalRoom) _Draw("BOLO.SHL", 65, 280, 280, "ink");
     for (const stone of stones) {
         if (!stone.active) continue;
+        if (stone.ghost) {
+            _Draw("BOLO.SHL", stone.shape, stone.x, stone.y, "ink");
+            continue;
+        }
         _Draw("STONES1.SHL", 0, stone.x - 2, stone.y + 3, "mask");
         _Draw("STONES1.SHL", 0, stone.x, stone.y, "mask");
         _Draw("STONES1.SHL", stone === ball.magnet ? 48 : stone.spec.shape, stone.x, stone.y, "ink");
@@ -247,13 +258,13 @@ function _Background() {
     for (const [x, spec] of [[0, STONE_BY_NUMBER[paddle.gravityType]], [40, STONE_BY_NUMBER[paddle.iceType]], [80, STONE_TYPES["B" + ball.bonus + "S"]]]) {
         _Draw("STONES1.SHL", spec.shape, x, 370, "ink");
     }
-    for (let i = 0; i < Math.min(3, lives); i++) _Draw("BOLO.SHL", 50, 180 + 15 * i, 378);
+    for (let i = 0; i < Math.min(3, reserve.count); i++) _Draw("BOLO.SHL", 50, 180 + 15 * i, 378);
     _DrawHudLabel("Level", 114, 251, 370, 103, "ink");
     const scoreDigits = Math.max(6, String(ball.score).length);
     const scoreX = 640 - 4 - 16 * scoreDigits;
     _Draw("BOLO.SHL", 100, scoreX - 77, 372, "replace");
-    _Digits(lives, 2, 130);
-    _Digits(levelIndex, 2, 358);
+    _Digits(reserve.count, 2, 130);
+    _Digits(DisplayLevel(levelIndex, !!previewRoom), 2, 358);
     _Digits(ball.score, scoreDigits, scoreX);
     background.set(bits);
     ball.boardChanged = false;
@@ -291,8 +302,8 @@ function startReady() {
     phase = "ready";
     phaseFrame = 0;
     for (let i = 0; i < 5; i++) {
-        stars.push({x: paddle.x + Math.floor(Math.random()*31) - 15,
-            y: paddle.y + Math.floor(Math.random()*11) - 5, frame: 0});
+        stars.push({x: paddle.x + random.integer(-15, 15),
+            y: paddle.y + random.integer(-5, 5), frame: 0});
     }
     stars.push({x: ball.x, y: ball.y, frame: 0});
     audio.Play(3, "BoloLevelBegin");
@@ -307,26 +318,26 @@ function _DrawFigures() {
     if (shape !== undefined && shape !== 45) _Draw("BOLO.SHL", shape, Math.floor(paddle.x) - 10, Math.floor(paddle.y) + 16, "mask");
     if (!ending) _Draw("BOLO.SHL", ball.shape, Math.floor(ball.x) - 10, Math.floor(ball.y) + 16, "mask");
     for (const piece of ball.hazards) {
-        _Draw(piece.shape === 50 ? "STONES1.SHL" : "STONES2.SHL", piece.shape,
+        _Draw(piece.ghost ? "BOLO.SHL" : piece.shape === 50 ? "STONES1.SHL" : "STONES2.SHL", piece.shape,
             Math.floor(piece.x) - 10, Math.floor(piece.y) + 16, "mask");
     }
     if (shape !== undefined && shape !== 45) _Draw("BOLO.SHL", shape, Math.floor(paddle.x), Math.floor(paddle.y));
     if (!ending) _Draw("BOLO.SHL", ball.shape, Math.floor(ball.x), Math.floor(ball.y));
     for (const piece of ball.hazards) {
-        _Draw(piece.shape === 50 ? "STONES1.SHL" : "STONES2.SHL", piece.shape, Math.floor(piece.x), Math.floor(piece.y));
+        _Draw(piece.ghost ? "BOLO.SHL" : piece.shape === 50 ? "STONES1.SHL" : "STONES2.SHL", piece.shape, Math.floor(piece.x), Math.floor(piece.y));
     }
     for (const star of stars) _Draw("STARS.SHL", STAR_FRAMES[star.frame], Math.floor(star.x), Math.floor(star.y));
     bits.set(background.subarray(368 * 640), 368 * 640);
     presentBits();
 }
 
-function presentBits() {
+function presentBits(destination = context) {
     for (let i = 0; i < bits.length; i++) {
         const value = bits[i] ? 255 : 0;
         frame.data[i * 4] = frame.data[i * 4 + 1] = frame.data[i * 4 + 2] = value;
         frame.data[i * 4 + 3] = 255;
     }
-    context.putImageData(frame, 0, 0);
+    destination.putImageData(frame, 0, 0);
 }
 
 function titleText(text, baseline, file = "AVANTG24.SHL", left = null) {
@@ -483,6 +494,7 @@ function drawMenu() {
 }
 
 function enterMenu(page = "main") {
+    if (previewRoom || (previewDisk && page === "main")) { workshop.returnToEditor(); return; }
     paused = false;
     levelTens = null;
     overture.pause();
@@ -556,6 +568,7 @@ function refreshScores() {
 }
 
 function finishGame() {
+    if (previewRoom || previewDisk) { workshop.returnToEditor(ball.score); return; }
     hasGame = false;
     if (ball.score > 0 && (highScores.length < 9 || ball.score > highScores.at(-1)[1])) {
         const name = window.prompt(GameText("Enter your name:")) || "";
@@ -656,6 +669,18 @@ function startEnding(survived) {
     audio.Play(1, survived ? "BoloLevelEnd" : "StickDestroy");
 }
 
+function stopPreviewRoom() {
+    previewRoom = null;
+    previewDisk = null;
+    intro = "editor";
+    overture.pause();
+    const cover = document.querySelector("#cover");
+    if (cover) cover.hidden = true;
+    if (document.pointerLockElement === context.canvas) document.exitPointerLock();
+    freeMouse = touchMode = false;
+    _ResetInput();
+}
+
 function _Tick(_now) {
     if (!document.hidden) measureRefresh(_now);
     if (intro !== "game") {
@@ -690,6 +715,8 @@ function _Tick(_now) {
         } else if (phase === "ready") {
             dx = dy = 0;
             if (++phaseFrame === READY_FRAMES.length) {
+                if (!reserve.launch()) { finishGame(); break; }
+                _Background();
                 phase = "playing";
                 phaseFrame = 0;
                 if (!touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
@@ -703,20 +730,20 @@ function _Tick(_now) {
             dx = dy = 0;
             if (ball.quit) { hasGame = false; enterMenu("quitBrick"); break; }
             if (ball.extraLives) _Play(3, "ExtraBall");
-            lives = Math.min(99, lives + ball.extraLives);
+            reserve.credit(ball.extraLives);
             ball.extraLives = 0;
             if (ball.boardChanged) _Background();
             if (!survived || ball.levelStep) startEnding(survived);
         } else if (++phaseFrame === END_FRAMES.length) {
+            if (previewRoom) { workshop.returnToEditor(); break; }
             if (phase === "lost") {
-                if (--lives === 0) finishGame();
-                else beginAttempt(ball.score);
-            } else if (requestedLevel !== null) {
-                _Show(requestedLevel, ball.score, lives);
+                if (!reserve.count) finishGame();
+                else beginAttempt(ball.score, ball.magnet);
             } else {
-                const nextLevel = levelIndex + ball.levelStep;
+                reserve.credit();
+                const nextLevel = requestedLevel ?? (levelIndex + ball.levelStep);
                 if (nextLevel > LAST_PLAYABLE_LEVEL) { hasGame = false; enterMenu("victory"); }
-                else _Show(Math.max(0, nextLevel), ball.score, lives);
+                else _Show(Math.max(0, nextLevel), ball.score, reserve);
             }
             break;
         }
@@ -745,6 +772,35 @@ try {
         if (!response.ok) throw new Error(_file + " · HTTP " + response.status);
         resources.set(_file, new DataView(await response.arrayBuffer()));
     }));
+    workshop = BindWorkshop({
+        resources, types:STONE_BY_NUMBER, bits, draw:_Draw, rail:_Rail, text:titleText, present:presentBits,
+        playOriginal() {
+            if (intro === "game") {
+                if (paused) menuAction(3);
+            } else if (hasGame) menuAction(3);
+            else if (intro === "menu" && ["victory","quitBrick"].includes(menuPage)) finishGame();
+            else _Show(0);
+        },
+        suspend() {
+            const saved = [paddle,ball,stones,activeLevel,levelIndex,reserve,phase,phaseFrame,stars,levelFade,hasGame,requestedLevel];
+            const savedBackground = background.slice();
+            const gameRandom = random;
+            stopPreviewRoom();
+            return () => {
+                random = gameRandom;
+                [paddle,ball,stones,activeLevel,levelIndex,reserve,phase,phaseFrame,stars,levelFade,hasGame,requestedLevel] = saved;
+                background.set(savedBackground);
+                enterMenu();
+            };
+        },
+        test(index, level, disk) {
+            random = new AtariRandom();
+            previewRoom = level;
+            previewDisk = disk;
+            _Show(index);
+        },
+        stop:stopPreviewRoom
+    });
     const table = resources.get("BOLO.HSC");
     for (let offset = 4; offset + 16 <= table.byteLength; offset += 16) {
         const name = Array.from({length:Math.min(11, table.getUint8(offset))}, (_, i) =>
@@ -817,6 +873,13 @@ try {
     });
     requestAnimationFrame(_Tick);
     document.addEventListener("keydown", (_event) => {
+        if (previewRoom || previewDisk) {
+            if (_event.key === "Escape") workshop.returnToEditor();
+            if (_event.key === "F3" && !_event.repeat && intro === "game") menuAction(3);
+            if (intro === "menu" && ["Enter"," "].includes(_event.key)) finishGame();
+            if (/^F[1-8]$/.test(_event.key)) _event.preventDefault();
+            return;
+        }
         if (readLevelDigit(_event)) return;
         if (intro !== "game" && !_event.repeat && ["Enter"," "].includes(_event.key)
             && !["SELECT","BUTTON"].includes(_event.target.tagName)) {

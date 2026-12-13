@@ -3,11 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bolo Classic · 1986</title>
+    <meta name="application-version" content="2.0.0">
+    <title>Bolo Classic 1986 · Werkstatt · v2.0.0</title>
     <style>
         * { box-sizing: border-box; }
         body { min-height: 100svh; margin: 0; display: grid; align-items: safe center; background: #161718; color: #eee; font: 1rem system-ui, sans-serif; }
         main { width: max-content; margin-inline: auto; padding: 12px; }
+        h1 small { font-size: .75rem; font-weight: 500; color: #ffca62; }
         header, nav { display: flex; align-items: center; gap: .6rem; }
         header { justify-content: space-between; margin-bottom: .75rem; }
         header, nav { flex-wrap: wrap; }
@@ -28,16 +30,41 @@
                 main { width:min(100%, 664px, calc((100svh - 100px) * 1.6 + 24px)); }
             }
         }
+        main[hidden], #editor[hidden] { display:none; }
+        main, #editor { width:min(100%,664px); min-width:0; margin:auto; padding:12px; }
+        header { flex-wrap:wrap; }
+        canvas { width:100%; height:auto; }
+        #collections { font-size:14px; margin-bottom:10px; gap:6px; }
+        #collections select { flex:1; min-width:90px; max-width:100%; }
+        #collections strong { flex:1; overflow-wrap:anywhere; color:#ffca62; }
+        #collections small:not(:empty) { flex-basis:100%; color:#ccc; }
+        #collections #original, #editor #leave { border-color:#ffca62; }
+        #editor { font-size:14px; }
+        #editor nav { justify-content:space-between; margin-bottom:8px; }
+        #editor input { width:4em; font:inherit; background:#111; color:white; border:1px solid #666; padding:5px; }
+        #editor button { cursor:pointer; padding:6px; }
+        #editor button:disabled { cursor:default; }
+        #editor #play { color:#121212; background:#ffca62; font-weight:650; }
+        #board { cursor:crosshair; }
+        #palette { cursor:pointer; }
+        .info { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; padding:7px 0; color:#ccc; }
+        #status, #marked, .keys b { color:#ffca62; }
+        .keys { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin-top:9px; }
+        .keys button { font-size:13px; }
+        .keys b { display:block; font-size:12px; }
+        .keys button[aria-pressed=true] b { color:#111; }
+        .keys button[aria-pressed=true]::before { content:none; }
+        @media(max-width:520px) { .keys { grid-template-columns:repeat(3,1fr); } #editor { padding:6px; } }
     </style>
 </head>
 <body>
     <main>
-        <header><h1>Bolo Classic · 1986</h1>
-            <nav><button type="button" id="cadence" aria-pressed="false">Smooth 30 fps</button><button id="touch-menu" type="button" hidden>☰</button><select id="language" aria-label="Language"></select></nav>
+        <header><h1>Bolo Classic · 1986 <small>v2.0.0</small></h1>
+            <nav><button type="button" id="workshop" disabled>Workshop</button><button type="button" id="cadence" aria-pressed="false">Smooth 30 fps</button><button id="touch-menu" type="button" hidden>☰</button><select id="language" aria-label="Language"></select></nav>
         </header>
         <div class="screen"><canvas width="640" height="400" aria-label="Bolo Classic"></canvas><img id="cover" src="./bolo-cover.webp" alt="Bolo · Atari ST"></div>
         <small id="control"></small> <output id="error" role="alert"></output>
     </main>
-    <script type="module" src="./view.mjs?v=0f85ec13c972"></script>
+    <script type="module" src="./view.mjs?v=fb6de6d1189d"></script>
 </body>
 </html>

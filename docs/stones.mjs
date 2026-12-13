@@ -11,9 +11,8 @@ export class Stone {
         this.active = false;
         return 0;
     }
-    Change(_bonus) {
-        const choices = STONE_BY_NUMBER.filter(spec => spec.jokerChoice);
-        this.spec = choices[Math.floor(Math.random() * choices.length)];
+    Change(_bonus, random) {
+        do { this.spec = STONE_BY_NUMBER[random.integer(0, 47)]; } while (!this.spec.jokerChoice);
         return this.spec.points * _bonus;
     }
     Remove(_bonus) {

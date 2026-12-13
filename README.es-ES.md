@@ -1,4 +1,4 @@
-# Bolo Classic 1986
+# Bolo Classic 1986 & Taller de Bolo · v2.0.0
 
 **[Jugar a Bolo ahora](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -11,6 +11,22 @@
 Restauración para el navegador de la versión de Atari ST. El sitio estático completo se encuentra en `docs/` y también se puede alojar en una subruta.
 
 Meinolf Amekudzi creó Bolo y figura en los créditos originales con su nombre de entonces, Meinolf Schneider.
+
+La versión 2.0.0 reúne Bolo Classic y el editor de niveles. Empiezas con cinco bolas. Al llegar a 00 te espera el MEGA-GHOST de 185 piezas. El juego usa el generador aleatorio de Atari y calcula las fases del movimiento en punto fijo.
+
+## Taller de Bolo
+
+Abre **Taller** encima del campo de juego. Cada uno de los dos discos originales contiene 100 pantallas. Elige entre 46 tipos de bloques y arrastra el ratón por la cuadrícula. Usa el botón derecho o el borrador para quitar bloques. Ajusta la gravedad y el hielo en la barra superior.
+
+**Probar** inicia un intento en la pantalla elegida. **Jugar colección · 50 niveles** inicia una partida completa con la colección actual. Para cada nivel se elige una pantalla del siguiente par, desde 00/01 hasta 98/99. El contador baja de 50 a 01. Esc vuelve al taller. Las partidas del taller quedan fuera de la clasificación.
+
+F1 muestra u oculta la ayuda. F2 y F3 colocan la pala y la bola. F6 vacía la cuadrícula. Marca una pantalla con F7, elige el destino y pulsa F8 para copiar o F9 para intercambiar. Ctrl+Z deshace un cambio.
+
+F4 abre un archivo local `STONES.BOL`. F5 descarga las 100 pantallas con las sumas de comprobación de Atari recalculadas. Guarda antes de cerrar la pestaña. F10 vuelve al menú.
+
+**Publicar** comparte las 100 pantallas tras indicar un título y confirmar. F5 guarda solo en local. Elige una colección en **Colecciones** y pulsa **Jugar**. **Volver al original** restaura el menú original. Solo cuentan para la clasificación las partidas originales.
+
+## Pantalla y velocidad
 
 El monitor SM124 refresca la pantalla a 71,2 Hz. En la versión comercial de Atari que se conserva, el bucle principal suele necesitar dos refrescos por imagen de juego. Esto da un máximo de unos 35,6 fotogramas por segundo. Queda pendiente medir la frecuencia real en el equipo original.
 
@@ -32,4 +48,4 @@ Copia el contenido de `docs/` en un servidor web estático. En GitHub Pages, sel
 
 ## Ejecutar la prueba
 
-    node --test classic.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
