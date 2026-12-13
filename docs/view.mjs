@@ -1,4 +1,4 @@
-import { BindWorkshop } from "./workshop.mjs?v=867469a93c61";
+import { BindWorkshop } from "./workshop.mjs?v=b2adbcf478b3";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
 import { AtariRandom, Ball, BallReserve, DisplayLevel, GameRoom, Paddle, PrepareHazards, ReadShape } from "./classic.mjs?v=93dc4c4e9e39";
@@ -22,6 +22,26 @@ let lastTick = null;
 let previousRefresh = null, refreshPeriod = 0, refreshDivisor = 0;
 let refreshRemainder = 0;
 const refreshSamples = [];
+
+function syncPixelWidth() {
+    const ratio = window.devicePixelRatio || 1;
+    document.documentElement.style.setProperty("--pixel-width", 640 / ratio + "px");
+    matchMedia(`(resolution: ${ratio}dppx)`).addEventListener("change", syncPixelWidth, {once:true});
+}
+function setPixelExact(enabled) {
+    document.documentElement.classList.toggle("pixel-exact", enabled);
+    for (const button of document.querySelectorAll(".native-size")) {
+        button.setAttribute("aria-pressed", String(enabled));
+    }
+}
+syncPixelWidth();
+try { setPixelExact(localStorage.getItem("bolo1986.nativeSize") === "true"); } catch {}
+document.addEventListener("click", event => {
+    if (!event.target.closest(".native-size")) return;
+    const enabled = !document.documentElement.classList.contains("pixel-exact");
+    setPixelExact(enabled);
+    try { localStorage.setItem("bolo1986.nativeSize", String(enabled)); } catch {}
+});
 
 const cadenceButton = document.querySelector("#cadence");
 let smooth30 = false;
@@ -803,11 +823,12 @@ try {
                 enterMenu();
             };
         },
-        test(index, level, disk) {
+        test(index, level, disk, event) {
             random = new AtariRandom();
             previewRoom = level;
             previewDisk = disk;
             _Show(index);
+            if (event) void captureControls(event);
         },
         stop:stopPreviewRoom
     });
@@ -848,8 +869,7 @@ try {
         tap: touchClick,
         action(down, x, y) { if (down) touchClick(x, y); }
     });
-    context.canvas.addEventListener("click", async (_event) => {
-        activateCanvas(_event.clientX, _event.clientY, _event.detail);
+    async function captureControls(_event) {
         if (intro !== "game") return;
         if (_event.pointerType === "touch") { touchMode = true; _ControlHint(); return; }
         if (_event.button !== 0 || freeMouse || document.pointerLockElement === context.canvas) return;
@@ -857,10 +877,20 @@ try {
         try {
             await context.canvas.requestPointerLock();
         } catch {
-            freeMouse = true;
-            _ResetInput();
-            _ControlHint();
+            useFreeMouse();
         }
+    }
+    function useFreeMouse() {
+        if (intro !== "game" || touchMode || freeMouse || document.pointerLockElement === context.canvas) return;
+        freeMouse = true;
+        _ResetInput();
+        _ControlHint();
+    }
+    // Older browsers only report a failed lock through this event.
+    document.addEventListener("pointerlockerror", useFreeMouse);
+    context.canvas.addEventListener("click", event => {
+        activateCanvas(event.clientX, event.clientY, event.detail);
+        void captureControls(event);
     });
     document.addEventListener("pointerlockchange", () => {
         _ResetInput();

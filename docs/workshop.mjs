@@ -304,6 +304,7 @@ export function BindWorkshop({ resources, types, bits, draw, rail, text, present
         drag = null;
         panel.innerHTML = `
             <header><h1>BOLO · ${t("Workshop")} <small>v${document.querySelector('[name="application-version"]').content}</small></h1>
+            <button type="button" class="native-size" aria-pressed="false" title="640 × 400">1:1</button>
             <button id="publish">↑ ${t("Publish")}</button>
             <button id="leave">← ${t("Leave workshop")}</button></header>
             <nav><select id="source" aria-label="${t("Disk")}">
@@ -329,6 +330,7 @@ export function BindWorkshop({ resources, types, bits, draw, rail, text, present
             <div class="keys">${names().map((name,i)=>'<button data-f="'+(i+1)+'"><b>F'+(i+1)+'</b> '+name+'</button>').join("")}</div>
             <div class="info" id="storage">${t("Changes stay in this tab. F5 downloads all 100 layouts as STONES.BOL.")}</div>
             <input id="file" hidden type="file" accept=".bol,.BOL">`;
+        panel.querySelector(".native-size").setAttribute("aria-pressed", String(document.documentElement.classList.contains("pixel-exact")));
         el("source").value = source;
         el("source").onchange = e => {
             const origin = e.target.value;
@@ -349,21 +351,21 @@ export function BindWorkshop({ resources, types, bits, draw, rail, text, present
                 }
             } catch { alert(t("Invalid STONES.BOL")); }
         };
-        function start(campaign) {
+        function start(campaign, event) {
             testing = true;
             updateBar();
             message.textContent = "";
             el("result").textContent = "";
             panel.hidden = true;
             main.hidden = false;
-            if (campaign) test(0, null, new DataView(file.serialize().buffer));
-            else test(room, file.read(room), null);
+            if (campaign) test(0, null, new DataView(file.serialize().buffer), event);
+            else test(room, file.read(room), null, event);
         }
         el("publish").onclick = publish;
         el("publish").disabled = publishing;
         el("leave").onclick = () => action(10);
-        el("play").onclick = () => start(false);
-        el("campaign").onclick = () => start(true);
+        el("play").onclick = event => start(false, event);
+        el("campaign").onclick = event => start(true, event);
         el("prev").onclick = () => selectRoom((room+99)%100);
         el("next").onclick = () => selectRoom((room+1)%100);
         el("room").onchange = e => selectRoom(e.target.valueAsNumber);

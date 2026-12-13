@@ -34,6 +34,10 @@
         main, #editor { width:min(100%,664px); min-width:0; margin:auto; padding:12px; }
         header { flex-wrap:wrap; }
         canvas { width:100%; height:auto; }
+        .pixel-exact .screen, .pixel-exact main > canvas, .pixel-exact #editor canvas {
+            width:var(--pixel-width); margin-inline:auto;
+        }
+        .pixel-exact main, .pixel-exact #editor { min-width:calc(var(--pixel-width) + 24px); }
         #collections { font-size:14px; margin-bottom:10px; gap:6px; }
         #collections select { flex:1; min-width:90px; max-width:100%; }
         #collections strong { flex:1; overflow-wrap:anywhere; color:#ffca62; }
@@ -60,11 +64,11 @@
 <body>
     <main>
         <header><h1>Bolo Classic · 1986 <small>v2.0.0</small></h1>
-            <nav><button type="button" id="workshop" disabled>Workshop</button><button type="button" id="cadence" aria-pressed="false">Smooth 30 fps</button><button id="touch-menu" type="button" hidden>☰</button><select id="language" aria-label="Language"></select></nav>
+            <nav><button type="button" id="workshop" disabled>Workshop</button><button type="button" class="native-size" aria-pressed="false" title="640 × 400">1:1</button><button type="button" id="cadence" aria-pressed="false">Smooth 30 fps</button><button id="touch-menu" type="button" hidden>☰</button><select id="language" aria-label="Language"></select></nav>
         </header>
         <div class="screen"><canvas width="640" height="400" aria-label="Bolo Classic"></canvas><img id="cover" src="./bolo-cover.webp" alt="Bolo · Atari ST"></div>
         <small id="control"></small> <output id="error" role="alert"></output>
     </main>
-    <script type="module" src="./view.mjs?v=6d96b8dad113"></script>
+    <script type="module" src="./view.mjs?v=6bb54296056b"></script>
 </body>
 </html>
