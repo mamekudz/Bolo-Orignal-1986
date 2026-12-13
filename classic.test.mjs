@@ -259,3 +259,144 @@ test("The final fragment completes the room and a detached fragment can destroy 
     assert.equal(retry.Step(new Paddle(room), 0, 0, []), false);
     assert.equal(retry.hazards.length, 0);
 });
+
+test("Pressing the ball against a rail keeps it on the same side and repeats both sounds", () => {
+    for (const radius of [6,13,23]) {
+        for (const [nx,ny] of [[0,-1],[-1,0],[1,0]]) {
+            for (const force of [4,12,120]) {
+                const cx = 320 + nx * (317-radius), cy = ny ? 9+radius : 200;
+                const shift = radius === 6 ? 0 : 1;
+                const gap = radius + (ny ? 9 : 33);
+                const level = { ice:16, gravity:10, ballX:cx+shift, ballY:cy+shift,
+                    stickX:cx-nx*(gap+1), stickY:cy-ny*(gap+1) };
+                const paddle = new Paddle(level), ball = new Ball(level);
+                ball.pendingBall = [6,13,23].indexOf(radius);
+                ball.updateBallSize([],paddle);
+                assert.equal(ball.radius, radius);
+                const events = [];
+                for (let frame=0; frame<25; frame++) {
+                    assert.ok(ball.Step(paddle,force*nx,force*ny,[],(slot,name)=>events.push([slot,name])));
+                    assert.ok((ball.x-shift-paddle.x)*nx + (ball.y-shift-paddle.y)*ny >= gap);
+                    assert.ok(ball.y-shift >= 8+radius && ball.x-shift >= 2+radius && ball.x-shift <= 638-radius);
+                }
+                // Low pressure on the heaviest ball can stay below both audio thresholds.
+                if (force >= 12) {
+                    for (const [channel,effect] of [[1,"BallCushion"],[2,"BallStickColl"]])
+                        assert.ok(events.filter(([slot,name])=>slot===channel && name.endsWith(effect)).length>2, effect);
+                }
+                ball.Step(paddle,-nx*180,-ny*180,[]);
+                assert.ok((ball.x-shift-paddle.x)*nx + (ball.y-shift-paddle.y)*ny > gap);
+            }
+        }
+    }
+});
+
+test("ASH collision speed thresholds select silence, soft or loud on each channel", () => {
+    for (const [speed, wall, stick] of [[1,null,null],[2,"Soft",null],[3,"Soft","Soft"],
+        [4,"Loud","Soft"],[5,"Loud","Soft"],[6,"Loud","Loud"]]) {
+        for (const rail of [true,false]) {
+            const level = { ice:16, gravity:10, ballX:320, ballY:rail?14:100, stickX:320, stickY:rail?300:115 };
+            const ball = new Ball(level), sounds = [];
+            ball.vy = rail ? -speed : speed;
+            ball.Step(new Paddle(level),0,0,[],(slot,name)=>sounds.push([slot,name]));
+            const volume = rail ? wall : stick;
+            assert.deepEqual(sounds, volume ? [[rail?1:2, volume+(rail?"BallCushion":"BallStickColl")]] : []);
+        }
+    }
+});
+
+test("A fast paddle hitting any rail gives the ball a delayed impulse, even at a distance", () => {
+    for (const [x,y,dx,dy] of [[320,17,0,-1],[320,352,0,1],[41,200,-1,0],[598,200,1,0],[598,17,1,-1]]) {
+        const level = { ice:16, gravity:10, ballX:220, ballY:130, stickX:x, stickY:y };
+        for (const speed of [10,11]) {
+            const paddle = new Paddle(level), ball = new Ball(level);
+            paddle.vx = 2*speed*dx;
+            paddle.vy = 2*speed*dy;
+            const stars = [];
+            ball.Step(paddle,0,0,[],null,(x,y)=>stars.push([x,y]));
+            assert.equal(ball.vx,0);
+            assert.equal(ball.vy,0);
+            assert.equal(stars.length, Math.abs(dx)+Math.abs(dy));
+            ball.Step(paddle,0,0,[]);
+            assert.equal(ball.vx,speed>10 ? dx*10000/65536 : 0);
+            assert.equal(ball.vy,speed>10 ? dy*10000/65536 : 0);
+        }
+    }
+});
+
+test("The ball grazes the empty part of a brick corner, then contacts the rounded boundary", () => {
+    const level = { ice:16, gravity:10, ballX:93, ballY:95, stickX:300, stickY:300 };
+    const paddle = new Paddle(level), ball = new Ball(level);
+    const brick = {active:true,x:100,y:100,spec:{ordinal:5}};
+    const sparks = [];
+    ball.vx = 3;
+    const step = () => ball.Step(paddle,0,0,[brick],null,(x,y)=>sparks.push([x,y]));
+    step();
+    assert.equal(ball.x,96);
+    assert.equal(sparks.length,0);
+    step();
+    assert.equal(sparks.length,1);
+    assert.equal(ball.vx,-3);
+    assert.ok((ball.x-100)**2+(ball.y-100)**2 >= 36);
+});
+
+test("Ball growth waits for clearance and the bottom loss boundary follows the new disk", () => {
+    for (const [type,radius,shift] of [[0,6,0],[1,13,1],[2,23,1]]) {
+        const level = { ice:16, gravity:10, ballX:250, ballY:20, stickX:320, stickY:300 };
+        const paddle = new Paddle(level), ball = new Ball(level);
+        ball.pendingBall = type;
+        ball.y = 8+radius+shift-1;
+        ball.updateBallSize([],paddle);
+        assert.equal(ball.pendingBall,type);
+        ball.y++;
+        ball.updateBallSize([],paddle);
+        assert.equal(ball.radius,radius);
+        assert.equal(ball.pendingBall,null);
+        ball.y = 408-radius+shift;
+        assert.ok(ball.Step(paddle,0,0,[]));
+        ball.vy = 4;
+        assert.equal(ball.Step(paddle,0,0,[]),false);
+    }
+});
+
+test("Detached MEGA-GHOST pieces accelerate before moving and fall back from above the screen", () => {
+    const room = CreateFinalRoom(), ball = new Ball(room), paddle = new Paddle(room);
+    const piece = room.cells[0];
+    piece.velocity = [0,-5];
+    ball.hitGhost(piece,room.cells,paddle);
+    const fragment = ball.hazards[0];
+    fragment.y = 14;
+    ball.advanceHazards(paddle);
+    assert.equal(fragment.y,9.5);
+    assert.equal(fragment.shape,70);
+    for (let frame=1; frame<20; frame++) ball.advanceHazards(paddle);
+    assert.equal(ball.hazards.length,1);
+    assert.equal(fragment.y,19);
+    Object.assign(fragment,{x:1,y:40});
+    ball.advanceHazards(paddle);
+    assert.equal(ball.hazards.length,0);
+});
+
+test("The rotor reverses velocity outside the rail and keeps its overshoot", () => {
+    const room = CreateFinalRoom(), ball = new Ball(room), paddle = new Paddle(room);
+    const rotor = {rotor:true,x:16,y:170,vx:-4,vy:0,frame:0,shape:53};
+    ball.hazards.push(rotor);
+    ball.advanceHazards(paddle);
+    assert.deepEqual([rotor.x,rotor.vx,rotor.shape],[12,4,53]);
+    ball.advanceHazards(paddle);
+    assert.deepEqual([rotor.x,rotor.vx,rotor.shape],[16,4,54]);
+});
+
+test("Magnet selection discards a repeat draw before removing the old magnet", () => {
+    const magnets = [0,1,2].map(n=>({active:true,spec:{ordinal:38},x:n*40,y:20}));
+    const choices = [1,1,2];
+    const ball = new Ball({ballX:300,ballY:320},{integer(min,max){
+        assert.deepEqual([min,max],[0,2]);
+        return choices.shift();
+    }});
+    ball.selectMagnet(magnets,magnets[1]);
+    assert.equal(ball.magnet,magnets[2]);
+    assert.equal(choices.length,0);
+    ball.selectMagnet([magnets[2]],magnets[2]);
+    assert.equal(ball.magnet,null);
+});

@@ -1,7 +1,7 @@
-import { BindWorkshop } from "./workshop.mjs?v=19cac0700989";
+import { BindWorkshop } from "./workshop.mjs?v=867469a93c61";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
-import { AtariRandom, Ball, BallReserve, DisplayLevel, GameRoom, Paddle, PrepareHazards, ReadShape } from "./classic.mjs?v=fc336c6b7899";
+import { AtariRandom, Ball, BallReserve, DisplayLevel, GameRoom, Paddle, PrepareHazards, ReadShape } from "./classic.mjs?v=93dc4c4e9e39";
 import { GameAudio } from "./audio.mjs";
 import { Stone, STONE_BY_NUMBER, STONE_TYPES } from "./stones.mjs?v=769ef4b3e171";
 
@@ -297,6 +297,11 @@ function drawLevelFade() {
     presentBits();
 }
 
+// ASH $D40C allocates six simultaneous blinking stars.
+function spark(x,y) {
+    if (stars.length < 6) stars.push({x,y,frame:0});
+}
+
 function startReady() {
     levelFade = null;
     phase = "ready";
@@ -305,7 +310,7 @@ function startReady() {
         stars.push({x: paddle.x + random.integer(-15, 15),
             y: paddle.y + random.integer(-5, 5), frame: 0});
     }
-    stars.push({x: ball.x, y: ball.y, frame: 0});
+    spark(ball.x, ball.y);
     audio.Play(3, "BoloLevelBegin");
 }
 
@@ -665,7 +670,7 @@ function readLevelDigit(event) {
 function startEnding(survived) {
     phase = survived ? "complete" : "lost";
     phaseFrame = 0;
-    stars.push({x: ball.x, y: ball.y, frame: 0});
+    spark(ball.x, ball.y);
     audio.Play(1, survived ? "BoloLevelEnd" : "StickDestroy");
 }
 
@@ -684,6 +689,9 @@ function stopPreviewRoom() {
 function _Tick(_now) {
     if (!document.hidden) measureRefresh(_now);
     if (intro !== "game") {
+        // ASH $CB2E consumes a random number while polling the menu.
+        // One poll per visible browser frame approximates the Atari busy loop.
+        if (!document.hidden && (intro === "menu" || intro === "ready")) random.integer(0,100);
         if (intro === "notice" && _now - noticeStarted >= 2800) _Show(0);
         if (intro === "playing") {
             const seconds = Math.max(0, (_now - introStarted) / 1000);
@@ -726,7 +734,7 @@ function _Tick(_now) {
             }
         } else if (phase === "playing") {
             phaseFrame = (phaseFrame + 1) % NORMAL_FRAMES.length;
-            const survived = ball.Step(paddle, mouseX, mouseY, stones, _Play);
+            const survived = ball.Step(paddle, mouseX, mouseY, stones, _Play, spark);
             dx = dy = 0;
             if (ball.quit) { hasGame = false; enterMenu("quitBrick"); break; }
             if (ball.extraLives) _Play(3, "ExtraBall");
@@ -734,7 +742,9 @@ function _Tick(_now) {
             ball.extraLives = 0;
             if (ball.boardChanged) _Background();
             if (!survived || ball.levelStep) startEnding(survived);
-        } else if (++phaseFrame === END_FRAMES.length) {
+        } else {
+            ball.advanceHazards(paddle);
+            if (++phaseFrame < END_FRAMES.length) continue;
             if (previewRoom) { workshop.returnToEditor(); break; }
             if (phase === "lost") {
                 if (!reserve.count) finishGame();
@@ -753,7 +763,7 @@ function _Tick(_now) {
 }
 
 try {
-    const bank = await fetch("./sounds.json");
+    const bank = await fetch("./sounds.json?v=79a11a270324");
     if (!bank.ok) throw new Error("sounds.json · HTTP " + bank.status);
     audio = new GameAudio(await bank.json());
     async function _EnableAudio() {

@@ -1,5 +1,5 @@
 import { GameText as t } from "./language.mjs";
-import { RoomFile } from "./room-file.mjs?v=14c8ecb53dd2";
+import { RoomFile } from "./room-file.mjs?v=a35d0a6a5060";
 
 const number = n => String(n).padStart(2, "0");
 const clamp = (n, max) => Math.max(0, Math.min(max, n));

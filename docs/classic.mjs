@@ -191,24 +191,21 @@ export class Paddle {
         this.gravity = type === 37 ? this.random.integer(-3000, 3000) * 10 / 65536 : [0, 0x4000, 0x6000, 0x8000][type - 10] / 65536 || 0;
     }
 
-    Step(_mouseX, _mouseY) {
+    accelerate(_mouseX, _mouseY) {
         this.vx += _mouseX * 90000 / 65536 + this.gravityX;
         this.vy += _mouseY * 90000 / 65536 + this.gravity;
         this.vx = Math.trunc(this.vx * this.friction * 65536) / 65536;
         this.vy = Math.trunc(this.vy * this.friction * 65536) / 65536;
-        this.x += this.vx;
-        this.y += this.vy;
-        this.hitRail = this.x < 41 || this.x > 598 || this.y < 17 || this.y > 352;
-        // The 67 x 17 paddle has its reference point at (33, 9).
-        if (this.x < 41 || this.x > 598) {
-            this.x = Math.max(41, Math.min(598, this.x));
-            this.vx = fixed(this.vx * -0.5);
-        }
-        if (this.y < 17 || this.y > 352) {
-            this.y = Math.max(17, Math.min(352, this.y));
-            this.vy = fixed(this.vy * -0.5);
-        }
     }
+}
+
+// ASH $232BA adds the squares of the signed high words of both 16.16 components.
+function speedSquared(body) {
+    return Math.floor(body.vx) ** 2 + Math.floor(body.vy) ** 2;
+}
+
+function impact(sound, slot, effect, speed, soft, loud) {
+    if (speed > soft) sound?.(slot, (speed > loud ? "Loud" : "Soft") + effect);
 }
 
 const debrisBounds = [[0, 0, 32, 13], [0, 5, 24, 17], [18, 0, 20, 22]];
@@ -236,38 +233,41 @@ export function PrepareHazards(stones, random) {
     }
 }
 
+const rotorBounds = [-7,-7,13,13];
+// ASH $B852 runs these figures after MoveStickAndBall, even during the
+// paddle's end sequence. Only the integer words enter FiguresOutsideTest.
 function advanceHazards(ball, paddle) {
     let survived = true;
+    const px = Math.floor(paddle.x), py = Math.floor(paddle.y)-1;
     ball.hazards = ball.hazards.filter(piece => {
+        // AnimateFigures ($243D4) applies acceleration before displacement.
+        if (piece.ghost) piece.vy += 0.5;
         piece.x += piece.vx;
         piece.y += piece.vy;
-        if (piece.ghost) {
-            piece.vy += 0.5;
-            piece.shape = 70 + (piece.frame++ % 4);
-            const [ox, oy, width, height] = ghostBounds[piece.shape];
-            const x = piece.x + ox, y = piece.y + oy;
-            if (x < 8 || x + width > 632 || y < 8 || y + height > 360) return false;
-            if (x > paddle.x + 33 || x + width <= paddle.x - 33 ||
-                y > paddle.y + 7 || y + height <= paddle.y - 9) return true;
-            survived = false;
-            return false;
-        }
-        const [ox, oy, w, h] = piece.rotor ? [-7, -7, 13, 13] : debrisBounds[piece.shape - 50];
-        const left = 8 - ox, right = 632 - w - ox;
-        const top = 8 - oy, bottom = 360 - h - oy;
-        if (piece.x < left || piece.x > right || piece.y < top || piece.y > bottom) {
-            if (!piece.rotor) return false;
-            if (piece.x < left || piece.x > right) piece.vx *= -1;
-            if (piece.y < top || piece.y > bottom) piece.vy *= -1;
-            piece.x = Math.max(left, Math.min(right, piece.x));
-            piece.y = Math.max(top, Math.min(bottom, piece.y));
-        }
+        if (piece.ghost) piece.shape = 70 + piece.frame++ % 4;
         if (piece.rotor) piece.shape = 53 + piece.frame++ % 3;
-        const px = Math.max(paddle.x - 33, Math.min(paddle.x + 33, piece.x));
-        const py = Math.max(paddle.y - 9, Math.min(paddle.y + 7, piece.y));
-        const hit = piece.rotor ? (piece.x-px)**2 + (piece.y-py)**2 <= 36 :
-            piece.x+ox <= paddle.x+33 && piece.x+ox+w-1 >= paddle.x-33 &&
-            piece.y+oy <= paddle.y+7 && piece.y+oy+h-1 >= paddle.y-9;
+
+        // SetShapeFigureBoundary runs once, before the animation starts.
+        const [ox,oy,w,h] = piece.ghost ? ghostBounds[piece.initialShape ?? 70] :
+            piece.rotor ? rotorBounds : debrisBounds[piece.shape-50];
+        const rx = w >> 1, ry = h >> 1;
+        const x = Math.floor(piece.x)+ox+rx, y = Math.floor(piece.y)+oy+ry;
+        const side = x-rx < 8 || x+rx > 632;
+        const top = y-ry < 8;
+        const bottom = y+ry > 360;
+        if (side || top || bottom) {
+            if (piece.rotor) {
+                // RotorOutside ($28B4) reverses speed without snapping to the rail.
+                if (side) piece.vx *= -1;
+                if (top || bottom) piece.vy *= -1;
+            } else if (!(piece.ghost && top)) {
+                // BlockOutside ($297E) keeps a fragment in flight above the field.
+                return false;
+            }
+        }
+        const dx = Math.abs(x-px)-33, dy = Math.abs(y-py)-8;
+        const hit = piece.rotor ? Math.max(0,dx)**2 + Math.max(0,dy)**2 < rx*rx :
+            dx < rx && dy < ry;
         if (hit) survived = false;
         return !hit;
     });
@@ -284,10 +284,10 @@ function _MassTerm(_mass, _speed, totalMass) {
     return _mass * Math.trunc(_speed * 65536 / totalMass) / 65536;
 }
 
-// First entry into a rectangle expanded by the normal ball's radius.
+// First entry into an axis-aligned rectangle.
 function _Contact(_x, _y, _dx, _dy, _left, _right, _top, _bottom) {
-    if (!_dx && (_x < _left || _x > _right)) return null;
-    if (!_dy && (_y < _top || _y > _bottom)) return null;
+    if (!_dx && (_x <= _left || _x >= _right)) return null;
+    if (!_dy && (_y <= _top || _y >= _bottom)) return null;
     const xNear = _dx ? ((_dx > 0 ? _left : _right) - _x) / _dx : -Infinity;
     const yNear = _dy ? ((_dy > 0 ? _top : _bottom) - _y) / _dy : -Infinity;
     const xFar = _dx ? ((_dx > 0 ? _right : _left) - _x) / _dx : Infinity;
@@ -296,6 +296,38 @@ function _Contact(_x, _y, _dx, _dy, _left, _right, _top, _bottom) {
     if (time < 0 || time > 1 || time > Math.min(xFar, yFar)) return null;
     return { time, vertical: yNear >= xNear };
 }
+
+// ASH $23DF2/$23E9E: disk vs rectangle. Sweep through the rounded corners
+// too, since a fast mouse movement can cross a whole corner in one phase.
+function diskContact(x, y, dx, dy, left, right, top, bottom, radius) {
+    if ((!dx && !dy) || Math.max(x,x+dx) < left-radius || Math.min(x,x+dx) > right+radius ||
+        Math.max(y,y+dy) < top-radius || Math.min(y,y+dy) > bottom+radius) return null;
+    const entry = _Contact(x,y,dx,dy,left-radius,right+radius,top-radius,bottom+radius);
+    const t = entry?.time ?? 0;
+    const ax = x + dx*t, ay = y + dy*t;
+    const cx = Math.max(left,Math.min(right,ax)), cy = Math.max(top,Math.min(bottom,ay));
+    if (ax === cx || ay === cy) return entry;
+    const u = x-cx, v = y-cy;
+    const dot = u*dx + v*dy;
+    if (dot >= 0) return null;
+    const speed = dx*dx + dy*dy;
+    const det = dot*dot - speed*(u*u + v*v - radius*radius);
+    if (det <= 0) return null;
+    const time = (-dot - Math.sqrt(det)) / speed;
+    if (time < 0 || time > 1) return null;
+    // VerHor ($4A06) uses the last free Y, not the normal of the corner.
+    // When already inside both projected spans, reflect the approaching axis.
+    const vertical = !dx || (dy !== 0 && (y <= top-radius || y >= bottom+radius || u*dx >= 0));
+    return { time, vertical };
+}
+
+// SetBallType $092A and SetShapeFigureBoundary $22E34 add the extra
+// two pixels for the big ball. The odd-sized shapes are offset by (-1,-1).
+const ballSizes = [
+    {shape:50, radius:6, offset:0, mass:5000},
+    {shape:53, radius:13, offset:-1, mass:70000},
+    {shape:52, radius:23, offset:-1, mass:300000}
+];
 
 export class Ball {
     constructor(_level, random = new AtariRandom()) {
@@ -312,10 +344,8 @@ export class Ball {
         this.bonus = 1;
         this.levelStep = 0;
         this.hazards = [];
-        this.shape = 50;
-        this.mass = 5000;
+        Object.assign(this, ballSizes[0]);
         this.pendingBall = null;
-        this.radius = 6;
         this.extraLives = 0;
         this.quit = false;
         this.magnet = null;
@@ -337,7 +367,7 @@ export class Ball {
         piece.active = false;
         this.boardChanged = true;
         const [vx, vy] = piece.velocity ?? [this.random.integer(-10, 10), this.random.integer(-10, 10)];
-        this.hazards.push({ ghost:true, x:piece.x, y:piece.y, frame:0, shape:70, vx, vy });
+        this.hazards.push({ ghost:true, x:piece.x, y:piece.y, initialShape:piece.shape, frame:0, shape:70, vx, vy });
         paddle.setGravity(37);
         const effect = this.random.integer(0, 4);
         sound?.([1, 2, 3, 2, 1][effect], ["FixStone", "Fix1Stone", "Fix2Stone", "Fix3Stone", "Fix4Stone"][effect]);
@@ -355,9 +385,16 @@ export class Ball {
         else if (!_stone.active && spec.target && !_stones.some(stone => stone.active && stone.spec.target)) this.levelStep = 1;
     }
 
-    selectMagnet(stones) {
+    selectMagnet(stones, previous = null) {
         const magnets = stones.filter(stone => stone.active && !stone.ghost && stone.spec.ordinal === 38);
-        this.magnet = magnets.length ? magnets[this.random.integer(0, magnets.length - 1)] : null;
+        if (!magnets.length || (magnets.length === 1 && magnets[0] === previous)) {
+            this.magnet = null;
+            return;
+        }
+        // ASH $2428 draws from the full list until a different magnet wins.
+        do {
+            this.magnet = magnets[this.random.integer(0, magnets.length - 1)];
+        } while (this.magnet === previous);
     }
 
     applyBallEffect(stone, stones, paddle) {
@@ -385,18 +422,17 @@ export class Ball {
     updateBallSize(stones, paddle) {
         const type = this.pendingBall;
         if (type === null) return;
-        const radius = [6, 13, 19][type];
+        const {radius,offset} = ballSizes[type];
+        const cx = this.x+offset, cy = this.y+offset;
         const overlaps = (left, right, top, bottom) => {
-            const x = this.x - Math.max(left, Math.min(this.x, right));
-            const y = this.y - Math.max(top, Math.min(this.y, bottom));
+            const x = cx - Math.max(left, Math.min(cx, right));
+            const y = cy - Math.max(top, Math.min(cy, bottom));
             return x*x + y*y < radius*radius;
         };
-        if (this.x-radius < 2 || this.x+radius > 638 || this.y-radius < 8 ||
-            this.y+radius > 408 || overlaps(paddle.x-33, paddle.x+33, paddle.y-9, paddle.y+7) ||
-            stones.some(s => s.active && overlaps(s.x, s.x+37, s.y, s.y+21))) return;
-        this.shape = [50, 53, 52][type];
-        this.mass = [5000, 70000, 300000][type];
-        this.radius = radius;
+        if (cx-radius < 2 || cx+radius > 638 || cy-radius < 8 ||
+            cy+radius > 408 || overlaps(paddle.x-33, paddle.x+33, paddle.y-9, paddle.y+7) ||
+            stones.some(s => s.active && overlaps(s.x, s.x+38, s.y, s.y+22))) return;
+        Object.assign(this, ballSizes[type]);
         this.pendingBall = null;
     }
 
@@ -421,34 +457,19 @@ export class Ball {
         }
     }
 
-    Step(_paddle, _mouseX, _mouseY, _stones, _sound = null) {
-        let px = _paddle.x, py = _paddle.y;
-        _paddle.Step(_mouseX, _mouseY);
-        if (_paddle.hitRail) _sound?.(2, "LoudStickCushion");
-        const travelX = _paddle.x - px, travelY = _paddle.y - py;
-        let firstHit = null, obstacle = null;
-        for (const target of _stones) {
-            if (!target.active || target.ghost) continue;
-            const hit = _Contact(px, py, travelX, travelY, target.x - 33, target.x + 37 + 33,
-                target.y - 7, target.y + 21 + 9);
-            if (hit && (!firstHit || hit.time < firstHit.time)) {
-                firstHit = hit;
-                obstacle = target;
-            }
-        }
-        if (firstHit) {
-            _paddle.x = fixed(px + travelX * firstHit.time);
-            _paddle.y = fixed(py + travelY * firstHit.time);
-            if (firstHit.vertical) _paddle.vy *= -1;
-            else _paddle.vx *= -1;
-            if (obstacle.spec.destroyPaddle) return false;
-            if (obstacle.spec.onPaddleHit) {
-                _sound?.(1, "StickStone");
-                this.HitStone(obstacle, obstacle.spec.onPaddleHit, _stones);
-                if (this.levelStep) return true;
-            }
-        }
-        let stickX = _paddle.x - px, stickY = _paddle.y - py;
+    advanceHazards(paddle) {
+        return advanceHazards(this,paddle);
+    }
+
+    Step(paddle, mouseX, mouseY, stones, sound = null, spark = null) {
+        const alive = this.move(paddle,mouseX,mouseY,stones,sound,spark);
+        const safe = this.advanceHazards(paddle);
+        // SetLevelEnd and DestroyStick cannot replace an existing end sequence.
+        return alive && (safe || this.levelStep !== 0);
+    }
+
+    move(_paddle, _mouseX, _mouseY, _stones, _sound, spark) {
+        _paddle.accelerate(_mouseX, _mouseY);
         let mx = 0, my = 0;
         if (this.magnet) {
             const x = this.magnet.x - Math.floor(this.x), y = this.magnet.y - Math.floor(this.y);
@@ -459,23 +480,26 @@ export class Ball {
         this.vx = _LimitBall(this.vx + _paddle.gravityX + mx + this.arrowImpulseX);
         this.vy = _LimitBall(this.vy + _paddle.gravity + my + this.arrowImpulseY);
         this.arrowImpulseX = this.arrowImpulseY = 0;
-        let segment = 0;
+        // ASH $60CA starts with a zero-displacement phase. In a free
+        // position this breaks any reflection streak from the last frame.
+        this.recordReflection(false);
+        let segment = 0, stickSegment = 0, stoppedAtStone = false;
         for (let phase = 0; phase < 3; phase++) {
             this.updateBallSize(_stones, _paddle);
-            const sx = PhaseOffset(stickX, phase + 1) - PhaseOffset(stickX, phase);
-            const sy = PhaseOffset(stickY, phase + 1) - PhaseOffset(stickY, phase);
+            // MoveStickAndBall, ASH $6132..$64EC. Test the ball against the
+            // previous paddle position, then the paddle against the accepted ball.
+            const px = _paddle.x, py = _paddle.y;
             const dx = PhaseOffset(this.vx, segment + 1) - PhaseOffset(this.vx, segment);
             const dy = PhaseOffset(this.vy, segment + 1) - PhaseOffset(this.vy, segment);
             segment++;
-            let contact = _Contact(this.x - px, this.y - py, dx - sx, dy - sy, -33-this.radius, 33+this.radius, -9-this.radius, 7+this.radius);
+            const bx = this.x + this.offset, by = this.y + this.offset;
+            let contact = diskContact(bx-px, by-py, dx, dy, -33,33,-9,7,this.radius);
             let stone = null;
             for (const candidate of _stones) {
                 if (!candidate.active) continue;
                 const hit = candidate.ghost ?
-                    _Contact(this.x, this.y, dx, dy, candidate.left - this.radius, candidate.right + this.radius,
-                        candidate.top - this.radius, candidate.bottom + this.radius) :
-                    _Contact(this.x, this.y, dx, dy, candidate.x - this.radius, candidate.x + 37 + this.radius,
-                    candidate.y - this.radius, candidate.y + 21 + this.radius);
+                    diskContact(bx,by,dx,dy,candidate.left,candidate.right,candidate.top,candidate.bottom,this.radius) :
+                    diskContact(bx,by,dx,dy,candidate.x,candidate.x+38,candidate.y,candidate.y+22,this.radius);
                 if (hit && (!contact || hit.time < contact.time)) {
                     contact = hit;
                     stone = candidate;
@@ -483,20 +507,82 @@ export class Ball {
             }
             if (!stone?.ghost) this.recordReflection(!!contact);
             const fraction = contact ? contact.time : 1;
-            this.x = fixed(this.x + dx * fraction);
-            this.y = fixed(this.y + dy * fraction);
-            if (contact) segment = 0;
-            if (contact && !stone) {
-                px += sx * fraction;
-                py += sy * fraction;
-                _paddle.x = fixed(px);
-                _paddle.y = fixed(py);
-                this.HitPaddle(_paddle, contact.vertical);
-                _sound?.(2, "LoudBallStickColl");
-                stickX = stickY = 0;
+            const nx = fixed(this.x + dx * fraction), ny = fixed(this.y + dy * fraction);
+            const wallX = nx+this.offset < 2 + this.radius || nx+this.offset > 638 - this.radius;
+            const wallY = ny+this.offset < 8 + this.radius;
+            const ballHit = !stone && contact;
+            if (wallX || wallY || contact) {
+                // Both collision tests must see the last free position. Clamping
+                // after the paddle has moved can put the ball inside the paddle.
+                segment = 0;
             } else {
-                px += sx;
-                py += sy;
+                this.x = nx;
+                this.y = ny;
+            }
+            if (this.y + this.offset + this.radius > 408) return false;
+
+            const sx = stoppedAtStone ? 0 : PhaseOffset(_paddle.vx, stickSegment+1) - PhaseOffset(_paddle.vx, stickSegment);
+            const sy = stoppedAtStone ? 0 : PhaseOffset(_paddle.vy, stickSegment+1) - PhaseOffset(_paddle.vy, stickSegment);
+            stickSegment++;
+            const stickHit = diskContact(this.x+this.offset-px, this.y+this.offset-py, -sx,-sy,
+                -33,33,-9,7,this.radius);
+            let first = stickHit, obstacle = null;
+            for (const target of _stones) {
+                if (!target.active || target.ghost) continue;
+                const hit = _Contact(px, py, sx, sy, target.x-33, target.x+70, target.y-7, target.y+30);
+                if (hit && (!first || hit.time < first.time)) {
+                    first = hit;
+                    obstacle = target;
+                }
+            }
+            const travel = first ? first.time : 1;
+            const tx = fixed(px + sx * travel), ty = fixed(py + sy * travel);
+            const side = tx < 41 || tx > 598, end = ty < 17 || ty > 352;
+            if (side || end) {
+                impact(_sound, 2, "StickCushion", speedSquared(_paddle), 2, 9);
+                // StickIsOutSide $55B6/$5674/$572A/$57DE. Top replaces the
+                // pending vector, other edges add to it. Speed.X/Y are signed high words.
+                const impulse = 10000 / 65536;
+                const vx = Math.floor(_paddle.vx), vy = Math.floor(_paddle.vy);
+                if (end && vy < -10) {
+                    this.arrowImpulseX = 0;
+                    this.arrowImpulseY = -impulse;
+                }
+                if (end && vy > 10) this.arrowImpulseY += impulse;
+                if (side && Math.abs(vx) > 10) this.arrowImpulseX += Math.sign(vx)*impulse;
+                if (side) spark?.(px+Math.sign(sx)*33,py-1);
+                if (end) spark?.(px,py-1+Math.sign(sy)*8);
+                if (side) _paddle.vx = fixed(_paddle.vx * -0.5);
+                if (end) _paddle.vy = fixed(_paddle.vy * -0.5);
+                stickSegment = 0;
+                first = obstacle = null;
+            } else if (first && !obstacle) {
+                stickSegment = 0;
+            } else {
+                _paddle.x = tx;
+                _paddle.y = ty;
+            }
+
+            // SetNewSpeedOfBallAndStick resolves rails before the mutual hit.
+            if (wallX || wallY) {
+                impact(_sound, 1, "BallCushion", speedSquared(this), 2, 9);
+                if (wallX) spark?.(bx+Math.sign(dx)*this.radius,by);
+                if (wallY) spark?.(bx,by-this.radius);
+                if (wallX) this.vx *= -1;
+                if (wallY) this.vy *= -1;
+            }
+            const mutual = ballHit || (!obstacle && first);
+            if (mutual) {
+                impact(_sound, 2, "BallStickColl", speedSquared(this)+speedSquared(_paddle), 4, 30);
+                const x = this.x+this.offset, y = this.y+this.offset;
+                if (mutual.vertical) spark?.(x,y+Math.sign(py-1-y)*this.radius);
+                else spark?.(x+Math.sign(px-x)*this.radius,y);
+                this.HitPaddle(_paddle, mutual.vertical);
+                segment = stickSegment = 0;
+            }
+            if (stone) {
+                if (contact.vertical) spark?.(bx,by+Math.sign(dy)*this.radius);
+                else spark?.(bx+Math.sign(dx)*this.radius,by);
             }
             if (stone?.ghost) {
                 if (contact.vertical) this.vy *= -1;
@@ -518,25 +604,26 @@ export class Ball {
                 stone = this.applyBallEffect(stone, _stones, _paddle);
                 if (this.quit) return true;
                 if (stone.spec.onBallHit) {
+                    if (stone === this.magnet) this.selectMagnet(_stones,stone);
                     this.HitStone(stone, stone.spec.onBallHit, _stones);
-                    if (stone === this.magnet) this.selectMagnet(_stones);
                     if (this.levelStep) return true;
                 }
             }
-            if (this.x < 2 + this.radius || this.x > 638 - this.radius) {
-                _sound?.(1, "LoudBallCushion");
-                this.x = Math.max(2 + this.radius, Math.min(638 - this.radius, this.x));
-                this.vx *= -1;
-                segment = 0;
+            // ASH $5C84..$5CD6 dispatches ball hits before paddle hits.
+            if (obstacle?.active) {
+                if (first.vertical) spark?.(tx,ty-1+Math.sign(sy)*8);
+                else spark?.(tx+Math.sign(sx)*33,ty-1);
+                stoppedAtStone = true;
+                if (first.vertical) _paddle.vy *= -1;
+                else _paddle.vx *= -1;
+                if (obstacle.spec.destroyPaddle) return false;
+                if (obstacle.spec.onPaddleHit) {
+                    _sound?.(3, "StickStone");
+                    this.HitStone(obstacle, obstacle.spec.onPaddleHit, _stones);
+                    if (this.levelStep) return true;
+                }
             }
-            if (this.y < 8 + this.radius) {
-                _sound?.(1, "LoudBallCushion");
-                this.y = 8 + this.radius;
-                this.vy = Math.abs(this.vy);
-                segment = 0;
-            }
-            if (this.y > 402) return false;
         }
-        return advanceHazards(this, _paddle);
+        return true;
     }
 }

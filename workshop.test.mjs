@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { RoomFile } from "./docs/room-file.mjs";
-import { Ball, Paddle } from "./docs/classic.mjs";
+import { AtariRandom, Ball, Paddle, PrepareHazards } from "./docs/classic.mjs";
 import { Stone } from "./docs/stones.mjs";
 
 const load = name => readFileSync(new URL("./docs/" + name + ".BOL", import.meta.url));
@@ -86,4 +86,28 @@ test("Invalid files, end markers, and out-of-range edits are rejected", () => {
     assert.throws(() => file.physics(0,9,16),RangeError);
     bytes.writeUInt16BE(47,4);
     assert.throws(() => new RoomFile(bytes),RangeError);
+});
+
+test("Ball and paddle remain separated during scripted play on both disks", () => {
+    for (const disk of ["STONES","WORKSHOP"]) {
+        const file = new RoomFile(load(disk));
+        for (let n=0; n<100; n++) {
+            const level = file.read(n), random = new AtariRandom();
+            const paddle = new Paddle(level,random), ball = new Ball(level,random);
+            const stones = level.cells.map(c=>new Stone(c.ordinal,c.x,c.y));
+            PrepareHazards(stones,random);
+            ball.resumeField(stones);
+            for (let frame=0; frame<400; frame++) {
+                const dx = frame%90 === 0 ? 0 : Math.round(20*Math.sin(frame*0.18+n));
+                const dy = frame<14 ? -14 : Math.round(14*Math.cos(frame*0.13+n));
+                const alive = ball.Step(paddle,dx,dy,stones);
+                const where = disk + " #" + n + " frame " + frame;
+                assert.ok([ball.x,ball.y,ball.vx,ball.vy,paddle.x,paddle.y,paddle.vx,paddle.vy].every(Number.isFinite),where);
+                if (!alive || ball.levelStep || ball.quit) break;
+                const x = Math.max(0,Math.abs(ball.x+ball.offset-paddle.x)-33);
+                const y = Math.max(0,Math.abs(ball.y+ball.offset-paddle.y+1)-8);
+                assert.ok(x*x+y*y >= ball.radius*ball.radius-0.0001,where);
+            }
+        }
+    }
 });
