@@ -1,5 +1,5 @@
 import { BindReplay } from "./replay.mjs?v=22d2cde24ba0";
-import { BindAI } from "./ai-control.mjs?v=a45eac9ec1c6";
+import { BindAI } from "./ai-control.mjs?v=95674252a41d";
 import { BindWorkshop } from "./workshop.mjs?v=b2adbcf478b3";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";

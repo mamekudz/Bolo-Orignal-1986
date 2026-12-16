@@ -1,6 +1,14 @@
 [
     {
         "main": 2,
+        "minor": 5,
+        "revision": 0,
+        "info": [
+            "Add an optional AIGCF native AI service connection with explicit Chrome tab access, connection diagnostics and manual takeover.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
         "minor": 4,
         "revision": 1,
         "date": "2026-12-16",
