@@ -141,5 +141,13 @@
     "Rule bot": "규칙 기반 봇",
     "Trained model (experimental)": "학습된 모델 (실험용)",
     "Model trained offline; does not learn during play.": "오프라인에서 학습한 모델이며 플레이 중에는 학습하지 않습니다.",
-    "Experimental trained model · CPU · assisted game · no highscore submission": "실험용 모델 · CPU · AI 보조 게임 · 점수 제출 없음"
+    "Experimental trained model · CPU · assisted game · no highscore submission": "실험용 모델 · CPU · AI 보조 게임 · 점수 제출 없음",
+    "Let local AI play": "로컬 AI로 플레이",
+    "Pause AI": "AI 일시 정지",
+    "Take over manually": "수동 조작으로 전환",
+    "Local rule-based AI · assisted game · no highscore submission": "로컬 규칙 봇 · AI 보조 게임 · 점수 제출 없음",
+    "AI paused · manual control": "AI 일시 정지 · 수동 조작",
+    "Manual control · assisted game · no highscore submission": "수동 조작 · AI 보조 게임 · 점수 제출 없음",
+    "Manual control": "수동 조작",
+    "Local AI stopped after an error.": "오류로 로컬 AI가 중지되었습니다."
 }

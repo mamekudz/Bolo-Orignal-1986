@@ -141,5 +141,13 @@
     "Rule bot": "ルールベースのボット",
     "Trained model (experimental)": "学習済みモデル（実験版）",
     "Model trained offline; does not learn during play.": "オフラインで学習したモデルです。プレイ中は学習しません。",
-    "Experimental trained model · CPU · assisted game · no highscore submission": "実験版モデル · CPU · AI支援プレイ · スコア送信なし"
+    "Experimental trained model · CPU · assisted game · no highscore submission": "実験版モデル · CPU · AI支援プレイ · スコア送信なし",
+    "Let local AI play": "ローカルAIでプレイ",
+    "Pause AI": "AIを一時停止",
+    "Take over manually": "手動操作に切り替え",
+    "Local rule-based AI · assisted game · no highscore submission": "ローカルルールボット · AI支援プレイ · スコア送信なし",
+    "AI paused · manual control": "AI一時停止 · 手動操作",
+    "Manual control · assisted game · no highscore submission": "手動操作 · AI支援プレイ · スコア送信なし",
+    "Manual control": "手動操作",
+    "Local AI stopped after an error.": "エラーによりローカルAIが停止しました。"
 }

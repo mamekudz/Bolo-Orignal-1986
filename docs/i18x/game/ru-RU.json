@@ -141,5 +141,13 @@
     "Rule bot": "Бот на правилах",
     "Trained model (experimental)": "Обученная модель (экспериментальная)",
     "Model trained offline; does not learn during play.": "Модель обучена офлайн; во время игры не обучается.",
-    "Experimental trained model · CPU · assisted game · no highscore submission": "Экспериментальная модель · CPU · игра с помощью ИИ · без отправки рекорда"
+    "Experimental trained model · CPU · assisted game · no highscore submission": "Экспериментальная модель · CPU · игра с помощью ИИ · без отправки рекорда",
+    "Let local AI play": "Играть с локальным ИИ",
+    "Pause AI": "Пауза ИИ",
+    "Take over manually": "Перейти на ручное управление",
+    "Local rule-based AI · assisted game · no highscore submission": "Локальный бот на правилах · игра с ИИ · без отправки рекорда",
+    "AI paused · manual control": "ИИ на паузе · ручное управление",
+    "Manual control · assisted game · no highscore submission": "Ручное управление · игра с ИИ · без отправки рекорда",
+    "Manual control": "Ручное управление",
+    "Local AI stopped after an error.": "Локальный ИИ остановлен после ошибки."
 }

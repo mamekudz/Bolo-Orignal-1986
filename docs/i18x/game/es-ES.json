@@ -141,5 +141,13 @@
     "Rule bot": "Bot de reglas",
     "Trained model (experimental)": "Modelo entrenado (experimental)",
     "Model trained offline; does not learn during play.": "Modelo entrenado sin conexión; no aprende durante la partida.",
-    "Experimental trained model · CPU · assisted game · no highscore submission": "Modelo experimental · CPU · partida asistida · sin envío de puntuación"
+    "Experimental trained model · CPU · assisted game · no highscore submission": "Modelo experimental · CPU · partida asistida · sin envío de puntuación",
+    "Let local AI play": "Dejar jugar a la IA local",
+    "Pause AI": "Pausar IA",
+    "Take over manually": "Tomar el control manual",
+    "Local rule-based AI · assisted game · no highscore submission": "Bot local de reglas · partida asistida · sin envío de puntuación",
+    "AI paused · manual control": "IA pausada · control manual",
+    "Manual control · assisted game · no highscore submission": "Control manual · partida asistida · sin envío de puntuación",
+    "Manual control": "Control manual",
+    "Local AI stopped after an error.": "La IA local se detuvo tras un error."
 }

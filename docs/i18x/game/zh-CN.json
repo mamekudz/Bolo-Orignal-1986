@@ -141,5 +141,13 @@
     "Rule bot": "规则机器人",
     "Trained model (experimental)": "已训练模型（实验性）",
     "Model trained offline; does not learn during play.": "模型经过离线训练，不会在游戏过程中继续学习。",
-    "Experimental trained model · CPU · assisted game · no highscore submission": "实验性模型 · CPU · AI 辅助游戏 · 不提交高分"
+    "Experimental trained model · CPU · assisted game · no highscore submission": "实验性模型 · CPU · AI 辅助游戏 · 不提交高分",
+    "Let local AI play": "让本地 AI 玩",
+    "Pause AI": "暂停 AI",
+    "Take over manually": "手动接管",
+    "Local rule-based AI · assisted game · no highscore submission": "本地规则机器人 · AI 辅助游戏 · 不提交高分",
+    "AI paused · manual control": "AI 已暂停 · 手动控制",
+    "Manual control · assisted game · no highscore submission": "手动控制 · AI 辅助游戏 · 不提交高分",
+    "Manual control": "手动控制",
+    "Local AI stopped after an error.": "本地 AI 因错误而停止。"
 }

@@ -141,5 +141,13 @@
     "Rule bot": "Rule bot",
     "Trained model (experimental)": "Trained model (experimental)",
     "Model trained offline; does not learn during play.": "Model trained offline; does not learn during play.",
-    "Experimental trained model · CPU · assisted game · no highscore submission": "Experimental trained model · CPU · assisted game · no highscore submission"
+    "Experimental trained model · CPU · assisted game · no highscore submission": "Experimental trained model · CPU · assisted game · no highscore submission",
+    "Let local AI play": "Let local AI play",
+    "Pause AI": "Pause AI",
+    "Take over manually": "Take over manually",
+    "Local rule-based AI · assisted game · no highscore submission": "Local rule-based AI · assisted game · no highscore submission",
+    "AI paused · manual control": "AI paused · manual control",
+    "Manual control · assisted game · no highscore submission": "Manual control · assisted game · no highscore submission",
+    "Manual control": "Manual control",
+    "Local AI stopped after an error.": "Local AI stopped after an error."
 }
