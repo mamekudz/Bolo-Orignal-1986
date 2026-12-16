@@ -1,5 +1,18 @@
 // Bolo-specific geometry; distances are conservative free paddle-center travel.
 export const DIRECTIONS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+// Exact tracking-1 rule from Bolo's frozen bot; checked against that reference in integration tests.
+export function Tracking(_observation) {
+    const { ball, paddle } = _observation.research, tick = _observation.tick;
+    const clamp = (_value) => Math.max(-16, Math.min(16, Math.round(_value))) || 0;
+    return { ticks: 4, dx: clamp((ball.x - paddle.x + Math.sin((tick + 58) / 10) * 23 + ball.vx * 3) / 6),
+        dy: clamp((ball.y - paddle.y + (tick % 48 < 24 ? 10 : 48)) / 6) };
+}
+
+export function CandidateActions(_observation, _baseline) {
+    return [_baseline, Correction(_observation).action, Tracking(_observation),
+        ...[[0,0],[-12,0],[12,0],[0,12],[0,-12],[-12,12],[12,12],[-12,-12],[12,-12]]
+            .map(([_dx, _dy]) => ({ ticks: 4, dx: _dx, dy: _dy }))];
+}
 export function Clearance(_paddle, _obstacles) {
     return DIRECTIONS.map(([_dx, _dy]) => {
         const length = Math.hypot(_dx, _dy), dx = _dx / length, dy = _dy / length;
@@ -16,7 +29,10 @@ export function Clearance(_paddle, _obstacles) {
 export function CreateMonitor() {
     let previous = null, ballStillTicks = 0, noProgressTicks = 0, history = [];
     function Reset() { previous = null; ballStillTicks = 0; noProgressTicks = 0; history = []; }
-    return { Reset, Observe(_snapshot, _action = { dx: 0, dy: 0 }) {
+    return { Reset,
+        Snapshot: () => structuredClone({ previous, ballStillTicks, noProgressTicks, history }),
+        Restore(_state) { ({ previous, ballStillTicks, noProgressTicks, history } = structuredClone(_state)); },
+        Observe(_snapshot, _action = { dx: 0, dy: 0 }) {
         if (_snapshot.phase !== "playing" || previous && previous.level !== _snapshot.level) Reset();
         if (_snapshot.phase !== "playing") return { ballStillTicks: 0, noProgressTicks: 0, blocked: false };
         if (previous) {

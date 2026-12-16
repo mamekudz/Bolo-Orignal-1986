@@ -1,4 +1,4 @@
-import { Clearance, CreateMonitor } from "./ai-observation.mjs?v=de0395899117";
+import { Clearance, CreateMonitor } from "./ai-observation.mjs?v=22f7e7962bf5";
 import { BrowserAgent } from "./aigcf-browser-agent.mjs?v=0af1db5c6e34";
 import { GameText } from "./language.mjs";
 
@@ -21,7 +21,7 @@ export function BindAI(_host) {
     const bot = new BrowserAgent({
         lateAction: "remaining",
         worker: () => {
-            const worker = new Worker(new URL("./ai-worker.mjs?v=67fecfe722cc", import.meta.url), { type: "module" });
+            const worker = new Worker(new URL("./ai-worker.mjs?v=3091113f4a54", import.meta.url), { type: "module" });
             worker.postMessage({ type: "initialize", agent: selector.value });
             return worker;
         },
@@ -58,7 +58,7 @@ export function BindAI(_host) {
         if (!state) return null;
         if (selector.value === "rule") return { ball: state.ball, paddle: state.paddle };
         if (observedTick !== tick) {
-            observed = { ball: state.ball, paddle: state.paddle, obstacles: state.obstacles,
+            observed = { ball: state.ball, paddle: state.paddle, motion: state.motion, obstacles: state.obstacles,
                 clearance: Clearance(state.paddle, state.obstacles), stall: monitor.Observe(state, lastAction) };
             observedTick = tick;
         }

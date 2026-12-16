@@ -1,5 +1,5 @@
-import { CreatePolicy } from "./ai-policy.mjs?v=65217b4c166b";
-import model from "./ai-model.mjs?v=be77f8a5c055";
+import { CreatePolicy } from "./ai-policy.mjs?v=98bd3334ab96";
+import model from "./ai-model.mjs?v=768427119829";
 let policy = null;
 import { steer } from "./ai-rules.mjs?v=0fdd62f0df68";
 

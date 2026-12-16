@@ -2,6 +2,15 @@
     {
         "main": 2,
         "minor": 4,
+        "revision": 1,
+        "date": "2026-12-16",
+        "info": [
+            "Improve the experimental browser model with counterfactual-trained rescue and avoidance maneuvers and current paddle motion observations.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 4,
         "revision": 0,
         "date": "2026-12-16",
         "info": [

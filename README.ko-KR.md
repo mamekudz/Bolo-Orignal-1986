@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Bolo 공방 · v2.4.0
+# Bolo Classic 1986 & Bolo 공방 · v2.4.1
 
 **[지금 Bolo 플레이하기](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 

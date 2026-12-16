@@ -1,5 +1,5 @@
 import { BindReplay } from "./replay.mjs?v=22d2cde24ba0";
-import { BindAI } from "./ai-control.mjs?v=f8e3b095267e";
+import { BindAI } from "./ai-control.mjs?v=a45eac9ec1c6";
 import { BindWorkshop } from "./workshop.mjs?v=b2adbcf478b3";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
@@ -868,6 +868,7 @@ try {
         observe: () => intro === "game" && phase === "playing" ? {
             ball: { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy }, paddle: { x: paddle.x, y: paddle.y },
             phase, level: levelIndex, score: ball.score,
+            motion: { vx: paddle.vx, vy: paddle.vy, friction: paddle.friction, gravityX: paddle.gravityX, gravityY: paddle.gravity },
             obstacles: stones.filter((_stone) => _stone.active && !_stone.ghost).map((_stone) => ({ x: _stone.x, y: _stone.y }))
         } : null,
         start() {

@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Bolo 工房 · v2.4.0
+# Bolo Classic 1986 & Bolo 工房 · v2.4.1
 
 **[今すぐ Bolo をプレイ](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
