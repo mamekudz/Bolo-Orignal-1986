@@ -1,4 +1,4 @@
-import { BindAI } from "./ai-control.mjs?v=c286189511e5";
+import { BindAI } from "./ai-control.mjs?v=831d7a1b198b";
 import { BindWorkshop } from "./workshop.mjs?v=b2adbcf478b3";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
@@ -831,6 +831,7 @@ try {
         stop:stopPreviewRoom
     });
     aiControl = BindAI({
+        canToggle: () => !previewRoom && !previewDisk && intro !== "editor",
         canvas: context.canvas,
         assisted: () => aiAssisted,
         observe: () => intro === "game" && phase === "playing" ? {

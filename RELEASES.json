@@ -1,6 +1,16 @@
 [
     {
         "main": 2,
+        "minor": 2,
+        "revision": 0,
+        "info": [
+            "Keep local AI control responsive when worker replies arrive late, using only their remaining valid steps.<context=\"release note\"/>",
+            "Toggle the local AI with B without leaving mouse control; show the keyboard shortcut beside the controls.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16"
+    },
+    {
+        "main": 2,
         "minor": 1,
         "revision": 0,
         "info": [

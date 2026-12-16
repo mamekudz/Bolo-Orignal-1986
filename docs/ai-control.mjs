@@ -1,4 +1,4 @@
-import { BrowserAgent } from "./aigcf-browser-agent.mjs?v=7ee7ea5789b7";
+import { BrowserAgent } from "./aigcf-browser-agent.mjs?v=0af1db5c6e34";
 import { GameText } from "./language.mjs";
 
 export function BindAI(_host) {
@@ -8,9 +8,12 @@ export function BindAI(_host) {
     panel.style.cssText = "display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0";
     const start = document.createElement("button"), pause = document.createElement("button"), stop = document.createElement("button");
     const status = document.createElement("output");
+    const shortcut = document.createElement("span");
+    shortcut.id = "ai-shortcut";
     status.id = "ai-status"; status.setAttribute("role", "status");
     start.id = "ai-start"; pause.id = "ai-pause"; stop.id = "ai-stop";
     const bot = new BrowserAgent({
+        lateAction: "remaining",
         worker: () => new Worker(new URL("./ai-worker.mjs?v=def93fe170cf", import.meta.url), { type: "module" }),
         validate: (_action) => {
             if (!_action || _action.ticks !== 4 || !["dx", "dy"].every((_key) => Number.isInteger(_action[_key]) && Math.abs(_action[_key]) <= 16)) throw new Error("invalid_agent_action");
@@ -20,6 +23,7 @@ export function BindAI(_host) {
         start.textContent = GameText("Let local AI play");
         pause.textContent = GameText("Pause AI");
         stop.textContent = GameText("Take over manually");
+        shortcut.textContent = GameText("Toggle local AI: B");
         status.textContent = bot.error ? GameText("Local AI stopped after an error.") : bot.state === "running"
             ? GameText("Local rule-based AI · assisted game · no highscore submission")
             : bot.state === "paused" ? GameText("AI paused · manual control") : _host.assisted() ? GameText("Manual control · assisted game · no highscore submission") : GameText("Manual control");
@@ -41,7 +45,15 @@ export function BindAI(_host) {
     start.onclick = () => { _host.start(); tick = 0; bot.Start(); _Request(); _Render(); };
     pause.onclick = () => _Stop(true);
     stop.onclick = () => _Stop();
-    panel.append(start, pause, stop, status);
+    panel.append(start, pause, stop, shortcut, status);
+    start.setAttribute("aria-keyshortcuts", "b");
+    stop.setAttribute("aria-keyshortcuts", "b");
+    document.addEventListener("keydown", (_event) => {
+        if (_event.defaultPrevented || _event.repeat || _event.ctrlKey || _event.altKey || _event.metaKey || _event.key.toLowerCase() !== "b") return;
+        if (_event.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])") || _host.canToggle?.() === false) return;
+        _event.preventDefault();
+        if (bot.state === "running") _Stop(); else start.onclick();
+    });
     document.querySelector("main header").after(panel);
     document.querySelector("#language")?.addEventListener("change", _Render);
     window.addEventListener("blur", () => { if (bot.state === "running") _Stop(true); });
