@@ -149,5 +149,8 @@
     "AI paused · manual control": "AI paused · manual control",
     "Manual control · assisted game · no highscore submission": "Manual control · assisted game · no highscore submission",
     "Manual control": "Manual control",
-    "Local AI stopped after an error.": "Local AI stopped after an error."
+    "Local AI stopped after an error.": "Local AI stopped after an error.",
+    "Local service: rule bot": "Local service: rule bot",
+    "Local service: trained model (experimental)": "Local service: trained model (experimental)",
+    "Local service connected: trained model. No online learning.": "Local service connected: trained model. No online learning."
 }

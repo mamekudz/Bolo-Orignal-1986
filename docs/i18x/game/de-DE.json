@@ -152,5 +152,8 @@
     "AIGCF extension unavailable. Enable this tab in the extension and try again.": "AIGCF-Erweiterung nicht erreichbar. Diesen Tab in der Erweiterung freigeben und erneut versuchen.",
     "Local AI service did not respond. Check the service in the AIGCF extension.": "Der lokale KI-Dienst antwortet nicht. Dienst in der AIGCF-Erweiterung prüfen.",
     "Incompatible local AI service. Update the service and extension together.": "Lokaler KI-Dienst nicht kompatibel. Dienst und Erweiterung gemeinsam aktualisieren.",
-    "The local AI request was rejected. Control returned to you.": "Die lokale KI-Anfrage wurde abgelehnt. Du steuerst wieder."
+    "The local AI request was rejected. Control returned to you.": "Die lokale KI-Anfrage wurde abgelehnt. Du steuerst wieder.",
+    "Local service: rule bot": "Lokaler Dienst: Regelbot",
+    "Local service: trained model (experimental)": "Lokaler Dienst: trainiertes Modell (experimentell)",
+    "Local service connected: trained model. No online learning.": "Lokaler Dienst verbunden: trainiertes Modell. Kein Online-Lernen."
 }

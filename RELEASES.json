@@ -1,6 +1,15 @@
 [
     {
         "main": 2,
+        "minor": 6,
+        "revision": 0,
+        "info": [
+            "Add separate local-service rule bot and trained model choices with validated obstacle, stall and motion observations.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 16:39"
+    },
+    {
+        "main": 2,
         "minor": 5,
         "revision": 0,
         "info": [
