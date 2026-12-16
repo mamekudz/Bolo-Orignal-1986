@@ -1,4 +1,5 @@
-import { BindAI } from "./ai-control.mjs?v=831d7a1b198b";
+import { BindReplay } from "./replay.mjs?v=22d2cde24ba0";
+import { BindAI } from "./ai-control.mjs?v=f8e3b095267e";
 import { BindWorkshop } from "./workshop.mjs?v=b2adbcf478b3";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
@@ -114,6 +115,7 @@ const READY_FRAMES = [45,44,43,42,41,40];
 const NORMAL_FRAMES = [30,31,32,33,34,33,32,31];
 const STAR_FRAMES = [0,1,2,3,4,5,6,5,4,3,2,1];
 let phase = "playing", phaseFrame = 0;
+let replay;
 let stars = [];
 let levelFade = null;
 const LAST_PLAYABLE_LEVEL = 50;
@@ -205,8 +207,10 @@ function _Digits(_value, _count, _x) {
 }
 
 function _Show(_index, _score = 0, _reserve = new BallReserve()) {
-    if (!hasGame) aiAssisted = false;
+    if (!hasGame && !replay?.player) aiAssisted = false;
     document.querySelector("#cover").hidden = true;
+    // Level transitions reuse the reserve. Only a fresh Classic game replaces the recording.
+    if (replay && !replay.player && !previewRoom && !previewDisk && _reserve !== reserve) replay.Start(random);
     intro = "game";
     hasGame = true;
     paused = false;
@@ -556,7 +560,7 @@ function menuAction(n) {
             _ResetInput();
             _ControlHint();
         }
-        else if (hasGame) { intro = "game"; _ResetInput(); _DrawFigures(); _ControlHint(); }
+        else if (hasGame) { replay.Resume(); intro = "game"; _ResetInput(); _DrawFigures(); _ControlHint(); }
     }
     if (n === 4) enterMenu("scores");
     if (n === 5) enterMenu("points");
@@ -598,6 +602,7 @@ function refreshScores() {
 }
 
 function finishGame() {
+    if (replay?.player) return;
     if (previewRoom || previewDisk) { workshop.returnToEditor(ball.score); return; }
     hasGame = false;
     if (!aiAssisted && ball.score > 0 && (highScores.length < 9 || ball.score > highScores.at(-1)[1])) {
@@ -645,7 +650,13 @@ function _ResetInput() {
 
 function _ControlHint() {
     const menu = document.querySelector("#touch-menu");
-    menu.hidden = intro !== "game";
+    replay?.Update(!!(previewRoom || previewDisk || intro === "editor"));
+    menu.hidden = intro !== "game" || !!replay?.player;
+    if (replay?.player) {
+        context.canvas.style.cursor = "";
+        document.querySelector("#control").textContent = "";
+        return;
+    }
     menu.setAttribute("aria-label", GameText("Click to open the menu."));
     if (intro === "menu" || intro === "notice") {
         document.querySelector("#control").textContent = intro === "menu" && menuPage === "scores" && scoreStatus ? GameText(scoreStatus) : "";
@@ -703,6 +714,7 @@ function stopPreviewRoom() {
     previewRoom = null;
     previewDisk = null;
     intro = "editor";
+    replay?.Update(true);
     overture.pause();
     const cover = document.querySelector("#cover");
     if (cover) cover.hidden = true;
@@ -730,16 +742,29 @@ function _Tick(_now) {
         requestAnimationFrame(_Tick);
         return;
     }
-    if (paused || (phase === "playing" && !aiControl?.Running() && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas)) {
+    const player = replay?.player;
+    if (paused || (player && (player.ended || (player.paused && !player.single))) ||
+        (!player && phase === "playing" && !aiControl?.Running() && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas)) {
         lastTick = null;
         requestAnimationFrame(_Tick);
         return;
     }
-    const steps = gameSteps(_now);
+    const steps = player?.single ? 1 : gameSteps(_now);
+    if (player?.single) { player.single = false; lastTick = null; }
     const mouseX = steps ? dx / steps : 0;
     const mouseY = steps ? dy / steps : 0;
     if (steps) dx = dy = 0;
     for (let step = 0; step < steps && intro === "game"; step++) {
+        if (player) {
+            if (player.ended) break;
+            const jump = player.Next(random);
+            if (jump !== null && phase === "playing") {
+                requestedLevel = jump;
+                startEnding(true);
+            }
+        } else if (replay && !previewRoom && !previewDisk) {
+            replay.Tick(random,phaseFrame === 0 ? requestedLevel : null,aiAssisted);
+        }
         for (const star of stars) star.frame++;
         stars = stars.filter(star => star.frame < STAR_FRAMES.length);
         if (phase === "fade") {
@@ -749,11 +774,11 @@ function _Tick(_now) {
         } else if (phase === "ready") {
             dx = dy = 0;
             if (++phaseFrame === READY_FRAMES.length) {
-                if (!reserve.launch()) { finishGame(); break; }
+                if (!reserve.launch()) { if (player) player.Finish(); else finishGame(); break; }
                 _Background();
                 phase = "playing";
                 phaseFrame = 0;
-                if (!aiControl?.Running() && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
+                if (!player && !aiControl?.Running() && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
                     lastTick = null;
                     break;
                 }
@@ -761,9 +786,13 @@ function _Tick(_now) {
         } else if (phase === "playing") {
             phaseFrame = (phaseFrame + 1) % NORMAL_FRAMES.length;
             const aiInput = aiControl?.Running() ? aiControl.Next() : null;
-            const survived = ball.Step(paddle, aiInput?.dx ?? mouseX, aiInput?.dy ?? mouseY, stones, _Play, spark);
+            const x = player ? player.input?.[1] ?? 0 : aiInput?.dx ?? mouseX;
+            const y = player ? player.input?.[2] ?? 0 : aiInput?.dy ?? mouseY;
+            if (replay && !player && !previewRoom && !previewDisk) replay.Move(x,y);
+            const survived = ball.Step(paddle, x, y, stones, _Play, spark);
             aiControl?.After();
             dx = dy = 0;
+            if (ball.quit && player) { player.Finish(); break; }
             if (ball.quit) { hasGame = false; enterMenu("quitBrick"); break; }
             if (ball.extraLives) _Play(3, "ExtraBall");
             reserve.credit(ball.extraLives);
@@ -775,18 +804,20 @@ function _Tick(_now) {
             if (++phaseFrame < END_FRAMES.length) continue;
             if (previewRoom) { workshop.returnToEditor(); break; }
             if (phase === "lost") {
-                if (!reserve.count) finishGame();
+                if (!reserve.count) { if (player) player.Finish(); else finishGame(); }
                 else beginAttempt(ball.score, ball.magnet);
             } else {
                 reserve.credit();
                 const nextLevel = requestedLevel ?? (levelIndex + ball.levelStep);
-                if (nextLevel > LAST_PLAYABLE_LEVEL) { hasGame = false; enterMenu("victory"); }
+                if (nextLevel > LAST_PLAYABLE_LEVEL && player) player.Finish();
+                else if (nextLevel > LAST_PLAYABLE_LEVEL) { hasGame = false; enterMenu("victory"); }
                 else _Show(Math.max(0, nextLevel), ball.score, reserve);
             }
             break;
         }
     }
     if (steps && intro === "game") _DrawFigures();
+    if (steps && player) replay.Progress();
     requestAnimationFrame(_Tick);
 }
 
@@ -831,17 +862,55 @@ try {
         stop:stopPreviewRoom
     });
     aiControl = BindAI({
-        canToggle: () => !previewRoom && !previewDisk && intro !== "editor",
+        canToggle: () => !replay?.player && !previewRoom && !previewDisk && intro !== "editor",
         canvas: context.canvas,
         assisted: () => aiAssisted,
         observe: () => intro === "game" && phase === "playing" ? {
-            ball: { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy }, paddle: { x: paddle.x, y: paddle.y }
+            ball: { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy }, paddle: { x: paddle.x, y: paddle.y },
+            phase, level: levelIndex, score: ball.score,
+            obstacles: stones.filter((_stone) => _stone.active && !_stone.ghost).map((_stone) => ({ x: _stone.x, y: _stone.y }))
         } : null,
         start() {
             if (intro !== "game") { hasGame = false; _Show(0); }
             aiAssisted = true; paused = false; freeMouse = true; _ResetInput();
         },
         release() { _ResetInput(); if (intro === "game") freeMouse = true; }
+    });
+    let restoreGame;
+    replay = BindReplay(GameText, {
+        suspend() {
+            aiControl?.Stop();
+            const saved = [random,paddle,ball,stones,activeLevel,levelIndex,reserve,phase,phaseFrame,
+                stars,levelFade,hasGame,requestedLevel,levelTens,paused,intro,titleFade];
+            const image = bits.slice(), field = background.slice();
+            const cover = document.querySelector("#cover");
+            const covered = cover?.hidden;
+            const controls = document.querySelectorAll("#workshop, #collections, #ai-controls");
+            controls.forEach(el => { el.inert = true; });
+            if (document.pointerLockElement === context.canvas) document.exitPointerLock();
+            freeMouse = touchMode = false;
+            restoreGame = () => {
+                [random,paddle,ball,stones,activeLevel,levelIndex,reserve,phase,phaseFrame,
+                    stars,levelFade,hasGame,requestedLevel,levelTens,paused,intro,titleFade] = saved;
+                controls.forEach(el => { el.inert = false; });
+                if (cover) cover.hidden = covered;
+                background.set(field);
+                bits.set(image);
+                _ResetInput();
+                if (intro === "playing" || intro === "notice") enterMenu();
+                else if (intro === "game") { _Background(); _DrawFigures(); }
+                else if (intro === "menu") drawMenu();
+                else presentBits();
+                _ControlHint();
+            };
+        },
+        start(seed) {
+            random = new AtariRandom();
+            random.words = seed.slice();
+            bits.fill(0);
+            _Show(0);
+        },
+        stop() { restoreGame(); restoreGame = null; }
     });
     const table = resources.get("BOLO.HSC");
     for (let offset = 4; offset + 16 <= table.byteLength; offset += 16) {
@@ -864,12 +933,13 @@ try {
         advanceTitle();
     }
     function touchClick(x, y) {
+        if (replay.player) return;
         activateCanvas(x, y, true);
         if (intro === "game") { touchMode = true; _ControlHint(); }
     }
     document.querySelector("#touch-menu").onclick = () => enterMenu();
     BindTouchPad(context.canvas, {
-        enabled: () => intro === "game",
+        enabled: () => !replay.player && intro === "game",
         start() { touchMode = true; _ControlHint(); },
         move(x, y) {
             const rect = context.canvas.getBoundingClientRect();
@@ -880,6 +950,7 @@ try {
         action(down, x, y) { if (down) touchClick(x, y); }
     });
     async function captureControls(_event) {
+        if (replay.player) return;
         if (intro !== "game") return;
         if (_event.pointerType === "touch") { touchMode = true; _ControlHint(); return; }
         if (_event.button !== 0 || freeMouse || document.pointerLockElement === context.canvas) return;
@@ -923,6 +994,14 @@ try {
     });
     requestAnimationFrame(_Tick);
     document.addEventListener("keydown", (_event) => {
+        if (replay.player) {
+            if (_event.key === "Escape") replay.Close();
+            if (_event.key === "F3" || (_event.key === " " && _event.target === document.body)) {
+                _event.preventDefault();
+                if (!_event.repeat) replay.Toggle();
+            }
+            return;
+        }
         if (previewRoom || previewDisk) {
             if (_event.key === "Escape") workshop.returnToEditor();
             if (_event.key === "F3" && !_event.repeat && intro === "game") menuAction(3);

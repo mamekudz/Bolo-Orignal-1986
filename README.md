@@ -1,6 +1,6 @@
 > **License / Nutzungsrechte:** Free access is not permission to reuse code or assets. Kostenloser Zugang erlaubt keine freie Übernahme von Code oder Spielinhalten. See / siehe [LICENSE](LICENSE), [RIGHTS.md](RIGHTS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-# Bolo Classic 1986 & Bolo Workshop · v2.0.0
+# Bolo Classic 1986 & Bolo Workshop · v2.4.0
 
 **[Bolo 1986 · GitHub Pages](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -23,6 +23,8 @@
 
 ## English
 
+**Local AI selection (2.4.0).** Choose **Rule bot** or **Trained model (experimental)**, then start the local AI. **B** toggles AI/manual control; the pause and manual takeover buttons work with both agents. Changing the selection stops the active agent. The model runs locally on the CPU, was trained offline and does not learn during play. It still loses balls frequently; AI-assisted games never submit highscores.
+
 **[Play Bolo now](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
 A standalone browser restoration of the Atari ST game. The entire static site is in `docs/` and can also be hosted under a URL subpath.
@@ -30,6 +32,8 @@ A standalone browser restoration of the Atari ST game. The entire static site is
 Bolo was created by Meinolf Amekudzi, credited in the original game as Meinolf Schneider.
 
 Version 2.0.0 combines Bolo Classic and the level editor. Start with five balls and face the 185-part MEGA-GHOST at 00. The reconstruction uses the Atari random generator and fixed-point movement phases.
+
+**Local replay.** Classic automatically records your game across levels. Press Esc to release the mouse and choose **Save replay** before starting another game. Use **Open replay** to load the JSON file. F3 pauses or resumes playback. **Next tick** advances one simulation step. Press Esc to return. Workshop games are excluded. Replays never submit scores.
 
 ### Bolo AI Challenge
 
@@ -71,11 +75,13 @@ Copy the contents of `docs/` to a static web server. For GitHub Pages, select th
 
 ### Run the test
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
 
 <a id="de"></a>
 
 ## Deutsch
+
+**Lokale KI-Auswahl (2.4.0).** Wähle **Regelbot** oder **Trainiertes Modell (experimentell)** und starte die lokale KI. **B** wechselt zwischen KI und manueller Steuerung; Pause und manuelle Übernahme funktionieren mit beiden Agenten. Ein Wechsel der Auswahl stoppt den aktiven Agenten. Das Modell läuft lokal auf der CPU, wurde offline trainiert und lernt während des Spiels nicht weiter. Es verliert weiterhin häufig Bälle; unterstützte Partien reichen keine Highscores ein.
 
 **[Bolo jetzt spielen](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -84,6 +90,8 @@ Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt 
 Bolo stammt von Meinolf Amekudzi, der im Originalspiel unter seinem damaligen Namen Meinolf Schneider genannt wird.
 
 Version 2.0.0 vereint Bolo Classic und die Werkstatt. Du startest mit fünf Bällen. Bei 00 wartet der MEGA-GHOST aus 185 Teilen. Die Rekonstruktion nutzt den Atari-Zufallsgenerator und berechnet die Bewegungsphasen mit Festkommaarithmetik.
+
+**Lokales Replay.** Classic zeichnet deine Partie ab dem Start über alle Level hinweg auf. Gib die Maus mit Esc frei und wähle vor der nächsten Partie **Replay speichern**. Über **Replay öffnen** lädst du die JSON-Datei. F3 pausiert die Wiedergabe oder setzt sie fort. **Einzelschritt** zeigt den nächsten Spielschritt. Mit Esc kehrst du zurück. Werkstattpartien werden nicht aufgezeichnet. Replays reichen keine Punkte ein.
 
 ### Bolo AI Challenge
 
@@ -125,11 +133,13 @@ Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Page
 
 ### Test
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
 
 <a id="es"></a>
 
 ## Español
+
+**Selección de IA local (2.4.0).** Elige **Bot de reglas** o **Modelo entrenado (experimental)** e inicia la IA. **B** alterna entre IA y control manual. Pausa y recuperación manual funcionan con ambos; cambiar la selección detiene el agente. El modelo usa la CPU local, se entrenó sin conexión y no aprende durante la partida. Todavía pierde bolas con frecuencia; las partidas asistidas no envían récords.
 
 **[Jugar a Bolo ahora](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -138,6 +148,8 @@ Restauración para el navegador de la versión de Atari ST. El sitio estático c
 Meinolf Amekudzi creó Bolo y figura en los créditos originales con su nombre de entonces, Meinolf Schneider.
 
 La versión 2.0.0 reúne Bolo Classic y el editor de niveles. Empiezas con cinco bolas. Al llegar a 00 te espera el MEGA-GHOST de 185 piezas. El juego usa el generador aleatorio de Atari y calcula las fases del movimiento en punto fijo.
+
+**Repetición local.** Classic graba automáticamente la partida completa, incluidos los cambios de nivel. Pulsa Esc para liberar el ratón y elige **Guardar repetición** antes de iniciar otra partida. Carga el archivo JSON con **Abrir repetición**. F3 pausa o reanuda la reproducción. **Avanzar un paso** muestra el siguiente instante del juego. Pulsa Esc para volver. No se graban partidas del taller ni se envían puntuaciones de las repeticiones.
 
 ### Bolo AI Challenge
 
@@ -179,11 +191,13 @@ Copia el contenido de `docs/` en un servidor web estático. En GitHub Pages, sel
 
 ### Ejecutar la prueba
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
 
 <a id="fr"></a>
 
 ## Français
+
+**Choix de l’IA locale (2.4.0).** Choisissez **Bot à règles** ou **Modèle entraîné (expérimental)**, puis démarrez l’IA. **B** alterne IA et contrôle manuel. Pause et reprise manuelle fonctionnent avec les deux ; changer la sélection arrête l’agent. Le modèle utilise le CPU local, a été entraîné hors ligne et ne continue pas à apprendre en jouant. Il perd encore souvent des balles ; les parties assistées ne publient aucun record.
 
 **[Jouer à Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -192,6 +206,8 @@ Restauration de la version Atari ST, jouable dans un navigateur. Le site statiqu
 Meinolf Amekudzi a créé Bolo. Il apparaît au générique du jeu original sous son nom de l’époque, Meinolf Schneider.
 
 La version 2.0.0 réunit Bolo Classic et son éditeur de niveaux. Tu commences avec cinq balles. À 00, tu affrontes le MEGA-GHOST composé de 185 éléments. Le jeu reprend le générateur aléatoire de l’Atari et calcule les phases de mouvement en virgule fixe.
+
+**Enregistrement local.** Classic enregistre automatiquement la partie d’un niveau à l’autre. Appuie sur Échap pour libérer la souris et choisis **Enregistrer la partie** avant de commencer une nouvelle partie. Charge le fichier JSON avec **Ouvrir une partie enregistrée**. F3 suspend ou reprend la lecture. **Pas suivant** avance d’un pas de simulation. Échap permet de revenir au jeu. Les parties de l’atelier sont exclues. La lecture n’envoie aucun score.
 
 ### Bolo AI Challenge
 
@@ -233,11 +249,13 @@ Copier le contenu de `docs/` sur un serveur web statique. Pour GitHub Pages, cho
 
 ### Lancer le test
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
 
 <a id="ja"></a>
 
 ## 日本語
+
+**ローカルAIの選択（2.4.0）。** **ルールベースのボット**または**学習済みモデル（実験版）**を選び、AIを開始します。**B**でAIと手動操作を切り替えられます。一時停止と手動への切り替えは両方に対応し、選択を変更するとAIは停止します。モデルはローカルCPUで動作し、オフラインで学習済みですが、プレイ中は学習しません。まだ頻繁にボールを失います。AI支援プレイではハイスコアを送信しません。
 
 **[今すぐ Bolo をプレイ](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -246,6 +264,8 @@ Atari ST 版をブラウザーで遊べるように復元したものです。�
 Bolo の作者は Meinolf Amekudzi です。オリジナル版には当時の名前 Meinolf Schneider でクレジットされています。
 
 バージョン 2.0.0 では Bolo Classic にステージエディターを統合しました。ボールは最初に5個あり、表示が00になると185個のパーツからなる MEGA-GHOST が登場します。Atari 版の乱数生成器を使い、移動の各段階を固定小数点で計算します。
+
+**ローカルリプレイ。** Classic はレベルをまたいでプレイを自動記録します。Esc でマウスを解放し、次のゲームを始める前に **リプレイを保存** を選びます。**リプレイを開く** で JSON ファイルを読み込めます。F3 で一時停止と再開を切り替え、**1ステップ進む** で次のステップを表示します。Esc で戻ります。工房のプレイは記録されず、リプレイの得点は送信されません。
 
 ### Bolo AI Challenge
 
@@ -287,11 +307,13 @@ http://127.0.0.1:8786/ を開き、パッケージ画像をクリックすると
 
 ### テストの実行
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
 
 <a id="ko"></a>
 
 ## 한국어
+
+**로컬 AI 선택 (2.4.0).** **규칙 기반 봇** 또는 **학습된 모델 (실험용)**을 선택하고 AI를 시작하세요. **B**로 AI와 수동 조작을 전환합니다. 두 방식 모두 일시 정지와 수동 전환을 지원하며, 선택을 바꾸면 AI가 멈춥니다. 모델은 로컬 CPU에서 실행되고 오프라인으로 학습했으며 플레이 중에는 학습하지 않습니다. 아직 공을 자주 잃습니다. AI 보조 게임은 최고 점수를 제출하지 않습니다.
 
 **[지금 Bolo 플레이하기](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -300,6 +322,8 @@ Atari ST판을 브라우저에서 즐길 수 있도록 복원한 버전입니다
 Bolo의 제작자는 Meinolf Amekudzi입니다. 원작에는 당시 이름인 Meinolf Schneider로 표기되어 있습니다.
 
 버전 2.0.0에서는 Bolo Classic에 스테이지 편집기를 통합했습니다. 공 5개로 시작하며 표시가 00이 되면 185개 조각으로 구성된 MEGA-GHOST가 등장합니다. Atari 난수 생성기를 사용하고 이동 단계를 고정소수점으로 계산합니다.
+
+**로컬 리플레이.** Classic은 레벨이 바뀌어도 게임을 자동으로 기록합니다. Esc로 마우스를 풀고 다음 게임을 시작하기 전에 **리플레이 저장**을 선택하세요. **리플레이 열기**로 JSON 파일을 불러옵니다. F3으로 일시 정지하거나 재개하고 **한 단계 진행**으로 다음 단계를 확인하세요. Esc로 돌아갑니다. 공방 게임은 기록하지 않으며 리플레이 점수는 전송하지 않습니다.
 
 ### Bolo AI Challenge
 
@@ -341,11 +365,13 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 
 ### 테스트 실행
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
 
 <a id="ru"></a>
 
 ## Русский
+
+**Выбор локального ИИ (2.4.0).** Выберите **Бот на правилах** или **Обученная модель (экспериментальная)** и запустите ИИ. **B** переключает ИИ и ручное управление. Пауза и ручной перехват работают с обоими; смена выбора останавливает агента. Модель работает на локальном CPU, обучена офлайн и не учится во время игры. Она всё ещё часто теряет мячи; результаты игр с ИИ не отправляются в таблицу рекордов.
 
 **[Играть в Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -354,6 +380,8 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 Автор Bolo — Meinolf Amekudzi. В титрах оригинальной игры он указан под своим тогдашним именем Meinolf Schneider.
 
 Версия 2.0.0 объединяет Bolo Classic и редактор уровней. В начале игры у вас пять мячей. Когда счётчик дойдёт до 00, появится MEGA-GHOST из 185 частей. Игра использует генератор случайных чисел Atari и рассчитывает фазы движения с фиксированной точкой.
+
+**Локальный повтор.** Classic автоматически записывает партию от начала до конца, включая смену уровней. Нажмите Esc, чтобы освободить мышь, и выберите **Сохранить повтор** до начала следующей партии. Кнопка **Открыть повтор** загружает файл JSON. F3 приостанавливает и возобновляет просмотр. **На шаг вперёд** показывает следующий шаг игры. Для возврата нажмите Esc. Игры в мастерской не записываются. При просмотре очки не отправляются.
 
 ### Bolo AI Challenge
 
@@ -395,11 +423,13 @@ F4 открывает локальный файл `STONES.BOL`. F5 скачив�
 
 ### Запуск теста
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
 
 <a id="zh"></a>
 
 ## 简体中文
+
+**本地 AI 选择（2.4.0）。** 选择**规则机器人**或**已训练模型（实验性）**，然后启动 AI。按 **B** 切换 AI 与手动控制。两种模式都支持暂停和手动接管；更改选择会停止当前 AI。模型在本地 CPU 上运行，经过离线训练，不会在游戏中继续学习。它仍经常丢球；AI 辅助游戏不会提交高分。
 
 **[立即畅玩 Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -408,6 +438,8 @@ F4 открывает локальный файл `STONES.BOL`. F5 скачив�
 Bolo 的作者是 Meinolf Amekudzi。原版游戏的制作人员名单使用了他当时的名字 Meinolf Schneider。
 
 2.0.0 版将关卡编辑器整合到 Bolo Classic 中。开局有 5 个球，计数器降至 00 时，由 185 个部件组成的 MEGA-GHOST 就会出现。游戏采用 Atari 版的随机数生成器，以定点数计算各阶段的移动。
+
+**本地回放。** Classic 会自动记录整局游戏，包括关卡切换。按 Esc 释放鼠标，在开始下一局前选择 **保存回放**。用 **打开回放** 加载 JSON 文件。按 F3 暂停或继续播放，点击 **单步前进** 查看下一步。按 Esc 返回。工坊游戏不会被记录，回放也不会提交分数。
 
 ### Bolo AI Challenge
 
@@ -449,4 +481,4 @@ SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通�
 
 ### 运行测试
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs

@@ -126,5 +126,20 @@
     "Try again in a minute.": "请在一分钟后重试。",
     "Already published": "已发布过",
     "Published": "已发布",
-    "Publish": "发布"
+    "Publish": "发布",
+    "Save replay": "保存回放",
+    "Open replay": "打开回放",
+    "Pause replay": "暂停",
+    "Resume replay": "继续",
+    "Replay again": "重新播放",
+    "Next tick": "单步前进",
+    "Close replay": "关闭回放",
+    "AI-assisted": "AI 辅助",
+    "Invalid or incompatible replay.": "回放无效或不兼容。",
+    "Recording limit reached.": "已达到录制上限。",
+    "Local AI": "本地 AI",
+    "Rule bot": "规则机器人",
+    "Trained model (experimental)": "已训练模型（实验性）",
+    "Model trained offline; does not learn during play.": "模型经过离线训练，不会在游戏过程中继续学习。",
+    "Experimental trained model · CPU · assisted game · no highscore submission": "实验性模型 · CPU · AI 辅助游戏 · 不提交高分"
 }

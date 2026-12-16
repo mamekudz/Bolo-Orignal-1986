@@ -126,5 +126,20 @@
     "Try again in a minute.": "Повторите через минуту.",
     "Already published": "Уже опубликовано",
     "Published": "Опубликовано",
-    "Publish": "Опубликовать"
+    "Publish": "Опубликовать",
+    "Save replay": "Сохранить повтор",
+    "Open replay": "Открыть повтор",
+    "Pause replay": "Пауза",
+    "Resume replay": "Продолжить",
+    "Replay again": "Сначала",
+    "Next tick": "На шаг вперёд",
+    "Close replay": "Закрыть повтор",
+    "AI-assisted": "С помощью ИИ",
+    "Invalid or incompatible replay.": "Неверный или несовместимый повтор.",
+    "Recording limit reached.": "Достигнут предел записи.",
+    "Local AI": "Локальный ИИ",
+    "Rule bot": "Бот на правилах",
+    "Trained model (experimental)": "Обученная модель (экспериментальная)",
+    "Model trained offline; does not learn during play.": "Модель обучена офлайн; во время игры не обучается.",
+    "Experimental trained model · CPU · assisted game · no highscore submission": "Экспериментальная модель · CPU · игра с помощью ИИ · без отправки рекорда"
 }

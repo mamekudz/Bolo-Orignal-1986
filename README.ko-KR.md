@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Bolo 공방 · v2.0.0
+# Bolo Classic 1986 & Bolo 공방 · v2.4.0
 
 **[지금 Bolo 플레이하기](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -13,6 +13,8 @@ Atari ST판을 브라우저에서 즐길 수 있도록 복원한 버전입니다
 Bolo의 제작자는 Meinolf Amekudzi입니다. 원작에는 당시 이름인 Meinolf Schneider로 표기되어 있습니다.
 
 버전 2.0.0에서는 Bolo Classic에 스테이지 편집기를 통합했습니다. 공 5개로 시작하며 표시가 00이 되면 185개 조각으로 구성된 MEGA-GHOST가 등장합니다. Atari 난수 생성기를 사용하고 이동 단계를 고정소수점으로 계산합니다.
+
+**로컬 리플레이.** Classic은 레벨이 바뀌어도 게임을 자동으로 기록합니다. Esc로 마우스를 풀고 다음 게임을 시작하기 전에 **리플레이 저장**을 선택하세요. **리플레이 열기**로 JSON 파일을 불러옵니다. F3으로 일시 정지하거나 재개하고 **한 단계 진행**으로 다음 단계를 확인하세요. Esc로 돌아갑니다. 공방 게임은 기록하지 않으며 리플레이 점수는 전송하지 않습니다.
 
 ## Bolo AI Challenge
 
@@ -54,4 +56,6 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 
 ## 테스트 실행
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
+
+**로컬 AI 선택 (2.4.0).** **규칙 기반 봇** 또는 **학습된 모델 (실험용)**을 선택하고 AI를 시작하세요. **B**로 AI와 수동 조작을 전환합니다. 두 방식 모두 일시 정지와 수동 전환을 지원하며, 선택을 바꾸면 AI가 멈춥니다. 모델은 로컬 CPU에서 실행되고 오프라인으로 학습했으며 플레이 중에는 학습하지 않습니다. 아직 공을 자주 잃습니다. AI 보조 게임은 최고 점수를 제출하지 않습니다.

@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Taller de Bolo · v2.0.0
+# Bolo Classic 1986 & Taller de Bolo · v2.4.0
 
 **[Jugar a Bolo ahora](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -13,6 +13,8 @@ Restauración para el navegador de la versión de Atari ST. El sitio estático c
 Meinolf Amekudzi creó Bolo y figura en los créditos originales con su nombre de entonces, Meinolf Schneider.
 
 La versión 2.0.0 reúne Bolo Classic y el editor de niveles. Empiezas con cinco bolas. Al llegar a 00 te espera el MEGA-GHOST de 185 piezas. El juego usa el generador aleatorio de Atari y calcula las fases del movimiento en punto fijo.
+
+**Repetición local.** Classic graba automáticamente la partida completa, incluidos los cambios de nivel. Pulsa Esc para liberar el ratón y elige **Guardar repetición** antes de iniciar otra partida. Carga el archivo JSON con **Abrir repetición**. F3 pausa o reanuda la reproducción. **Avanzar un paso** muestra el siguiente instante del juego. Pulsa Esc para volver. No se graban partidas del taller ni se envían puntuaciones de las repeticiones.
 
 ## Bolo AI Challenge
 
@@ -54,4 +56,6 @@ Copia el contenido de `docs/` en un servidor web estático. En GitHub Pages, sel
 
 ## Ejecutar la prueba
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
+
+**Selección de IA local (2.4.0).** Elige **Bot de reglas** o **Modelo entrenado (experimental)** e inicia la IA. **B** alterna entre IA y control manual. Pausa y recuperación manual funcionan con ambos; cambiar la selección detiene el agente. El modelo usa la CPU local, se entrenó sin conexión y no aprende durante la partida. Todavía pierde bolas con frecuencia; las partidas asistidas no envían récords.

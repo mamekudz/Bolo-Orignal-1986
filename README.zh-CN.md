@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Bolo 工坊 · v2.0.0
+# Bolo Classic 1986 & Bolo 工坊 · v2.4.0
 
 **[立即畅玩 Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -13,6 +13,8 @@
 Bolo 的作者是 Meinolf Amekudzi。原版游戏的制作人员名单使用了他当时的名字 Meinolf Schneider。
 
 2.0.0 版将关卡编辑器整合到 Bolo Classic 中。开局有 5 个球，计数器降至 00 时，由 185 个部件组成的 MEGA-GHOST 就会出现。游戏采用 Atari 版的随机数生成器，以定点数计算各阶段的移动。
+
+**本地回放。** Classic 会自动记录整局游戏，包括关卡切换。按 Esc 释放鼠标，在开始下一局前选择 **保存回放**。用 **打开回放** 加载 JSON 文件。按 F3 暂停或继续播放，点击 **单步前进** 查看下一步。按 Esc 返回。工坊游戏不会被记录，回放也不会提交分数。
 
 ## Bolo AI Challenge
 
@@ -54,4 +56,6 @@ SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通�
 
 ## 运行测试
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
+
+**本地 AI 选择（2.4.0）。** 选择**规则机器人**或**已训练模型（实验性）**，然后启动 AI。按 **B** 切换 AI 与手动控制。两种模式都支持暂停和手动接管；更改选择会停止当前 AI。模型在本地 CPU 上运行，经过离线训练，不会在游戏中继续学习。它仍经常丢球；AI 辅助游戏不会提交高分。

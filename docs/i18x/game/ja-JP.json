@@ -126,5 +126,20 @@
     "Try again in a minute.": "1分後に再試行してください。",
     "Already published": "公開済み",
     "Published": "公開しました",
-    "Publish": "公開する"
+    "Publish": "公開する",
+    "Save replay": "リプレイを保存",
+    "Open replay": "リプレイを開く",
+    "Pause replay": "一時停止",
+    "Resume replay": "再開",
+    "Replay again": "もう一度再生",
+    "Next tick": "1ステップ進む",
+    "Close replay": "リプレイを閉じる",
+    "AI-assisted": "AI アシストあり",
+    "Invalid or incompatible replay.": "無効または互換性のないリプレイです。",
+    "Recording limit reached.": "記録の上限に達しました。",
+    "Local AI": "ローカルAI",
+    "Rule bot": "ルールベースのボット",
+    "Trained model (experimental)": "学習済みモデル（実験版）",
+    "Model trained offline; does not learn during play.": "オフラインで学習したモデルです。プレイ中は学習しません。",
+    "Experimental trained model · CPU · assisted game · no highscore submission": "実験版モデル · CPU · AI支援プレイ · スコア送信なし"
 }

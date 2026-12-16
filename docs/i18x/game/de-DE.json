@@ -127,5 +127,20 @@
     "Already published": "Bereits veröffentlicht",
     "Published": "Veröffentlicht",
     "Publish": "Veröffentlichen",
-    "Toggle local AI: B": "Lokale KI ein/aus: B"
+    "Toggle local AI: B": "Lokale KI ein/aus: B",
+    "Save replay": "Replay speichern",
+    "Open replay": "Replay öffnen",
+    "Pause replay": "Pause",
+    "Resume replay": "Fortsetzen",
+    "Replay again": "Erneut abspielen",
+    "Next tick": "Einzelschritt",
+    "Close replay": "Replay schließen",
+    "AI-assisted": "KI-unterstützt",
+    "Invalid or incompatible replay.": "Ungültiges oder inkompatibles Replay.",
+    "Recording limit reached.": "Aufzeichnungslimit erreicht.",
+    "Local AI": "Lokale KI",
+    "Rule bot": "Regelbot",
+    "Trained model (experimental)": "Trainiertes Modell (experimentell)",
+    "Model trained offline; does not learn during play.": "Modell offline trainiert; lernt während des Spiels nicht weiter.",
+    "Experimental trained model · CPU · assisted game · no highscore submission": "Experimentelles Modell · CPU · unterstützte Partie · keine Highscore-Übermittlung"
 }

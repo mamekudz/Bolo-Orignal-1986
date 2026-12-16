@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Bolo 工房 · v2.0.0
+# Bolo Classic 1986 & Bolo 工房 · v2.4.0
 
 **[今すぐ Bolo をプレイ](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -13,6 +13,8 @@ Atari ST 版をブラウザーで遊べるように復元したものです。�
 Bolo の作者は Meinolf Amekudzi です。オリジナル版には当時の名前 Meinolf Schneider でクレジットされています。
 
 バージョン 2.0.0 では Bolo Classic にステージエディターを統合しました。ボールは最初に5個あり、表示が00になると185個のパーツからなる MEGA-GHOST が登場します。Atari 版の乱数生成器を使い、移動の各段階を固定小数点で計算します。
+
+**ローカルリプレイ。** Classic はレベルをまたいでプレイを自動記録します。Esc でマウスを解放し、次のゲームを始める前に **リプレイを保存** を選びます。**リプレイを開く** で JSON ファイルを読み込めます。F3 で一時停止と再開を切り替え、**1ステップ進む** で次のステップを表示します。Esc で戻ります。工房のプレイは記録されず、リプレイの得点は送信されません。
 
 ## Bolo AI Challenge
 
@@ -54,4 +56,6 @@ http://127.0.0.1:8786/ を開き、パッケージ画像をクリックすると
 
 ## テストの実行
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
+
+**ローカルAIの選択（2.4.0）。** **ルールベースのボット**または**学習済みモデル（実験版）**を選び、AIを開始します。**B**でAIと手動操作を切り替えられます。一時停止と手動への切り替えは両方に対応し、選択を変更するとAIは停止します。モデルはローカルCPUで動作し、オフラインで学習済みですが、プレイ中は学習しません。まだ頻繁にボールを失います。AI支援プレイではハイスコアを送信しません。

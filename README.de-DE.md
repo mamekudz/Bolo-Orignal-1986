@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Bolo-Werkstatt · v2.0.0
+# Bolo Classic 1986 & Bolo-Werkstatt · v2.4.0
 
 **[Bolo jetzt spielen](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -13,6 +13,8 @@ Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt 
 Bolo stammt von Meinolf Amekudzi, der im Originalspiel unter seinem damaligen Namen Meinolf Schneider genannt wird.
 
 Version 2.0.0 vereint Bolo Classic und die Werkstatt. Du startest mit fünf Bällen. Bei 00 wartet der MEGA-GHOST aus 185 Teilen. Die Rekonstruktion nutzt den Atari-Zufallsgenerator und berechnet die Bewegungsphasen mit Festkommaarithmetik.
+
+**Lokales Replay.** Classic zeichnet deine Partie ab dem Start über alle Level hinweg auf. Gib die Maus mit Esc frei und wähle vor der nächsten Partie **Replay speichern**. Über **Replay öffnen** lädst du die JSON-Datei. F3 pausiert die Wiedergabe oder setzt sie fort. **Einzelschritt** zeigt den nächsten Spielschritt. Mit Esc kehrst du zurück. Werkstattpartien werden nicht aufgezeichnet. Replays reichen keine Punkte ein.
 
 ## Bolo AI Challenge
 
@@ -54,4 +56,6 @@ Den Inhalt von `docs/` auf einen statischen Webserver kopieren. Für GitHub Page
 
 ## Test
 
-    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs
+    node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
+
+**Lokale KI-Auswahl (2.4.0).** Wähle **Regelbot** oder **Trainiertes Modell (experimentell)** und starte die lokale KI. **B** wechselt zwischen KI und manueller Steuerung; Pause und manuelle Übernahme funktionieren mit beiden Agenten. Ein Wechsel der Auswahl stoppt den aktiven Agenten. Das Modell läuft lokal auf der CPU, wurde offline trainiert und lernt während des Spiels nicht weiter. Es verliert weiterhin häufig Bälle; unterstützte Partien reichen keine Highscores ein.

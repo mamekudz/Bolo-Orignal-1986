@@ -1,6 +1,24 @@
 [
     {
         "main": 2,
+        "minor": 4,
+        "revision": 0,
+        "date": "2026-12-16",
+        "info": [
+            "Choose between the local rule bot and an experimental offline-trained browser model, with shared pause, keyboard and manual takeover controls.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 3,
+        "revision": 0,
+        "info": [
+            "Save and replay local Classic games, pause playback and advance one tick at a time. Replays never submit scores.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16"
+    },
+    {
+        "main": 2,
         "minor": 2,
         "revision": 0,
         "info": [

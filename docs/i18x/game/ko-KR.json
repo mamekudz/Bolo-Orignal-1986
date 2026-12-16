@@ -126,5 +126,20 @@
     "Try again in a minute.": "1분 후 다시 시도하세요.",
     "Already published": "이미 공개됨",
     "Published": "공개됨",
-    "Publish": "공개하기"
+    "Publish": "공개하기",
+    "Save replay": "리플레이 저장",
+    "Open replay": "리플레이 열기",
+    "Pause replay": "일시 정지",
+    "Resume replay": "계속",
+    "Replay again": "다시 재생",
+    "Next tick": "한 단계 진행",
+    "Close replay": "리플레이 닫기",
+    "AI-assisted": "AI 지원",
+    "Invalid or incompatible replay.": "잘못되었거나 호환되지 않는 리플레이입니다.",
+    "Recording limit reached.": "녹화 한도에 도달했습니다.",
+    "Local AI": "로컬 AI",
+    "Rule bot": "규칙 기반 봇",
+    "Trained model (experimental)": "학습된 모델 (실험용)",
+    "Model trained offline; does not learn during play.": "오프라인에서 학습한 모델이며 플레이 중에는 학습하지 않습니다.",
+    "Experimental trained model · CPU · assisted game · no highscore submission": "실험용 모델 · CPU · AI 보조 게임 · 점수 제출 없음"
 }

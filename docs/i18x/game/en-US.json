@@ -126,5 +126,20 @@
     "Try again in a minute.": "Try again in a minute.",
     "Already published": "Already published",
     "Published": "Published",
-    "Publish": "Publish"
+    "Publish": "Publish",
+    "Save replay": "Save replay",
+    "Open replay": "Open replay",
+    "Pause replay": "Pause replay",
+    "Resume replay": "Resume replay",
+    "Replay again": "Replay again",
+    "Next tick": "Next tick",
+    "Close replay": "Close replay",
+    "AI-assisted": "AI-assisted",
+    "Invalid or incompatible replay.": "Invalid or incompatible replay.",
+    "Recording limit reached.": "Recording limit reached.",
+    "Local AI": "Local AI",
+    "Rule bot": "Rule bot",
+    "Trained model (experimental)": "Trained model (experimental)",
+    "Model trained offline; does not learn during play.": "Model trained offline; does not learn during play.",
+    "Experimental trained model · CPU · assisted game · no highscore submission": "Experimental trained model · CPU · assisted game · no highscore submission"
 }

@@ -126,5 +126,20 @@
     "Try again in a minute.": "Réessayez dans une minute.",
     "Already published": "Déjà publiée",
     "Published": "Publiée",
-    "Publish": "Publier"
+    "Publish": "Publier",
+    "Save replay": "Enregistrer la partie",
+    "Open replay": "Ouvrir une partie enregistrée",
+    "Pause replay": "Pause",
+    "Resume replay": "Reprendre",
+    "Replay again": "Revoir",
+    "Next tick": "Pas suivant",
+    "Close replay": "Fermer la lecture",
+    "AI-assisted": "Avec assistance IA",
+    "Invalid or incompatible replay.": "Enregistrement invalide ou incompatible.",
+    "Recording limit reached.": "Limite d’enregistrement atteinte.",
+    "Local AI": "IA locale",
+    "Rule bot": "Bot à règles",
+    "Trained model (experimental)": "Modèle entraîné (expérimental)",
+    "Model trained offline; does not learn during play.": "Modèle entraîné hors ligne ; aucun apprentissage pendant la partie.",
+    "Experimental trained model · CPU · assisted game · no highscore submission": "Modèle expérimental · CPU · partie assistée · aucun envoi de score"
 }
