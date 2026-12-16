@@ -1,5 +1,5 @@
 import { BindReplay } from "./replay.mjs?v=22d2cde24ba0";
-import { BindAI } from "./ai-control.mjs?v=38aa23d45d02";
+import { BindAI } from "./ai-control.mjs?v=cee83ab3821c";
 import { BindWorkshop } from "./workshop.mjs?v=b2adbcf478b3";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
@@ -527,7 +527,7 @@ function drawMenu() {
 }
 
 function enterMenu(page = "main") {
-    aiControl?.Stop();
+    aiControl?.Stop(false, page === "scores" ? "AI stopped at the end of the game." : "AI stopped because a game menu was opened.");
     if (previewRoom || (previewDisk && page === "main")) { workshop.returnToEditor(); return; }
     paused = false;
     levelTens = null;
@@ -880,7 +880,7 @@ try {
     let restoreGame;
     replay = BindReplay(GameText, {
         suspend() {
-            aiControl?.Stop();
+            aiControl?.Stop(false, "AI stopped for replay playback.");
             const saved = [random,paddle,ball,stones,activeLevel,levelIndex,reserve,phase,phaseFrame,
                 stars,levelFade,hasGame,requestedLevel,levelTens,paused,intro,titleFade];
             const image = bits.slice(), field = background.slice();

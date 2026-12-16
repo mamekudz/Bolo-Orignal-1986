@@ -2,6 +2,15 @@
     {
         "main": 2,
         "minor": 6,
+        "revision": 1,
+        "info": [
+            "Explain AI session stops and distinguish an ended session from a missing extension.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16 17:08"
+    },
+    {
+        "main": 2,
+        "minor": 6,
         "revision": 0,
         "info": [
             "Add separate local-service rule bot and trained model choices with validated obstacle, stall and motion observations.<context=\"release note\"/>"

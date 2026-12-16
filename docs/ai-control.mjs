@@ -6,7 +6,7 @@ import { GameText } from "./language.mjs";
 export function BindAI(_host) {
     let tick = 0, observedTick = -1, observed = null, lastAction = { dx: 0, dy: 0 };
     const monitor = CreateMonitor();
-    let nativeState = "disconnected";
+    let nativeState = "disconnected", stopReason = "";
     const selector = document.createElement("select"); selector.id = "ai-agent";
     const label = document.createElement("label"); label.htmlFor = selector.id;
     for (const value of ["rule", "model", "native", "native-model"]) { const option = document.createElement("option"); option.value = value; selector.append(option); }
@@ -17,6 +17,7 @@ export function BindAI(_host) {
     const start = document.createElement("button"), pause = document.createElement("button"), stop = document.createElement("button");
     const status = document.createElement("output");
     const connection = document.createElement("output"); connection.id = "ai-connection"; connection.setAttribute("role", "status");
+    const reason = document.createElement("output"); reason.id = "ai-stop-reason"; reason.setAttribute("role", "status");
     const shortcut = document.createElement("span");
     shortcut.id = "ai-shortcut";
     status.id = "ai-status"; status.setAttribute("role", "status");
@@ -51,7 +52,9 @@ export function BindAI(_host) {
             invalid_request: "The local AI request was rejected. Control returned to you."
         };
         connection.hidden = !selector.value.startsWith("native");
-        connection.textContent = GameText(connectionText[nativeState] || connectionText.host_disconnected);
+        connection.textContent = GameText(nativeState === "disconnected" && stopReason ? "Local AI session ended. Start to reconnect." : connectionText[nativeState] || connectionText.host_disconnected);
+        reason.textContent = bot.error ? GameText("AI stopped because of a connection or agent error.") : GameText(stopReason);
+        reason.hidden = !reason.textContent;
         note.textContent = GameText("Model trained offline; does not learn during play.");
         note.hidden = !["model", "native-model"].includes(selector.value);
         start.textContent = GameText("Let local AI play");
@@ -65,7 +68,8 @@ export function BindAI(_host) {
         pause.disabled = bot.state !== "running";
         stop.disabled = bot.state === "stopped";
     }
-    function _Stop(_pause = false) {
+    function _Stop(_pause = false, _reason = "AI stopped by the game.") {
+        if (bot.state !== "stopped") stopReason = _reason;
         if (_pause) bot.Pause(); else bot.Stop();
         _host.release(); _Render();
     }
@@ -91,25 +95,25 @@ export function BindAI(_host) {
         bot.Request(selector.value === "native-model" ? { schema: "bolo-counterfactual/3", tick, ball: state.ball, paddle: state.paddle, motion: state.motion, clearance: state.clearance, stall: state.stall } : selector.value === "native" ? { schema: "bolo-tracking-observation/1", tick, ball: state.ball, paddle: state.paddle } : { tick, research: state });
         if (bot.state !== "running") _Stop();
     }
-    start.onclick = () => { _host.start(); _ResetObservation(); bot.Start(); _Request(); _Render(); };
-    pause.onclick = () => _Stop(true);
-    stop.onclick = () => _Stop();
-    selector.onchange = () => { _Stop(); _ResetObservation(); };
-    panel.append(label, selector, start, pause, stop, shortcut, status, connection, note);
+    start.onclick = () => { _host.start(); stopReason = ""; _ResetObservation(); bot.Start(); _Request(); _Render(); };
+    pause.onclick = () => _Stop(true, "AI paused using the pause button.");
+    stop.onclick = () => _Stop(false, "Manual control selected.");
+    selector.onchange = () => { _Stop(false, "AI selection changed."); _ResetObservation(); };
+    panel.append(label, selector, start, pause, stop, shortcut, status, connection, note, reason);
     start.setAttribute("aria-keyshortcuts", "b");
     stop.setAttribute("aria-keyshortcuts", "b");
     document.addEventListener("keydown", (_event) => {
         if (_event.defaultPrevented || _event.repeat || _event.ctrlKey || _event.altKey || _event.metaKey || _event.key.toLowerCase() !== "b") return;
         if (_event.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])") || _host.canToggle?.() === false) return;
         _event.preventDefault();
-        if (bot.state === "running") _Stop(); else start.onclick();
+        if (bot.state === "running") _Stop(false, "AI stopped using the B shortcut."); else start.onclick();
     });
     document.querySelector("main header").after(panel);
     document.querySelector("#language")?.addEventListener("change", _Render);
-    window.addEventListener("blur", () => { if (bot.state === "running") _Stop(true); });
-    document.addEventListener("visibilitychange", () => { if (document.hidden && bot.state === "running") _Stop(true); });
-    window.addEventListener("pagehide", () => _Stop());
-    _host.canvas.addEventListener("pointerdown", () => { if (bot.state === "running") _Stop(); }, { capture: true });
+    window.addEventListener("blur", () => { if (bot.state === "running") _Stop(true, "AI paused because the game window lost focus."); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && bot.state === "running") _Stop(true, "AI paused because the game tab was hidden."); });
+    window.addEventListener("pagehide", () => _Stop(false, "AI stopped because the game page was closed."));
+    _host.canvas.addEventListener("pointerdown", () => { if (bot.state === "running") _Stop(false, "Manual control selected by clicking the playfield."); }, { capture: true });
     _Render();
     return {
         Running: () => bot.state === "running",

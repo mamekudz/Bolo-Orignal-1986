@@ -155,5 +155,19 @@
     "The local AI request was rejected. Control returned to you.": "Die lokale KI-Anfrage wurde abgelehnt. Du steuerst wieder.",
     "Local service: rule bot": "Lokaler Dienst: Regelbot",
     "Local service: trained model (experimental)": "Lokaler Dienst: trainiertes Modell (experimentell)",
-    "Local service connected: trained model. No online learning.": "Lokaler Dienst verbunden: trainiertes Modell. Kein Online-Lernen."
+    "Local service connected: trained model. No online learning.": "Lokaler Dienst verbunden: trainiertes Modell. Kein Online-Lernen.",
+    "Local AI session ended. Start to reconnect.": "Lokale KI-Sitzung beendet. Zum erneuten Verbinden starten.",
+    "AI stopped because of a connection or agent error.": "Die KI wurde wegen eines Verbindungs- oder Agentenfehlers angehalten.",
+    "AI stopped by the game.": "Die KI wurde vom Spiel angehalten.",
+    "AI paused using the pause button.": "Die KI wurde mit der Pause-Schaltfläche pausiert.",
+    "Manual control selected.": "Manuelle Steuerung ausgewählt.",
+    "AI selection changed.": "Die KI-Auswahl wurde geändert.",
+    "AI stopped using the B shortcut.": "Die KI wurde mit der Taste B angehalten.",
+    "AI paused because the game window lost focus.": "Die KI wurde pausiert, weil das Spielfenster den Fokus verloren hat.",
+    "AI paused because the game tab was hidden.": "Die KI wurde pausiert, weil der Spieltab ausgeblendet wurde.",
+    "AI stopped because the game page was closed.": "Die KI wurde angehalten, weil die Spielseite geschlossen wurde.",
+    "Manual control selected by clicking the playfield.": "Manuelle Steuerung durch einen Klick ins Spielfeld ausgewählt.",
+    "AI stopped at the end of the game.": "Die KI wurde am Spielende angehalten.",
+    "AI stopped because a game menu was opened.": "Die KI wurde angehalten, weil ein Spielmenü geöffnet wurde.",
+    "AI stopped for replay playback.": "Die KI wurde für die Replay-Wiedergabe angehalten."
 }
