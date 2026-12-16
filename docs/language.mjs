@@ -50,6 +50,8 @@ const catalogs = Object.fromEntries(await Promise.all(GAME_LOCALES.map(async loc
     return [locale, {}];
 })));
 const language = new BrowserGameLanguage(catalogs, Trans, "bolo.language");
+const linkedLanguage = new URLSearchParams(location.search).get("lang");
+if (linkedLanguage) language.Select(linkedLanguage);
 export let GAME_LANGUAGE = language.locale;
 document.documentElement.lang = GAME_LANGUAGE;
 
