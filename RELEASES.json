@@ -1,6 +1,16 @@
 [
     {
         "main": 2,
+        "minor": 1,
+        "revision": 0,
+        "info": [
+            "Choose a local rule-based AI on the GitHub Pages game, pause it or take over manually. Assisted games do not submit human highscores.<context=\"release note\"/>",
+            "Use the shared AIGCF package for the local challenge runtime and browser worker lifecycle.<context=\"release note\"/>"
+        ],
+        "date": "2026-12-16"
+    },
+    {
+        "main": 2,
         "minor": 0,
         "revision": 0,
         "date": "2026-12-12",

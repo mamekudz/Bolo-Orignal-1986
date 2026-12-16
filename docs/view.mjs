@@ -1,3 +1,4 @@
+import { BindAI } from "./ai-control.mjs?v=c286189511e5";
 import { BindWorkshop } from "./workshop.mjs?v=b2adbcf478b3";
 import { BindTouchPad } from "./touch-pad.mjs?v=88e253899bce";
 import { BindLanguageSelector, GameText } from "./language.mjs";
@@ -15,6 +16,7 @@ let workshop, previewRoom = null, previewDisk = null;
 let random = new AtariRandom();
 let paddle, ball, stones, activeLevel, levelIndex, reserve;
 let dx = 0, dy = 0;
+let aiControl, aiAssisted = false;
 let freeMouse = false, touchMode = false;
 // ASH gameplay normally presents one frame every two SM124 vertical blanks.
 const STEP_MS = 2 * 1000 / 71.2;
@@ -203,6 +205,7 @@ function _Digits(_value, _count, _x) {
 }
 
 function _Show(_index, _score = 0, _reserve = new BallReserve()) {
+    if (!hasGame) aiAssisted = false;
     document.querySelector("#cover").hidden = true;
     intro = "game";
     hasGame = true;
@@ -220,6 +223,7 @@ function _Show(_index, _score = 0, _reserve = new BallReserve()) {
 }
 
 function beginAttempt(_score, previousMagnet = null) {
+    aiControl?.Reset();
     levelTens = requestedLevel = null;
     const from = bits.slice();
     paddle = new Paddle(activeLevel, random);
@@ -519,6 +523,7 @@ function drawMenu() {
 }
 
 function enterMenu(page = "main") {
+    aiControl?.Stop();
     if (previewRoom || (previewDisk && page === "main")) { workshop.returnToEditor(); return; }
     paused = false;
     levelTens = null;
@@ -595,7 +600,7 @@ function refreshScores() {
 function finishGame() {
     if (previewRoom || previewDisk) { workshop.returnToEditor(ball.score); return; }
     hasGame = false;
-    if (ball.score > 0 && (highScores.length < 9 || ball.score > highScores.at(-1)[1])) {
+    if (!aiAssisted && ball.score > 0 && (highScores.length < 9 || ball.score > highScores.at(-1)[1])) {
         const name = window.prompt(GameText("Enter your name:")) || "";
         const player = name.replace(/[^a-zA-Z0-9 ._-]/g, "").trim().slice(0, 11);
         if (player) {
@@ -707,6 +712,7 @@ function stopPreviewRoom() {
 }
 
 function _Tick(_now) {
+    aiControl?.Poll();
     if (!document.hidden) measureRefresh(_now);
     if (intro !== "game") {
         // ASH $CB2E consumes a random number while polling the menu.
@@ -724,7 +730,7 @@ function _Tick(_now) {
         requestAnimationFrame(_Tick);
         return;
     }
-    if (paused || (phase === "playing" && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas)) {
+    if (paused || (phase === "playing" && !aiControl?.Running() && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas)) {
         lastTick = null;
         requestAnimationFrame(_Tick);
         return;
@@ -747,14 +753,16 @@ function _Tick(_now) {
                 _Background();
                 phase = "playing";
                 phaseFrame = 0;
-                if (!touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
+                if (!aiControl?.Running() && !touchMode && !freeMouse && document.pointerLockElement !== context.canvas) {
                     lastTick = null;
                     break;
                 }
             }
         } else if (phase === "playing") {
             phaseFrame = (phaseFrame + 1) % NORMAL_FRAMES.length;
-            const survived = ball.Step(paddle, mouseX, mouseY, stones, _Play, spark);
+            const aiInput = aiControl?.Running() ? aiControl.Next() : null;
+            const survived = ball.Step(paddle, aiInput?.dx ?? mouseX, aiInput?.dy ?? mouseY, stones, _Play, spark);
+            aiControl?.After();
             dx = dy = 0;
             if (ball.quit) { hasGame = false; enterMenu("quitBrick"); break; }
             if (ball.extraLives) _Play(3, "ExtraBall");
@@ -821,6 +829,18 @@ try {
             if (event) void captureControls(event);
         },
         stop:stopPreviewRoom
+    });
+    aiControl = BindAI({
+        canvas: context.canvas,
+        assisted: () => aiAssisted,
+        observe: () => intro === "game" && phase === "playing" ? {
+            ball: { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy }, paddle: { x: paddle.x, y: paddle.y }
+        } : null,
+        start() {
+            if (intro !== "game") { hasGame = false; _Show(0); }
+            aiAssisted = true; paused = false; freeMouse = true; _ResetInput();
+        },
+        release() { _ResetInput(); if (intro === "game") freeMouse = true; }
     });
     const table = resources.get("BOLO.HSC");
     for (let offset = 4; offset + 16 <= table.byteLength; offset += 16) {
