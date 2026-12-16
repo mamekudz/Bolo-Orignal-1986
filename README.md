@@ -29,6 +29,12 @@ Bolo was created by Meinolf Amekudzi, credited in the original game as Meinolf S
 
 Version 2.0.0 combines Bolo Classic and the level editor. Start with five balls and face the 185-part MEGA-GHOST at 00. The reconstruction uses the Atari random generator and fixed-point movement phases.
 
+### Bolo AI Challenge
+
+Can an AI predict where the ball will go after the next bounce by watching successive frames? In the Bolo AI Challenge, programs move the paddle along both axes. Replays let you compare their moves and scores.
+
+The local research prototype currently supports only **Bolo Classic 1986 · Atari ST monochrome**. The public repository does not include the challenge service or the game adapter, so you cannot run the challenge from this repository alone.
+
 ### Bolo Workshop
 
 Open **Workshop** above the playfield. Each of the two original disks contains 100 layouts. Pick one of 46 brick types and drag across the grid. Right-click or use the eraser to remove bricks. Adjust gravity and ice above the board.
@@ -76,6 +82,12 @@ Eigenständige Browserversion der Atari-ST-Fassung. Die statische Website liegt 
 Bolo stammt von Meinolf Amekudzi, der im Originalspiel unter seinem damaligen Namen Meinolf Schneider genannt wird.
 
 Version 2.0.0 vereint Bolo Classic und die Werkstatt. Du startest mit fünf Bällen. Bei 00 wartet der MEGA-GHOST aus 185 Teilen. Die Rekonstruktion nutzt den Atari-Zufallsgenerator und berechnet die Bewegungsphasen mit Festkommaarithmetik.
+
+### Bolo AI Challenge
+
+Kann eine KI aus aufeinanderfolgenden Spielbildern vorhersagen, wo der Ball nach dem nächsten Abpraller sein wird? In der Bolo AI Challenge steuern Programme den Schläger auf beiden Achsen. Anhand von Aufzeichnungen lassen sich ihre Spielzüge und Punktzahlen vergleichen.
+
+Der lokale Forschungsprototyp unterstützt derzeit ausschließlich **Bolo Classic 1986 · Atari ST monochrom**. Der Challenge-Dienst und der Spieladapter sind im öffentlichen Repository nicht enthalten. Die Challenge lässt sich daher mit diesem Repository allein nicht starten.
 
 ### Bolo-Werkstatt
 
@@ -125,6 +137,12 @@ Meinolf Amekudzi creó Bolo y figura en los créditos originales con su nombre d
 
 La versión 2.0.0 reúne Bolo Classic y el editor de niveles. Empiezas con cinco bolas. Al llegar a 00 te espera el MEGA-GHOST de 185 piezas. El juego usa el generador aleatorio de Atari y calcula las fases del movimiento en punto fijo.
 
+### Bolo AI Challenge
+
+¿Puede una IA predecir hacia dónde irá la bola después del próximo rebote a partir de una secuencia de imágenes? En la Bolo AI Challenge, los programas mueven la pala en ambos ejes. Las repeticiones permiten comparar sus movimientos y puntuaciones.
+
+Por ahora, el prototipo local de investigación solo admite **Bolo Classic 1986 · Atari ST monocromo**. El repositorio público no incluye el servicio de la competición ni el adaptador del juego, por lo que no basta para ejecutar la Bolo AI Challenge.
+
 ### Taller de Bolo
 
 Abre **Taller** encima del campo de juego. Cada uno de los dos discos originales contiene 100 pantallas. Elige entre 46 tipos de bloques y arrastra el ratón por la cuadrícula. Usa el botón derecho o el borrador para quitar bloques. Ajusta la gravedad y el hielo en la barra superior.
@@ -172,6 +190,12 @@ Restauration de la version Atari ST, jouable dans un navigateur. Le site statiqu
 Meinolf Amekudzi a créé Bolo. Il apparaît au générique du jeu original sous son nom de l’époque, Meinolf Schneider.
 
 La version 2.0.0 réunit Bolo Classic et son éditeur de niveaux. Tu commences avec cinq balles. À 00, tu affrontes le MEGA-GHOST composé de 185 éléments. Le jeu reprend le générateur aléatoire de l’Atari et calcule les phases de mouvement en virgule fixe.
+
+### Bolo AI Challenge
+
+Une IA peut-elle prévoir la trajectoire de la balle après le prochain rebond en observant une suite d’images du jeu ? Dans la Bolo AI Challenge, les programmes déplacent la raquette sur les deux axes. Les enregistrements permettent de comparer leurs mouvements et leurs scores.
+
+Le prototype de recherche local prend uniquement en charge **Bolo Classic 1986 · Atari ST monochrome** pour le moment. Le dépôt public ne contient ni le service de la Bolo AI Challenge ni l’adaptateur du jeu. Il ne suffit donc pas pour lancer le défi.
 
 ### Atelier Bolo
 
@@ -221,6 +245,12 @@ Bolo の作者は Meinolf Amekudzi です。オリジナル版には当時の名
 
 バージョン 2.0.0 では Bolo Classic にステージエディターを統合しました。ボールは最初に5個あり、表示が00になると185個のパーツからなる MEGA-GHOST が登場します。Atari 版の乱数生成器を使い、移動の各段階を固定小数点で計算します。
 
+### Bolo AI Challenge
+
+AI は連続するゲーム画面から、次にボールが跳ね返る方向を予測できるでしょうか。Bolo AI Challenge では、プログラムがパドルを上下左右に動かします。リプレイで各プログラムの動きや得点を比較できます。
+
+ローカル環境で動作する研究用の試作版は、現在 **Bolo Classic 1986 · Atari ST モノクロ版** のみに対応しています。公開リポジトリにはチャレンジ用のサービスとゲームアダプターが含まれていないため、このリポジトリだけではチャレンジを実行できません。
+
 ### Bolo 工房
 
 プレイ画面上部の **工房** を開きます。オリジナルのディスク2枚には、それぞれ100面が収録されています。46種類のブロックから選び、グリッドをドラッグして配置します。右クリックまたは消しゴムで削除できます。重力と氷は上部で設定します。
@@ -268,6 +298,12 @@ Atari ST판을 브라우저에서 즐길 수 있도록 복원한 버전입니다
 Bolo의 제작자는 Meinolf Amekudzi입니다. 원작에는 당시 이름인 Meinolf Schneider로 표기되어 있습니다.
 
 버전 2.0.0에서는 Bolo Classic에 스테이지 편집기를 통합했습니다. 공 5개로 시작하며 표시가 00이 되면 185개 조각으로 구성된 MEGA-GHOST가 등장합니다. Atari 난수 생성기를 사용하고 이동 단계를 고정소수점으로 계산합니다.
+
+### Bolo AI Challenge
+
+AI는 연속된 게임 화면을 보고 공이 다음에 튕긴 뒤 어느 방향으로 움직일지 예측할 수 있을까요? Bolo AI Challenge에서 프로그램은 패들을 상하좌우로 움직입니다. 리플레이로 각 프로그램의 움직임과 점수를 비교할 수 있습니다.
+
+로컬 연구용 프로토타입은 현재 **Bolo Classic 1986 · Atari ST 흑백 버전**만 지원합니다. 공개 저장소에는 챌린지 서비스와 게임 어댑터가 포함되어 있지 않아 이 저장소만으로는 챌린지를 실행할 수 없습니다.
 
 ### Bolo 공방
 
@@ -317,6 +353,12 @@ http://127.0.0.1:8786/ 에서 표지를 클릭하면 음악과 함께 오프닝�
 
 Версия 2.0.0 объединяет Bolo Classic и редактор уровней. В начале игры у вас пять мячей. Когда счётчик дойдёт до 00, появится MEGA-GHOST из 185 частей. Игра использует генератор случайных чисел Atari и рассчитывает фазы движения с фиксированной точкой.
 
+### Bolo AI Challenge
+
+Может ли ИИ по последовательности кадров предсказать, куда полетит мяч после следующего отскока? В Bolo AI Challenge программы перемещают ракетку по обеим осям. Повторы позволяют сравнить их действия и набранные очки.
+
+Локальный исследовательский прототип пока поддерживает только **Bolo Classic 1986 · Atari ST в монохромном режиме**. В публичном репозитории нет сервиса Bolo AI Challenge и игрового адаптера, поэтому запустить соревнование только с файлами из этого репозитория нельзя.
+
 ### Мастерская Bolo
 
 Нажмите **Мастерская** над игровым полем. На двух исходных дискетах по 100 полей. Выберите один из 46 типов блоков и проведите мышью по сетке. Для удаления используйте правую кнопку или ластик. Сверху можно настроить гравитацию и лёд.
@@ -364,6 +406,12 @@ F4 открывает локальный файл `STONES.BOL`. F5 скачив�
 Bolo 的作者是 Meinolf Amekudzi。原版游戏的制作人员名单使用了他当时的名字 Meinolf Schneider。
 
 2.0.0 版将关卡编辑器整合到 Bolo Classic 中。开局有 5 个球，计数器降至 00 时，由 185 个部件组成的 MEGA-GHOST 就会出现。游戏采用 Atari 版的随机数生成器，以定点数计算各阶段的移动。
+
+### Bolo AI Challenge
+
+AI 能否通过连续的游戏画面预测球下一次反弹后的运动方向？在 Bolo AI Challenge 中，程序可以控制球拍上下左右移动。通过回放，可以比较各个程序的操作和得分。
+
+本地研究原型目前仅支持 **Bolo Classic 1986 · Atari ST 单色版**。公开仓库不包含挑战服务和游戏适配器，因此仅凭此仓库无法运行挑战。
 
 ### Bolo 工坊
 

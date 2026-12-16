@@ -14,6 +14,12 @@ Meinolf Amekudzi creó Bolo y figura en los créditos originales con su nombre d
 
 La versión 2.0.0 reúne Bolo Classic y el editor de niveles. Empiezas con cinco bolas. Al llegar a 00 te espera el MEGA-GHOST de 185 piezas. El juego usa el generador aleatorio de Atari y calcula las fases del movimiento en punto fijo.
 
+## Bolo AI Challenge
+
+¿Puede una IA predecir hacia dónde irá la bola después del próximo rebote a partir de una secuencia de imágenes? En la Bolo AI Challenge, los programas mueven la pala en ambos ejes. Las repeticiones permiten comparar sus movimientos y puntuaciones.
+
+Por ahora, el prototipo local de investigación solo admite **Bolo Classic 1986 · Atari ST monocromo**. El repositorio público no incluye el servicio de la competición ni el adaptador del juego, por lo que no basta para ejecutar la Bolo AI Challenge.
+
 ## Taller de Bolo
 
 Abre **Taller** encima del campo de juego. Cada uno de los dos discos originales contiene 100 pantallas. Elige entre 46 tipos de bloques y arrastra el ratón por la cuadrícula. Usa el botón derecho o el borrador para quitar bloques. Ajusta la gravedad y el hielo en la barra superior.

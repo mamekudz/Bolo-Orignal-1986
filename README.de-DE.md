@@ -14,6 +14,12 @@ Bolo stammt von Meinolf Amekudzi, der im Originalspiel unter seinem damaligen Na
 
 Version 2.0.0 vereint Bolo Classic und die Werkstatt. Du startest mit fünf Bällen. Bei 00 wartet der MEGA-GHOST aus 185 Teilen. Die Rekonstruktion nutzt den Atari-Zufallsgenerator und berechnet die Bewegungsphasen mit Festkommaarithmetik.
 
+## Bolo AI Challenge
+
+Kann eine KI aus aufeinanderfolgenden Spielbildern vorhersagen, wo der Ball nach dem nächsten Abpraller sein wird? In der Bolo AI Challenge steuern Programme den Schläger auf beiden Achsen. Anhand von Aufzeichnungen lassen sich ihre Spielzüge und Punktzahlen vergleichen.
+
+Der lokale Forschungsprototyp unterstützt derzeit ausschließlich **Bolo Classic 1986 · Atari ST monochrom**. Der Challenge-Dienst und der Spieladapter sind im öffentlichen Repository nicht enthalten. Die Challenge lässt sich daher mit diesem Repository allein nicht starten.
+
 ## Bolo-Werkstatt
 
 Öffne **Werkstatt** über dem Spielfeld. Die beiden Originaldisketten enthalten je 100 Bilder. Wähle eine der 46 Steinarten und ziehe die Maus über das Raster. Mit Rechtsklick oder dem Radierer entfernst du Steine. Schwerkraft und Eis stellst du über dem Spielfeld ein.
