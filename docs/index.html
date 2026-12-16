@@ -59,13 +59,26 @@
         .keys button[aria-pressed=true] b { color:#111; }
         .keys button[aria-pressed=true]::before { content:none; }
         @media(max-width:520px) { .keys { grid-template-columns:repeat(3,1fr); } #editor { padding:6px; } }
-    </style>
+    
+/* Public license notice: keep outside the game canvas. */
+.game-license-notice{display:block;box-sizing:border-box;margin:12px 0;padding:10px 12px;border:1px solid #838b91;border-left:4px solid #ffcf78;border-radius:4px;background:#222629;color:#f5f5f5;font:14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left}
+.game-license-notice p{margin:0 0 4px}
+.game-license-notice a{display:inline-block;color:#ffdc9b;background:transparent;border:0;border-radius:2px;padding:4px 2px;text-decoration:underline;text-underline-offset:3px;font:inherit}
+.game-license-notice a:hover{color:#fff;background:#3a4248}
+.game-license-notice a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
 </head>
 <body>
     <main>
         <header><h1>Bolo Classic · 1986 <small>v2.2.0</small></h1>
             <nav><button type="button" id="workshop" disabled>Workshop</button><button type="button" class="native-size" aria-pressed="false" title="640 × 400">1:1</button><button type="button" id="cadence" aria-pressed="false">Smooth 30 fps</button><button id="touch-menu" type="button" hidden>☰</button><select id="language" aria-label="Language"></select></nav>
         </header>
+<aside class="game-license-notice">
+  <p lang="de"><strong>Kostenlos spielen heißt nicht frei weiterverwenden.</strong> Grafiken, Code und Spielinhalte bleiben geschützt, soweit gesetzlich vorgesehen.</p>
+  <p lang="en"><strong>Free to play does not mean free to reuse.</strong> Graphics, code and game content remain protected where applicable by law.</p>
+  <a href="https://github.com/mamekudz/Bolo-Orignal-1986/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" lang="en">License / Lizenz</a> · <a href="https://github.com/mamekudz/Bolo-Orignal-1986/blob/main/RIGHTS.md" target="_blank" rel="noopener noreferrer" lang="de">Nutzungsrechte / Usage rights</a>
+</aside>
+
         <div class="screen"><canvas width="640" height="400" aria-label="Bolo Classic"></canvas><img id="cover" src="./bolo-cover.webp" alt="Bolo · Atari ST"></div>
         <small id="control"></small> <output id="error" role="alert"></output>
     </main>
