@@ -1,0 +1,207 @@
+[
+    {
+        "main": 2,
+        "minor": 8,
+        "revision": 1,
+        "date": "2026-12-30 20:30",
+        "info": [
+            "Publish Classic 1986 exclusively as encrypted full-WASM game packages. Keep browser maintenance sources private, preserve all 100 rooms and MEGA-GHOST, and remove the separate plain browser distribution.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 8,
+        "revision": 0,
+        "date": "2026-12-30 12:35",
+        "info": [
+            "Integrate published µJS2XXL 0.11.0 and extend full Classic WebAssembly conversion checks.<context=\"release note\"/>",
+            "Build a full Classic WASM candidate from the original methods and reuse the normal browser interface; compare all 100 rooms and MEGA-GHOST against JavaScript.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 7,
+        "revision": 1,
+        "date": "2026-12-30 01:27",
+        "info": [
+            "Bind browser module URLs to the published build and wait for its active service worker to prevent mixed cached releases.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 7,
+        "revision": 0,
+        "date": "2026-12-29 23:17",
+        "info": [
+            "Fix pilot Escape pause and mouse capture; add physical 1:1 display and integer pixel scaling to prevent monochrome pattern artifacts.<context=\"release note\"/>",
+            "Integrate published muJS2XXL 0.9.0 with required positive Rust/WebAssembly regression tests and an annotated shared pilot core derived from the Classic source.<context=\"release note\"/>",
+            "Add a separate encrypted SIS/FXS/F1S pilot with local HTTPS sessions, release-bound key delivery, validated level import and compatible input recordings.<context=\"release note\"/>",
+            "Verify original, prepared, native Rust and WebAssembly states, all 16 Atari RNG words, original rendering, lifecycle, recordings and encrypted package failure handling.<context=\"release note\"/>",
+            "Clarify free personal noncommercial play and prior written permission for commercial use in license 1.1 and current manual notices; preserve public GitHub Pages access.<context=\"release note\"/>",
+            "Restore the two-digit stage shortcut for the limited WASM catalog and show version, build identity and local-session purpose explicitly.<context=\"release note\"/>",
+            "Publish an additional encrypted WASM pilot with anonymous GitHub Pages access, an explicit scope description and preserved full browser edition.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 6,
+        "revision": 1,
+        "date": "2026-12-16 17:08",
+        "info": [
+            "Explain AI session stops and distinguish an ended session from a missing extension.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 6,
+        "revision": 0,
+        "date": "2026-12-16 16:39",
+        "info": [
+            "Add separate local-service rule bot and trained model choices with validated obstacle, stall and motion observations.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 5,
+        "revision": 0,
+        "date": "2026-12-16 16:12",
+        "info": [
+            "Add an optional AIGCF native AI service connection with explicit Chrome tab access, connection diagnostics and manual takeover.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 4,
+        "revision": 1,
+        "date": "2026-12-16 13:31",
+        "info": [
+            "Improve the experimental browser model with counterfactual-trained rescue and avoidance maneuvers and current paddle motion observations.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 4,
+        "revision": 0,
+        "date": "2026-12-16 13:00",
+        "info": [
+            "Choose between the local rule bot and an experimental offline-trained browser model, with shared pause, keyboard and manual takeover controls.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 3,
+        "revision": 0,
+        "date": "2026-12-16 13:00",
+        "info": [
+            "Save and replay local Classic games, pause playback and advance one tick at a time. Replays never submit scores.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 2,
+        "revision": 0,
+        "date": "2026-12-16 11:50",
+        "info": [
+            "Keep local AI control responsive when worker replies arrive late, using only their remaining valid steps.<context=\"release note\"/>",
+            "Toggle the local AI with B without leaving mouse control; show the keyboard shortcut beside the controls.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 1,
+        "revision": 0,
+        "date": "2026-12-16 11:27",
+        "info": [
+            "Choose a local rule-based AI on the GitHub Pages game, pause it or take over manually. Assisted games do not submit human highscores.<context=\"release note\"/>",
+            "Use the shared AIGCF package for the local challenge runtime and browser worker lifecycle.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 0,
+        "revision": 0,
+        "date": "2026-12-12 10:12",
+        "info": [
+            "Open the Bolo Workshop to edit all 46 brick types, set starting positions and test a single layout or a full 50-stage campaign.<context=\"release note\"/>",
+            "Choose from two original collections of 100 layouts each. Load and save STONES.BOL files with the original Atari checksums.<context=\"release note\"/>",
+            "Classic starts with five balls and selects one of two layouts per stage. The countdown ends at 00 with the 185-part MEGA-GHOST.<context=\"release note\"/>",
+            "The Atari random generator and fixed-point movement phases improve ball motion, joker selection and debris behavior.<context=\"release note\"/>",
+            "The Workshop supports all eight game languages and keeps test scores out of the leaderboard.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 7,
+        "revision": 0,
+        "date": "2026-12-01 19:39",
+        "info": [
+            "All eight languages display the original Atari score label from BOLO.SHL.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 6,
+        "revision": 0,
+        "date": "2026-12-01 16:38",
+        "info": [
+            "Vertical level transitions move the dithered floor by an even number of pixel rows.<context=\"release note\"/>",
+            "The German score display again uses the original Atari “Score:” graphic from BOLO.SHL at its original position.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 5,
+        "revision": 0,
+        "date": "2026-12-01 16:23",
+        "info": [
+            "Explosion blocks and rotors release moving objects with their original graphics and shadows. Hit behavior for all 46 block types was checked against the Atari retail version.<context=\"release note\"/>",
+            "The F1–F8 menu, opening sequence, and intertitles support all eight game languages.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 4,
+        "revision": 0,
+        "date": "2026-11-29 17:12",
+        "info": [
+            "Game timing follows the Atari version’s two-vertical-blank cycle. On 60 Hz displays, players can select a steady 30 game updates per second.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 3,
+        "revision": 0,
+        "date": "2026-11-29 15:27",
+        "info": [
+            "Added the Atari menu, score table, high score list, and victory screen. The shared leaderboard runs on a server and starts with Meinolf at 5,000 points.<context=\"release note\"/>",
+            "The main README includes eight languages and direct links to play the game.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 2,
+        "revision": 0,
+        "date": "2026-11-29 12:52",
+        "info": [
+            "Added a local preview server. The project uses the geometric logo from the Atari opening sequence and the original cover art.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 1,
+        "revision": 0,
+        "date": "2026-11-29 12:33",
+        "info": [
+            "First standalone JavaScript browser version of Bolo Classic, based on the Atari ST game.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 0,
+        "revision": 0,
+        "date": "1995-08-04 19:57",
+        "info": [
+            "Original Bolo game for the Atari ST (1986).<context=\"release note\"/>"
+        ]
+    }
+]
