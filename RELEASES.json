@@ -2,6 +2,15 @@
     {
         "main": 2,
         "minor": 8,
+        "revision": 2,
+        "date": "2026-12-31 11:02",
+        "info": [
+            "Fit the normal Classic display to the available window using integer physical-pixel scaling; keep the 1:1 switch at exactly 640 by 400 physical pixels and resize after layout or monitor changes.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 8,
         "revision": 1,
         "date": "2026-12-30 20:30",
         "info": [

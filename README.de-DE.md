@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Bolo-Werkstatt · v2.8.1
+# Bolo Classic 1986 & Bolo-Werkstatt · v2.8.2
 
 **[Bolo jetzt spielen](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 

@@ -1,5 +1,5 @@
-const EXPECTED_RELEASE="2.8.1-28622e05-4238-40e6-9f3d-1296b124f48f";
-import {LoadBytes,ImportKey} from './vendor/browser.mjs?release=2.8.1-28622e05-4238-40e6-9f3d-1296b124f48f';
+const EXPECTED_RELEASE="2.8.2-c485b28a-ef17-42a2-a2b5-654b6c163359";
+import {LoadBytes,ImportKey} from './vendor/browser.mjs?release=2.8.2-c485b28a-ef17-42a2-a2b5-654b6c163359';
 const base=new URL('./',import.meta.url),game=new URL('game/'+EXPECTED_RELEASE+'/',base),pending=new Map();let release;
 async function Manifest(){if(!release)release=(async()=>{const r=await fetch(new URL('manifest.json?release='+encodeURIComponent(EXPECTED_RELEASE),base),{cache:'no-store'});if(!r.ok)throw Error('Manifest unavailable');const m=await r.json();if(m.release!==EXPECTED_RELEASE||m.schema!==1||m.access!=='public-anonymous')throw Error('Invalid public manifest');const key=await ImportKey(Uint8Array.from(atob(m.key),c=>c.charCodeAt(0)));return {m,key};})().catch(error=>{release=null;throw error;});return release;}
 self.addEventListener('install',()=>self.skipWaiting());
