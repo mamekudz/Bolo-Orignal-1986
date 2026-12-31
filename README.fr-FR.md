@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Atelier Bolo · v2.8.4
+# Bolo Classic 1986 & Atelier Bolo · v2.8.5
 
 **[Jouer à Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 

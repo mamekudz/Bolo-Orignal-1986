@@ -2,6 +2,15 @@
     {
         "main": 2,
         "minor": 8,
+        "revision": 5,
+        "date": "2026-12-31 14:18",
+        "info": [
+            "Add a dedicated fullscreen control. Fill the display at the original aspect ratio during fullscreen, restore pixel-exact/window sizing on exit and retain correct pointer coordinates.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 8,
         "revision": 4,
         "date": "2026-12-31 11:43",
         "info": [

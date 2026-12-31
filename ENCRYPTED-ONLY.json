@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "Bolo",
-  "version": "2.8.4",
-  "release": "2.8.4-d3ca9351-0800-4654-be50-6b630a79d8c1",
+  "version": "2.8.5",
+  "release": "2.8.5-105eb2ab-9f45-43d1-be0a-bb2a12c673b8",
   "simulation": "generated-wasm",
   "coreSha256": "0ea0da557128a4c0e5eeb9e8dbb424a0cf9504a90318a07e0728e576ec2a88fa",
   "plainJavaScript": [
