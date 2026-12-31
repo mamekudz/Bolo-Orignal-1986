@@ -2,6 +2,15 @@
     {
         "main": 2,
         "minor": 8,
+        "revision": 4,
+        "date": "2026-12-31 11:43",
+        "info": [
+            "Complete stale game navigation recovery without blocking service-worker activation.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 8,
         "revision": 3,
         "date": "2026-12-31 11:43",
         "info": [
