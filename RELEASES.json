@@ -2,6 +2,15 @@
     {
         "main": 2,
         "minor": 8,
+        "revision": 3,
+        "date": "2026-12-31 11:43",
+        "info": [
+            "Recover outdated virtual game addresses after publication through the stable entry point; add a GitHub Pages fallback and preserve navigation query parameters.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
+        "minor": 8,
         "revision": 2,
         "date": "2026-12-31 11:02",
         "info": [
