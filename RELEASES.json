@@ -1,6 +1,16 @@
 [
     {
         "main": 2,
+        "minor": 9,
+        "revision": 0,
+        "date": "2027-01-02 10:33",
+        "info": [
+            "Use exact muJS2XXL 1.5.0 registry packages, shared WASM compilation and shared encrypted site/service-worker delivery with lossless automatic compression and 1 MiB chunks; preserve gameplay, plaintext level import and release updates.<context=\"release note\"/>",
+            "Host the separately scoped encrypted Renew 1996 edition alongside Classic on GitHub Pages; preserve both game entry points and recover stale game addresses.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 2,
         "minor": 8,
         "revision": 5,
         "date": "2026-12-31 14:18",

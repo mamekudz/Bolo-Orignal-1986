@@ -1,1 +1,1 @@
-This edition is intentionally public. Its package key is public distribution data, not a secret. Encryption discourages direct asset extraction; it is not access control or DRM. Authorized browsers can recover the files. Private noncommercial play is free. Commercial use needs prior written permission. See the project LICENSE.
+Public anonymous encrypted distribution. Private noncommercial play is free; commercial use requires written permission. See LICENSE.

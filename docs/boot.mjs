@@ -1,16 +1,2 @@
-const RELEASE="2.8.5-105eb2ab-9f45-43d1-be0a-bb2a12c673b8";
-const status=document.querySelector('#status');
-try{
- if(!('serviceWorker' in navigator))throw Error('This pilot needs a browser with service workers over HTTPS or localhost.');
- const workerURL=new URL('./worker.mjs?release='+encodeURIComponent(RELEASE),location.href).href;
- await navigator.serviceWorker.register(workerURL,{type:'module',scope:'./',updateViaCache:'none'});
- await navigator.serviceWorker.ready;
- if(navigator.serviceWorker.controller?.scriptURL!==workerURL)await new Promise((resolve,reject)=>{
-  const check=()=>{if(navigator.serviceWorker.controller?.scriptURL===workerURL){clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',check);resolve();}};
-  const timer=setTimeout(()=>{navigator.serviceWorker.removeEventListener('controllerchange',check);reject(Error('The new game loader could not activate. Reload the pilot.'));},20000);
-  navigator.serviceWorker.addEventListener('controllerchange',check);check();
- });
- // Open the existing game UI at the top level, preserving its viewport,
- // language selector, localized legal links and fullscreen/input behavior.
- location.replace(new URL('game/'+RELEASE+'/index.html'+location.search+location.hash,location.href).href);
-}catch(error){status.textContent=error.message;}
+import {RegisterSite} from './vendor/service-worker.mjs';
+try { const url=await RegisterSite(new URL('./',import.meta.url),"2.9.0-b8103503-eb03-4072-8419-ba11b82c81e2");url.search=location.search;url.hash=location.hash;location.replace(url); }catch { document.body.textContent='Unable to start this release. Reload to retry.'; }

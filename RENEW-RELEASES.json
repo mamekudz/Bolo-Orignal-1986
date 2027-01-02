@@ -1,0 +1,223 @@
+[
+    {
+        "main": 1,
+        "minor": 12,
+        "revision": 0,
+        "date": "2027-01-02 10:33",
+        "info": [
+            "Publish the complete generated Renew 1996 WASM pilot with all 50 rooms and existing controls, graphics, effects and music; no JavaScript simulation fallback.<context=\"release note\"/>",
+            "Use muJS2XXL 1.5.0 shared WASM, site and service-worker APIs with lossless compression, authenticated encrypted media, 1 MiB chunks and public anonymous access.<context=\"release note\"/>",
+            "Pass automated state, browser, audio and memory regressions; full manual historical gameplay and hearing acceptance remains open.<context=\"release note\"/>",
+            "Provide a public GitHub Pages entry at Bolo-Orignal-1986/renew1996/ with its own scoped service worker and the normal desktop/mobile title-menu start.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 10,
+        "date": "2026-12-16 09:10",
+        "info": [
+            "Restore paddle and ball limits, damped paddle rebounds, impact sounds and flashes. Resolve repeated contacts when pressing a ball against the cushion.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 9,
+        "date": "2026-12-04 12:52",
+        "info": [
+            "Restore the original randomized subpixel positions when placing figures and teleporting balls. This lets the ball bounce sideways off the center stone in room 24.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 8,
+        "date": "2026-12-04 08:44",
+        "info": [
+            "STOP stones now reflect balls at one quarter of their incoming speed. Round stones deflect balls along their curved surface and allow near misses at the corners.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 7,
+        "date": "2026-12-01 21:08",
+        "info": [
+            "Return to the title immediately when a run is abandoned and discard its score.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 6,
+        "date": "2026-12-01 21:07",
+        "info": [
+            "Capture the mouse for unrestricted relative movement of the menu hand across the entire playfield.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 5,
+        "date": "2026-12-01 21:06",
+        "info": [
+            "Release mouse control with a right-click and use the left button for the paddle action.<context=\"release note\"/>",
+            "Restored inertial menu hand movement and hit testing at the hand position.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 4,
+        "date": "2026-12-01 21:05",
+        "info": [
+            "Hide the system pointer throughout the game page while steering with the mouse.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 3,
+        "date": "2026-12-01 21:04",
+        "info": [
+            "Restored pressed menu buttons and switch sounds, suppressed the canvas context menu and removed the extra outline on fallback name glyphs.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 2,
+        "date": "2026-12-01 21:03",
+        "info": [
+            "Extended leaderboard lettering for multilingual names and restored the return to the title after training.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 1,
+        "date": "2026-12-01 21:02",
+        "info": [
+            "Restored the original leaderboard font and training button, made training depend on personal scores, and corrected Escape controls on Windows and Mac.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 11,
+        "revision": 0,
+        "date": "2026-12-01 20:34",
+        "info": [
+            "Restored the six-place leaderboard, training unlock and platform-specific keyboard controls.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 10,
+        "revision": 1,
+        "date": "2026-12-01 20:33",
+        "info": [
+            "Removed the level selector from the browser toolbar.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 10,
+        "revision": 0,
+        "date": "2026-12-01 20:32",
+        "info": [
+            "Restored the original loading screen, room illustrations, pixel zooms, exit flare and transition sounds, thunder flash and spring colors.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 9,
+        "revision": 0,
+        "date": "2026-12-01 20:31",
+        "info": [
+            "Restored magnet attraction and switching, both paddles in room 023, and the original shadow masks, draw order and bumper appearance.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 8,
+        "revision": 0,
+        "date": "2026-12-01 20:05",
+        "info": [
+            "Restored stop, reset, friction, bonus and death stone effects, paddle shield behavior, and special stone scores.<context=\"release note\"/>",
+            "Restored CD sound effects, animated hole sizes, and the original gravity, friction and bonus indicators.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 7,
+        "revision": 0,
+        "date": "2026-12-01 20:04",
+        "info": [
+            "Restored the original pair of outward-moving paddle lights.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 6,
+        "revision": 0,
+        "date": "2026-12-01 20:03",
+        "info": [
+            "The 1:1 display option maps each original pixel to one physical screen pixel.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 5,
+        "revision": 0,
+        "date": "2026-12-01 20:02",
+        "info": [
+            "The playfield uses integer scaling in physical screen pixels to keep the paddle stripes stable during movement.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 4,
+        "revision": 0,
+        "date": "2026-12-01 16:26",
+        "info": [
+            "The browser version loads all 50 room scripts from the CD. Both training mode and regular play cover rooms 001 through 050. The room scripts determine the music.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 3,
+        "revision": 0,
+        "date": "2026-11-28 14:19",
+        "info": [
+            "Added the title menu, room test, and booklet preview. The language selector supports eight languages.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 2,
+        "revision": 0,
+        "date": "2026-11-28 12:20",
+        "info": [
+            "Reconstructed mouse controls, paddle collisions, holes, and level completion. Scores and reserves carry over to the next room.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 1,
+        "revision": 0,
+        "date": "2026-11-28 12:05",
+        "info": [
+            "Early JavaScript browser version with rooms 001 through 003.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 0,
+        "revision": 0,
+        "date": "1995-06-14 18:21",
+        "info": [
+            "Original PC version of Bolo (1996).<context=\"release note\"/>"
+        ]
+    }
+]

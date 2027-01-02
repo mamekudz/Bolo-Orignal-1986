@@ -1,4 +1,4 @@
-# Bolo Classic 1986 & Мастерская Bolo · v2.8.5
+# Bolo Classic 1986 & Мастерская Bolo · v2.9.0
 
 **[Играть в Bolo](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
