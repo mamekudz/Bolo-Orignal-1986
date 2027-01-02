@@ -2,6 +2,15 @@
     {
         "main": 1,
         "minor": 12,
+        "revision": 1,
+        "date": "2027-01-02 16:03",
+        "info": [
+            "Fix 1:1 sizing independently of fitted display size and align normal game pages at the top. Add an explicit automatic browser-language choice while preserving manual language preferences.<context=\"release note\"/>"
+        ]
+    },
+    {
+        "main": 1,
+        "minor": 12,
         "revision": 0,
         "date": "2027-01-02 10:33",
         "info": [

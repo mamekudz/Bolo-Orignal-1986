@@ -1,7 +1,7 @@
 {
   "project": "Bolo Renew 1996",
-  "version": "1.12.0",
-  "release": "1.12.0-384b2107-3fcb-4a56-aada-dff340d16ea4",
+  "version": "1.12.1",
+  "release": "1.12.1-be24ae36-f0b4-4941-afcb-34ea4eb5fbd1",
   "simulation": "generated-wasm",
   "coreSha256": "91b37292e90c18825b5e68f15022cf432867f9e675a1be969c2f786b514921a9",
   "converter": "1.5.0"

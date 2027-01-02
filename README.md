@@ -1,6 +1,6 @@
 > **License / Nutzungsrechte:** Free access is not permission to reuse code or assets. Kostenloser Zugang erlaubt keine freie Übernahme von Code oder Spielinhalten. See / siehe [LICENSE](LICENSE), [RIGHTS.md](RIGHTS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-# Bolo Classic 1986 & Bolo Workshop · v2.9.0
+# Bolo Classic 1986 & Bolo Workshop · v2.9.1
 
 **[Bolo 1986 · GitHub Pages](https://mamekudz.github.io/Bolo-Orignal-1986/)**
 
@@ -482,6 +482,14 @@ SM124 显示器的刷新率为 71.2 Hz。现存 Atari 零售版的主循环通�
 ### 运行测试
 
     node --test classic.test.mjs highscores.test.mjs workshop.test.mjs levelsets.test.mjs replay.test.mjs
+
+
+## Beide Spiele testen / Test both games
+
+- [Bolo Classic 1986](https://mamekudz.github.io/Bolo-Orignal-1986/)
+- [Bolo Renew 1996](https://mamekudz.github.io/Bolo-Orignal-1986/renew1996/)
+
+Private Nutzung kostenlos; kommerzielle Nutzung nur mit schriftlicher Erlaubnis. Beide Fassungen liefern einen generierten WASM-Spielkern und verschlüsselte Medien. Vollständige manuelle Spiel- und Hörabnahme bleibt offen.
 
 
 ## Beide Spiele testen / Test both games
